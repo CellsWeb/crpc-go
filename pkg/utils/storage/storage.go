@@ -123,7 +123,7 @@ func (e *Engine) Upload(data []byte, originalName, subDir string) (*UploadResult
 	targetDirClean := filepath.Clean(targetDir)
 
 	// Enforce storage sandbox boundary
-	if !strings.HasPrefix(targetDirClean, uploadRoot) && targetDirClean != uploadRoot {
+	if !withinStorageRoot(uploadRoot, targetDirClean) {
 		return nil, fmt.Errorf("security violation: path traversal detected in upload directory")
 	}
 
@@ -164,7 +164,7 @@ func (e *Engine) Delete(relativePath string) bool {
 	fullPath := filepath.Clean(filepath.Join(uploadRoot, clean))
 
 	// Enforce sandbox boundary
-	if !strings.HasPrefix(fullPath, uploadRoot) && fullPath != uploadRoot {
+	if !withinStorageRoot(uploadRoot, fullPath) {
 		return false
 	}
 
@@ -185,7 +185,7 @@ func (e *Engine) Serve(relativePath string) ([]byte, string, error) {
 	fullPath := filepath.Clean(filepath.Join(uploadRoot, clean))
 
 	// Enforce sandbox boundary
-	if !strings.HasPrefix(fullPath, uploadRoot) && fullPath != uploadRoot {
+	if !withinStorageRoot(uploadRoot, fullPath) {
 		return nil, "", fmt.Errorf("access denied")
 	}
 
@@ -196,6 +196,12 @@ func (e *Engine) Serve(relativePath string) ([]byte, string, error) {
 
 	mimeType := detectMimeType(fullPath, data)
 	return data, mimeType, nil
+}
+
+// Compare path components, not string prefixes: uploads_evil is not in uploads.
+func withinStorageRoot(root, target string) bool {
+	rel, err := filepath.Rel(root, target)
+	return err == nil && rel != ".." && !strings.HasPrefix(rel, ".."+string(filepath.Separator)) && !filepath.IsAbs(rel)
 }
 
 func (e *Engine) sanitizeFilename(original string) string {
