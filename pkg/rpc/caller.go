@@ -14,7 +14,13 @@ type CallOptions struct {
 }
 
 // CallInMemory executes an RPC function in-process without network overhead
-func (app *CoreRPC) CallInMemory(functionKey string, input any, outputTarget any, opts ...CallOptions) error {
+func (app *CoreRPC) CallInMemory(functionKey string, input any, outputTarget any, opts ...CallOptions) (callErr error) {
+	requestID := generateRequestID()
+	defer func() {
+		if callErr != nil {
+			callErr = projectError(callErr, requestID)
+		}
+	}()
 	var opt CallOptions
 	if len(opts) > 0 {
 		opt = opts[0]
@@ -31,7 +37,7 @@ func (app *CoreRPC) CallInMemory(functionKey string, input any, outputTarget any
 	// Build context
 	ctx := &Context{
 		store:     make(map[string]any),
-		requestID: generateRequestID(),
+		requestID: requestID,
 		headers:   opt.Headers,
 		clientIP:  opt.ClientIP,
 		path:      app.config.RpcPath,

@@ -2,7 +2,9 @@ package rpc
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"log"
 
 	"github.com/CellsWeb/crpc-go/pkg/schema"
 )
@@ -56,6 +58,20 @@ func NewValidationError(message string, details []ValidationErrorDetail) *AppErr
 		Message: message,
 		Details: details,
 	}
+}
+
+const internalErrorMessage = "An unexpected error occurred on the server."
+
+// projectError is the common client boundary. AppError is the existing explicit
+// operational error API; unexpected errors and internal_error details stay local.
+// Never mutate a caller-owned error, which may be reused by concurrent requests.
+func projectError(err error, requestID string) *AppError {
+	var appErr *AppError
+	if errors.As(err, &appErr) && appErr != nil && appErr.Code != ErrInternal {
+		return appErr
+	}
+	log.Printf("[CRPC] requestId=%s internal_error: %v", requestID, err)
+	return NewError(ErrInternal, internalErrorMessage)
 }
 
 // ResponseMeta contains request lifecycle tracing metadata

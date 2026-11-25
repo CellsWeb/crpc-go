@@ -2,7 +2,6 @@ package rpc
 
 import (
 	"encoding/json/v2"
-	"errors"
 	"fmt"
 	"net"
 	"net/http"
@@ -226,6 +225,7 @@ func (app *CoreRPC) handleRpcRequest(reqCtx *fasthttp.RequestCtx) {
 	start := time.Now()
 	requestID := generateRequestID()
 	ctx := NewContext(reqCtx, requestID, app.config.TrustProxy)
+
 	defer ctx.Cleanup()
 
 	cType := string(reqCtx.Request.Header.ContentType())
@@ -555,18 +555,8 @@ func mapErrorCodeToHTTPStatus(code string) int {
 }
 
 func (app *CoreRPC) dispatchError(reqCtx *fasthttp.RequestCtx, requestID string, err error, start time.Time) {
-	code := ErrInternal
-	msg := err.Error()
-	var details []ValidationErrorDetail
-
-	var appErr *AppError
-	if errors.As(err, &appErr) {
-		code = appErr.Code
-		msg = appErr.Message
-		details = appErr.Details
-	}
-
-	app.sendErrorResponse(reqCtx, requestID, code, msg, details, start)
+	appErr := projectError(err, requestID)
+	app.sendErrorResponse(reqCtx, requestID, appErr.Code, appErr.Message, appErr.Details, start)
 }
 
 // CORS Helpers

@@ -2,7 +2,6 @@ package rpc
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
 	"time"
 
@@ -103,19 +102,12 @@ func (tc *TestCaller) CallRaw(functionKey string, input any, customOpts ...TestO
 			}, nil
 		}
 		if err := mw.Handler(ctx, ctx.headers, attachment.Options); err != nil {
-			code := ErrInternal
-			msg := err.Error()
-			var details []ValidationErrorDetail
-			if appErr, ok := err.(*AppError); ok {
-				code = appErr.Code
-				msg = appErr.Message
-				details = appErr.Details
-			}
+			appErr := projectError(err, reqID)
 			return &ResponseEnvelope{
 				Status:  "error",
-				Code:    code,
-				Message: msg,
-				Details: details,
+				Code:    appErr.Code,
+				Message: appErr.Message,
+				Details: appErr.Details,
 				Meta: ResponseMeta{
 					RequestID:  reqID,
 					DurationMs: float64(time.Since(start).Microseconds()) / 1000.0,
@@ -165,20 +157,12 @@ func (tc *TestCaller) CallRaw(functionKey string, input any, customOpts ...TestO
 	duration := float64(time.Since(start).Microseconds()) / 1000.0
 
 	if err != nil {
-		code := ErrInternal
-		msg := err.Error()
-		var details []ValidationErrorDetail
-		var appErr *AppError
-		if errors.As(err, &appErr) {
-			code = appErr.Code
-			msg = appErr.Message
-			details = appErr.Details
-		}
+		appErr := projectError(err, reqID)
 		return &ResponseEnvelope{
 			Status:  "error",
-			Code:    code,
-			Message: msg,
-			Details: details,
+			Code:    appErr.Code,
+			Message: appErr.Message,
+			Details: appErr.Details,
 			Meta: ResponseMeta{
 				RequestID:  reqID,
 				DurationMs: duration,
