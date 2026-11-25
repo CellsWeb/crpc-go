@@ -108,3 +108,20 @@ NewContext alone cannot accept a trust list without changing its public signatur
 its existing bool alone therefore uses the peer. The engine applies its compiled
 config policy. Never use forwarding metadata as authentication, and configure the
 proxy to replace or correctly append headers. Node uses the same logical policy.
+
+## P2-A candidate: streamed body limits
+
+Before JSON or multipart parsing, the engine checks known lengths and boundedly
+reads adaptor streams (at most MaxRequestBodySize +1 bytes), propagating read errors
+instead of silently consuming PostBody. Oversized input is payload_too_large;
+failed stream reads are invalid_body. CRPC-handled application errors remain
+HTTP200 unless status mapping is opted into. Native fasthttp may independently
+reject HTTP framing/body limits at the transport layer. Paired-header multipart
+authorization runs before engine body reads; headerless routing needs a bounded
+read first. Adaptor body streams close on every path. Already-buffered native
+bodies are checked before decode; this does not remove native transport buffering.
+
+Execution remains synchronous on the Go request path: transport timeout or peer
+disconnect does not cancel an arbitrary handler goroutine. Upload ownership ends
+when that handler actually returns, not when the client stops waiting. No new Go
+cancellation API or dynamic-registration model is introduced.

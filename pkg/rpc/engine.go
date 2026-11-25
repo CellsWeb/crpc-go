@@ -251,6 +251,7 @@ func (app *CoreRPC) NetHTTPHandler() http.Handler {
 		}
 		var reqCtx fasthttp.RequestCtx
 		fasthttpadaptor.ConvertNetHTTPRequestToFastHTTPRequest(r, &reqCtx.Request)
+		defer reqCtx.Request.CloseBodyStream()
 		if remote, err := netip.ParseAddrPort(r.RemoteAddr); err == nil {
 			reqCtx.SetRemoteAddr(net.TCPAddrFromAddrPort(remote))
 		}
@@ -293,6 +294,10 @@ func (app *CoreRPC) handleRpcRequest(reqCtx *fasthttp.RequestCtx) {
 
 // JSON RPC Dispatcher
 func (app *CoreRPC) handleJsonRPC(reqCtx *fasthttp.RequestCtx, ctx *Context, start time.Time) {
+	if err := app.readRPCBody(reqCtx); err != nil {
+		app.dispatchError(reqCtx, ctx.RequestID(), err, start)
+		return
+	}
 	// Safe buffer cloning from fasthttp request pool to avoid race conditions in goroutines
 	bodyBytes := reqCtx.PostBody()
 	if len(bodyBytes) == 0 {
@@ -423,6 +428,10 @@ func (app *CoreRPC) handleMultipartRPC(reqCtx *fasthttp.RequestCtx, ctx *Context
 		fnName = headerFn
 	} else {
 		// Phase 1 fallback: Quick extract namespace & functionName from body stream
+		if err := app.readRPCBody(reqCtx); err != nil {
+			app.dispatchError(reqCtx, ctx.RequestID(), err, start)
+			return
+		}
 		ns, fnName, err = ParseMultipartPhase1(reqCtx)
 		if err != nil {
 			app.dispatchError(reqCtx, ctx.RequestID(), err, start)
@@ -455,6 +464,10 @@ func (app *CoreRPC) handleMultipartRPC(reqCtx *fasthttp.RequestCtx, ctx *Context
 	}
 
 	// Phase 3: Extract form data and files (stream directly to disk temp storage)
+	if err := app.readRPCBody(reqCtx); err != nil {
+		app.dispatchError(reqCtx, ctx.RequestID(), err, start)
+		return
+	}
 	parsed, err := ParseMultipartPhase2(reqCtx, int64(app.config.MaxRequestBodySize), app.config.MaxMultipartFiles)
 	if err != nil {
 		app.dispatchError(reqCtx, ctx.RequestID(), err, start)
