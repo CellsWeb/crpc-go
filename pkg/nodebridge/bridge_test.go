@@ -669,7 +669,7 @@ func TestServeUnixSocket_WithContextAndSkipMiddlewares(t *testing.T) {
 	}, nil, nil)
 
 	// Register function that reads from context under middleware name
-	rpc.Register(rpc.FunctionConfig[BridgeTestInput, BridgeTestOutput]{
+	app.RegisterFunction(rpc.Register(rpc.FunctionConfig[BridgeTestInput, BridgeTestOutput]{
 		Namespace:    "bridgeTest",
 		FunctionName: "getProfile",
 		InputSchema:  schema.FromStruct(BridgeTestInput{}),
@@ -689,9 +689,7 @@ func TestServeUnixSocket_WithContextAndSkipMiddlewares(t *testing.T) {
 				Echo: input.Msg,
 			}, nil
 		},
-	})
-
-	app.UseGlobalRegistry()
+	}))
 
 	go func() {
 		_ = ServeUnixSocket(app, sockPath)

@@ -25,6 +25,8 @@ type ComplexUserDocOutput struct {
 }
 
 func TestDocsRendererComplete(t *testing.T) {
+	IsolateGlobalRegistryForTest(t)
+
 	app, err := New(Config{
 		DocsEnabled: true,
 		DocsPath:    "/docs",

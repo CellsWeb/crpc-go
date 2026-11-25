@@ -20,6 +20,7 @@ import (
 )
 
 func TestHTTPJSONPayloadShapes(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	fixture, err := os.ReadFile("testdata/http-json-shapes.json")
 	if err != nil {
 		t.Fatal(err)

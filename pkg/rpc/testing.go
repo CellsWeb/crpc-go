@@ -66,6 +66,10 @@ func (tc *TestCaller) CallRaw(functionKey string, input any, customOpts ...TestO
 			callErr = nil
 		}
 	}()
+	if err := tc.app.ValidateIntegrity(); err != nil {
+		appErr := projectError(err, reqID)
+		return &ResponseEnvelope{Status: "error", Code: appErr.Code, Message: appErr.Message, Meta: ResponseMeta{RequestID: reqID, DurationMs: float64(time.Since(start).Microseconds()) / 1000.0}}, nil
+	}
 
 	tc.app.mu.RLock()
 	fn, exists := tc.app.functions[functionKey]

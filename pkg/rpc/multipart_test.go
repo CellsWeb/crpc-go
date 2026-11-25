@@ -24,6 +24,7 @@ type DocumentOutput struct {
 }
 
 func TestMultipartMaxFilesAndCount(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath:           "/rpc",
 		MaxMultipartFiles: 3, // Strict limit: max 3 files total per request
@@ -153,6 +154,7 @@ type ProductOutput struct {
 }
 
 func TestMultipartPrimitiveCoercionAndMixedArray(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath: "/rpc",
 		CORS:    &rpc.CorsConfig{AllowOrigins: []string{"*"}},
@@ -292,6 +294,7 @@ func TestMultipartPrimitiveCoercionAndMixedArray(t *testing.T) {
 }
 
 func TestMultipartJSONFieldPrototypeSanitization(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath: "/rpc",
 		CORS:    &rpc.CorsConfig{AllowOrigins: []string{"*"}},
@@ -375,6 +378,7 @@ type OrderOutput struct {
 }
 
 func TestMultipartArrayItemCoercion(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath: "/rpc",
 		CORS:    &rpc.CorsConfig{AllowOrigins: []string{"*"}},

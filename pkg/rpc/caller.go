@@ -24,6 +24,9 @@ func (app *CoreRPC) CallInMemory(functionKey string, input any, outputTarget any
 			callErr = projectError(callErr, requestID)
 		}
 	}()
+	if err := app.ValidateIntegrity(); err != nil {
+		return err
+	}
 	var opt CallOptions
 	if len(opts) > 0 {
 		opt = opts[0]

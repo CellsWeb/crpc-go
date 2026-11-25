@@ -36,6 +36,7 @@ type CoreRPC struct {
 	httpRoutes  map[string]HTTPHandlerFunc
 	server      *fasthttp.Server
 	listener    net.Listener
+	ready       bool
 }
 
 // New creates and strictly validates a new CoreRPC server instance
@@ -61,6 +62,7 @@ func (app *CoreRPC) UseGlobalRegistry() *CoreRPC {
 
 	app.mu.Lock()
 	defer app.mu.Unlock()
+	app.ready = false
 
 	for k, v := range globalFunctions {
 		app.functions[k] = v
@@ -76,6 +78,7 @@ func (app *CoreRPC) UseGlobalRegistry() *CoreRPC {
 func (app *CoreRPC) RegisterFunction(fn *FunctionDefinition) *CoreRPC {
 	app.mu.Lock()
 	defer app.mu.Unlock()
+	app.ready = false
 	key := FormatFunctionKey(fn.Namespace, fn.FunctionName)
 	fn.Key = key
 	app.functions[key] = fn
@@ -86,6 +89,7 @@ func (app *CoreRPC) RegisterFunction(fn *FunctionDefinition) *CoreRPC {
 func (app *CoreRPC) RegisterMiddleware(name, description string, fn MiddlewareFn, optionsSchema *schema.SchemaRule, headersSchema *schema.SchemaRule) *CoreRPC {
 	app.mu.Lock()
 	defer app.mu.Unlock()
+	app.ready = false
 	app.middlewares[name] = &RegisteredMiddleware{
 		Metadata: MiddlewareMetadata{
 			Name:        name,
@@ -96,6 +100,35 @@ func (app *CoreRPC) RegisterMiddleware(name, description string, fn MiddlewareFn
 		Handler: fn,
 	}
 	return app
+}
+
+// ValidateIntegrity resolves the startup registry before readiness. All serving
+// and invocation entrypoints call it automatically; applications need no new init.
+func (app *CoreRPC) ValidateIntegrity() error {
+	app.mu.RLock()
+	ready := app.ready
+	app.mu.RUnlock()
+	if ready {
+		return nil
+	}
+	app.mu.Lock()
+	defer app.mu.Unlock()
+	if app.ready {
+		return nil
+	}
+	for key, fn := range app.functions {
+		if fn == nil || fn.Handler == nil {
+			return fmt.Errorf("registry integrity: function %q has no handler", key)
+		}
+		for _, attachment := range fn.Middlewares {
+			mw := app.middlewares[attachment.Name]
+			if mw == nil || mw.Handler == nil {
+				return fmt.Errorf("registry integrity: function %q requires middleware %q with an executable handler", key, attachment.Name)
+			}
+		}
+	}
+	app.ready = true
+	return nil
 }
 
 // Custom HTTP Route Registration (Express/Fiber style)
@@ -144,6 +177,9 @@ func (app *CoreRPC) Middlewares() map[string]*RegisteredMiddleware {
 
 // Handler returns the primary fasthttp RequestHandler
 func (app *CoreRPC) Handler() fasthttp.RequestHandler {
+	if err := app.ValidateIntegrity(); err != nil {
+		panic(err)
+	}
 	return func(reqCtx *fasthttp.RequestCtx) {
 		method := string(reqCtx.Method())
 		path := string(reqCtx.Path())
@@ -205,13 +241,14 @@ func (app *CoreRPC) Handler() fasthttp.RequestHandler {
 
 // NetHTTPHandler provides standard net/http.Handler compatibility
 func (app *CoreRPC) NetHTTPHandler() http.Handler {
+	handler := app.Handler()
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if app.config.MaxRequestBodySize > 0 && r.Body != nil {
 			r.Body = http.MaxBytesReader(w, r.Body, int64(app.config.MaxRequestBodySize))
 		}
 		var reqCtx fasthttp.RequestCtx
 		fasthttpadaptor.ConvertNetHTTPRequestToFastHTTPRequest(r, &reqCtx.Request)
-		app.Handler()(&reqCtx)
+		handler(&reqCtx)
 		reqCtx.Response.Header.VisitAll(func(k, v []byte) {
 			w.Header().Set(string(k), string(v))
 		})
@@ -632,6 +669,9 @@ func jsonMarshalToCtx(reqCtx *fasthttp.RequestCtx, v any) error {
 
 // Serve starts the server on the provided listener without installing OS signal handlers
 func (app *CoreRPC) Serve(ln net.Listener) error {
+	if err := app.ValidateIntegrity(); err != nil {
+		return err
+	}
 	app.listener = ln
 	if app.server == nil {
 		app.server = &fasthttp.Server{
@@ -647,6 +687,9 @@ func (app *CoreRPC) Serve(ln net.Listener) error {
 
 // ListenAndServe starts the server with graceful shutdown handling
 func (app *CoreRPC) ListenAndServe() error {
+	if err := app.ValidateIntegrity(); err != nil {
+		return err
+	}
 	addr := fmt.Sprintf("%s:%d", app.config.Host, app.config.Port)
 	ln, err := net.Listen("tcp4", addr)
 	if err != nil {

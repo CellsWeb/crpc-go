@@ -17,6 +17,16 @@ all registry reads just because registration methods use locks. FormatFunctionKe
 trims components and joins namespace/function; HTTP route validation remains a
 separate boundary. SplitFunctionKey separates at the final dot for IPC/codegen.
 
+On the unpublished P1 hardening branch, readiness automatically validates every
+registered function's middleware dependencies. Handler/NetHTTPHandler fail during
+construction on an invalid graph; Serve/ListenAndServe and stdio/Unix bridge
+startup validate before serving. CallInMemory and CallRaw validate before calling
+user code. No additional manual initialization call is required. Startup
+registration invalidates the cached check so in-process setup can finish between
+test calls. This does not add support for registration during active serving.
+Validation holds the registry mutex only while inspecting the startup graph,
+never while running middleware or handlers.
+
 ```mermaid
 flowchart TD
   I["Application imports packages"] --> Init["init calls Register / RegisterMiddleware"]

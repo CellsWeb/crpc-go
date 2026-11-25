@@ -12,6 +12,7 @@ import (
 )
 
 func TestCallInMemoryJSONPayloadShapes(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{RpcPath: "/rpc", CORS: &rpc.CorsConfig{AllowOrigins: []string{"*"}}})
 	if err != nil {
 		t.Fatal(err)
@@ -107,6 +108,7 @@ func registerCallerShape[T any](app *rpc.CoreRPC, name string, rule *schema.Sche
 }
 
 func TestCallInMemoryTypedPayloadsAndValidation(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{RpcPath: "/rpc", CORS: &rpc.CorsConfig{AllowOrigins: []string{"*"}}})
 	if err != nil {
 		t.Fatal(err)

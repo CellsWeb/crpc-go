@@ -8,6 +8,7 @@ import (
 )
 
 func TestCustomHTTPRoutesAndInternalCall(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath: "/rpc",
 		CORS:    &rpc.CorsConfig{AllowOrigins: []string{"*"}},

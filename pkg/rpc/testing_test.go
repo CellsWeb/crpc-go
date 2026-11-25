@@ -73,6 +73,7 @@ type rawArrayMarshaler struct{}
 func (rawArrayMarshaler) MarshalJSON() ([]byte, error) { return []byte(`[["custom"],true]`), nil }
 
 func TestCallRawJSONShapeParity(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, state, opts := rawCallerApp(t)
 	app.RegisterFunction(&rpc.FunctionDefinition{Namespace: "rawShapes", FunctionName: "echo", Middlewares: rawAuth(), Handler: state.capture})
 	caller := rpc.NewTestCaller(app, opts)

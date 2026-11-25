@@ -33,6 +33,9 @@ type BridgeResponse struct {
 
 // ServeStdio starts a JSON-line stdio server for parent Node.js child processes
 func ServeStdio(app *rpc.CoreRPC) error {
+	if err := app.ValidateIntegrity(); err != nil {
+		return err
+	}
 	scanner := bufio.NewScanner(os.Stdin)
 	// Keep ScanLines' CRLF and final-EOF behavior, but count framing bytes too.
 	// One lookahead byte distinguishes an exact-limit EOF line from overflow.
@@ -134,6 +137,9 @@ func readLineFrame(reader *bufio.Reader) ([]byte, error) {
 
 // ServeUnixSocket runs a Unix Domain Socket listener with explicit 0600 permissions
 func ServeUnixSocket(app *rpc.CoreRPC, socketPath string) error {
+	if err := app.ValidateIntegrity(); err != nil {
+		return err
+	}
 	dir := filepath.Dir(socketPath)
 	if err := os.MkdirAll(dir, 0700); err != nil {
 		return fmt.Errorf("failed to create socket directory %q: %w", dir, err)

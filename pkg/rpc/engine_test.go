@@ -185,6 +185,7 @@ type ProfileOutput struct {
 }
 
 func TestEngineExecution(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath: "/rpc",
 		CORS: &rpc.CorsConfig{
@@ -276,6 +277,7 @@ type ItemsOutput struct {
 }
 
 func TestHttpStatusCodesAndJsonV2(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath:            "/rpc",
 		UseHttpStatusCodes: true, // Configurable HTTP Status Codes
@@ -382,6 +384,7 @@ func TestCorsWildcardWithCredentialsRejection(t *testing.T) {
 }
 
 func TestHeaderBasedMultipartPreAuthRejection(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath: "/rpc",
 		CORS:    &rpc.CorsConfig{AllowOrigins: []string{"*"}},
@@ -434,6 +437,7 @@ func TestHeaderBasedMultipartPreAuthRejection(t *testing.T) {
 }
 
 func TestWrappedErrorUnwrapping(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath: "/rpc",
 		CORS:    &rpc.CorsConfig{AllowOrigins: []string{"*"}},
@@ -465,6 +469,7 @@ func TestWrappedErrorUnwrapping(t *testing.T) {
 }
 
 func TestTelemetryPanicIsolation(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	panicHookCalled := false
 
 	app, err := rpc.New(rpc.Config{
@@ -508,6 +513,7 @@ func TestTelemetryPanicIsolation(t *testing.T) {
 }
 
 func TestDualModeRoutingProtocolInvariants(t *testing.T) {
+	rpc.IsolateGlobalRegistryForTest(t)
 	app, err := rpc.New(rpc.Config{
 		RpcPath: "/rpc",
 		CORS:    &rpc.CorsConfig{AllowOrigins: []string{"*"}},
