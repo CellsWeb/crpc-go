@@ -64,7 +64,7 @@ type Config struct {
 	// TelemetryHooks are optional callbacks for external metrics, Sentry, or batch loggers
 	TelemetryHooks []TelemetryHook
 
-	// TrustProxy determines whether X-Forwarded-For is trusted for client IP extraction
+	// TrustProxy enables forwarded client IP extraction only through TrustedProxies.
 	TrustProxy bool
 
 	// TrustedProxies is a list of trusted upstream proxy IP addresses or CIDRs
@@ -100,6 +100,9 @@ func (c *Config) Validate() error {
 				return fmt.Errorf("crpc config error: wildcard origin '*' cannot be used when AllowCredentials is true")
 			}
 		}
+	}
+	if _, err := compileTrustedProxies(c.TrustedProxies); err != nil {
+		return err
 	}
 
 	if c.DocsEnabled && strings.TrimSpace(c.DocsPath) == "" {

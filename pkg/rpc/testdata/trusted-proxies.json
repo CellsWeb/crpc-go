@@ -1,0 +1,164 @@
+[
+  {
+    "name": "disabled",
+    "peer": "10.0.0.9",
+    "trust": false,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "198.51.100.42",
+    "real": "198.51.100.43",
+    "expected": "10.0.0.9"
+  },
+  {
+    "name": "enabled_without_allowlist",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [],
+    "forwarded": "198.51.100.42",
+    "expected": "10.0.0.9"
+  },
+  {
+    "name": "forged_left_prefix",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "198.51.100.42, 203.0.113.7, 10.0.0.8",
+    "expected": "203.0.113.7"
+  },
+  {
+    "name": "untrusted_socket",
+    "peer": "192.0.2.8",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "198.51.100.42",
+    "expected": "192.0.2.8"
+  },
+  {
+    "name": "multiple_trusted_hops",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8",
+      "192.0.2.0/24"
+    ],
+    "forwarded": "198.51.100.4, 192.0.2.6",
+    "expected": "198.51.100.4"
+  },
+  {
+    "name": "ignore_untrusted_malformed_prefix",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "untrusted-garbage, 203.0.113.7",
+    "expected": "203.0.113.7"
+  },
+  {
+    "name": "malformed_nearest",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "203.0.113.7, garbage",
+    "real": "198.51.100.4",
+    "expected": "unknown"
+  },
+  {
+    "name": "empty_hop",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "203.0.113.7,",
+    "expected": "unknown"
+  },
+  {
+    "name": "port_rejected",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "203.0.113.7:8080",
+    "expected": "unknown"
+  },
+  {
+    "name": "ipv6",
+    "peer": "2001:db8::2",
+    "trust": true,
+    "trusted": [
+      "2001:db8::/64"
+    ],
+    "forwarded": "2001:db8:abcd::0001",
+    "expected": "2001:db8:abcd::1"
+  },
+  {
+    "name": "ipv4_mapped_peer",
+    "peer": "::ffff:10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "203.0.113.9",
+    "expected": "203.0.113.9"
+  },
+  {
+    "name": "ipv4_mapped_hop",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "::ffff:cb00:7109",
+    "expected": "203.0.113.9"
+  },
+  {
+    "name": "trusted_real_ip",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "real": "198.51.100.7",
+    "expected": "198.51.100.7"
+  },
+  {
+    "name": "untrusted_real_ip",
+    "peer": "192.0.2.7",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "real": "198.51.100.7",
+    "expected": "192.0.2.7"
+  },
+  {
+    "name": "empty_forwarded_no_real_fallback",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "",
+    "real": "198.51.100.7",
+    "expected": "unknown"
+  },
+  {
+    "name": "too_many_hops",
+    "peer": "10.0.0.9",
+    "trust": true,
+    "trusted": [
+      "10.0.0.0/8"
+    ],
+    "forwarded": "10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1,10.0.0.1",
+    "expected": "unknown"
+  }
+]

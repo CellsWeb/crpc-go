@@ -10,15 +10,15 @@ import (
 
 // Context represents the request lifecycle context and dependency injection container
 type Context struct {
-	mu         sync.RWMutex
-	store      map[string]any
-	requestID  string
-	headers    map[string]string
-	clientIP   string
-	method     string
-	path       string
-	rawCtx     *fasthttp.RequestCtx
-	files      []*UploadedFile // Tracked for post-request cleanup
+	mu        sync.RWMutex
+	store     map[string]any
+	requestID string
+	headers   map[string]string
+	clientIP  string
+	method    string
+	path      string
+	rawCtx    *fasthttp.RequestCtx
+	files     []*UploadedFile // Tracked for post-request cleanup
 }
 
 // NewContext creates a new Context for an incoming fasthttp request
@@ -33,17 +33,9 @@ func NewContext(reqCtx *fasthttp.RequestCtx, requestID string, trustProxy bool) 
 		ctx.method = string(reqCtx.Method())
 		ctx.path = string(reqCtx.Path())
 
-		// Extract client IP
-		if trustProxy {
-			xForwardedFor := string(reqCtx.Request.Header.Peek("X-Forwarded-For"))
-			if xForwardedFor != "" {
-				parts := strings.Split(xForwardedFor, ",")
-				ctx.clientIP = strings.TrimSpace(parts[0])
-			}
-		}
-		if ctx.clientIP == "" {
-			ctx.clientIP = reqCtx.RemoteIP().String()
-		}
+		// A boolean alone cannot authenticate a proxy. CoreRPC supplies the
+		// configured rules; direct NewContext callers default to the socket peer.
+		ctx.clientIP = clientIP(reqCtx, trustProxy, nil)
 
 		// Extract all headers
 		ctx.headers = make(map[string]string)

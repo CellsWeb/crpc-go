@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net"
 	"net/http"
+	"net/netip"
 	"os"
 	"os/signal"
 	"regexp"
@@ -37,6 +38,7 @@ type CoreRPC struct {
 	server      *fasthttp.Server
 	listener    net.Listener
 	ready       bool
+	proxyRules  trustedProxyRules
 }
 
 // New creates and strictly validates a new CoreRPC server instance
@@ -51,6 +53,7 @@ func New(config Config) (*CoreRPC, error) {
 		middlewares: make(map[string]*RegisteredMiddleware),
 		httpRoutes:  make(map[string]HTTPHandlerFunc),
 	}
+	app.proxyRules, _ = compileTrustedProxies(config.TrustedProxies) // Config.Validate checked these rules.
 
 	return app, nil
 }
@@ -248,6 +251,9 @@ func (app *CoreRPC) NetHTTPHandler() http.Handler {
 		}
 		var reqCtx fasthttp.RequestCtx
 		fasthttpadaptor.ConvertNetHTTPRequestToFastHTTPRequest(r, &reqCtx.Request)
+		if remote, err := netip.ParseAddrPort(r.RemoteAddr); err == nil {
+			reqCtx.SetRemoteAddr(net.TCPAddrFromAddrPort(remote))
+		}
 		handler(&reqCtx)
 		reqCtx.Response.Header.VisitAll(func(k, v []byte) {
 			w.Header().Set(string(k), string(v))
@@ -262,6 +268,7 @@ func (app *CoreRPC) handleRpcRequest(reqCtx *fasthttp.RequestCtx) {
 	start := time.Now()
 	requestID := generateRequestID()
 	ctx := NewContext(reqCtx, requestID, app.config.TrustProxy)
+	ctx.clientIP = app.clientIP(reqCtx)
 	defer func() {
 		if value := recover(); value != nil {
 			app.dispatchError(reqCtx, requestID, recoveredPanic(value), start)
@@ -529,7 +536,7 @@ func (app *CoreRPC) sendSuccessResponse(reqCtx *fasthttp.RequestCtx, requestID s
 			RequestID:  requestID,
 			DurationMs: duration,
 			Status:     "ok",
-			ClientIP:   reqCtx.RemoteIP().String(),
+			ClientIP:   app.clientIP(reqCtx),
 			UserAgent:  string(reqCtx.Request.Header.UserAgent()),
 		})
 	}
@@ -563,7 +570,7 @@ func (app *CoreRPC) sendErrorResponse(reqCtx *fasthttp.RequestCtx, requestID, co
 			DurationMs: duration,
 			Status:     "error",
 			ErrorCode:  code,
-			ClientIP:   reqCtx.RemoteIP().String(),
+			ClientIP:   app.clientIP(reqCtx),
 			UserAgent:  string(reqCtx.Request.Header.UserAgent()),
 			Error:      fmt.Errorf("%s: %s", code, message),
 		})
