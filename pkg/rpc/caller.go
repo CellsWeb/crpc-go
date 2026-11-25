@@ -17,6 +17,9 @@ type CallOptions struct {
 func (app *CoreRPC) CallInMemory(functionKey string, input any, outputTarget any, opts ...CallOptions) (callErr error) {
 	requestID := generateRequestID()
 	defer func() {
+		if value := recover(); value != nil {
+			callErr = recoveredPanic(value)
+		}
 		if callErr != nil {
 			callErr = projectError(callErr, requestID)
 		}
@@ -42,6 +45,7 @@ func (app *CoreRPC) CallInMemory(functionKey string, input any, outputTarget any
 		clientIP:  opt.ClientIP,
 		path:      app.config.RpcPath,
 	}
+	defer ctx.Cleanup()
 	if ctx.headers == nil {
 		ctx.headers = make(map[string]string)
 	}

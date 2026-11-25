@@ -46,7 +46,7 @@ func (tc *TestCaller) Call(functionKey string, input any, outputTarget any) erro
 }
 
 // CallRaw executes the RPC function in-process and returns the full ResponseEnvelope (status, code, details, meta)
-func (tc *TestCaller) CallRaw(functionKey string, input any, customOpts ...TestOptions) (*ResponseEnvelope, error) {
+func (tc *TestCaller) CallRaw(functionKey string, input any, customOpts ...TestOptions) (response *ResponseEnvelope, callErr error) {
 	opts := tc.defaultOptions
 	if len(customOpts) > 0 {
 		if customOpts[0].Headers != nil {
@@ -59,6 +59,13 @@ func (tc *TestCaller) CallRaw(functionKey string, input any, customOpts ...TestO
 
 	start := time.Now()
 	reqID := generateRequestID()
+	defer func() {
+		if value := recover(); value != nil {
+			appErr := projectError(recoveredPanic(value), reqID)
+			response = &ResponseEnvelope{Status: "error", Code: appErr.Code, Message: appErr.Message, Meta: ResponseMeta{RequestID: reqID, DurationMs: float64(time.Since(start).Microseconds()) / 1000.0}}
+			callErr = nil
+		}
+	}()
 
 	tc.app.mu.RLock()
 	fn, exists := tc.app.functions[functionKey]
@@ -83,6 +90,7 @@ func (tc *TestCaller) CallRaw(functionKey string, input any, customOpts ...TestO
 		clientIP:  opts.ClientIP,
 		path:      tc.app.config.RpcPath,
 	}
+	defer ctx.Cleanup()
 	if ctx.headers == nil {
 		ctx.headers = make(map[string]string)
 	}

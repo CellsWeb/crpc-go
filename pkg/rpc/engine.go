@@ -225,7 +225,11 @@ func (app *CoreRPC) handleRpcRequest(reqCtx *fasthttp.RequestCtx) {
 	start := time.Now()
 	requestID := generateRequestID()
 	ctx := NewContext(reqCtx, requestID, app.config.TrustProxy)
-
+	defer func() {
+		if value := recover(); value != nil {
+			app.dispatchError(reqCtx, requestID, recoveredPanic(value), start)
+		}
+	}()
 	defer ctx.Cleanup()
 
 	cType := string(reqCtx.Request.Header.ContentType())

@@ -47,6 +47,17 @@ creates the envelope. UseHttpStatusCodes chooses the explicit status mapper;
 otherwise handled application and parser errors return200. A library/framework
 framing rejection or custom route has its own status/body boundary.
 
+On the unpublished P1 hardening branch, HTTP, CallInMemory and CallRaw share
+internal-error projection: ordinary errors and internal_error AppErrors become
+`internal_error` with `An unexpected error occurred on the server.` Operational
+AppErrors (including wrapped ones) retain their code/message/details. Projection
+does not mutate caller-owned errors. Diagnostics stay server-side with a request
+ID. Middleware/handler panics are recovered at these execution boundaries,
+logged with a stack, and use the same sanitized result; IPC inherits this through
+CallInMemory. Default HTTP 200 and opt-in status mapping remain unchanged. This
+does not recover panics in goroutines started by application handlers or add
+containment to arbitrary custom HTTP routes.
+
 HTTP engine and native schema normalization use encoding/json/v2 in this release;
 CallInMemory/CallRaw/bridge adapters also contain encoding/json v1 paths. They are
 not universally identical parsers. Test duplicate members, typed maps, nil outputs,

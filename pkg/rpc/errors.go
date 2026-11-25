@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"runtime/debug"
 
 	"github.com/CellsWeb/crpc-go/pkg/schema"
 )
@@ -61,6 +62,15 @@ func NewValidationError(message string, details []ValidationErrorDetail) *AppErr
 }
 
 const internalErrorMessage = "An unexpected error occurred on the server."
+
+type panicFailure struct {
+	value any
+	stack []byte
+}
+
+func (e *panicFailure) Error() string { return fmt.Sprintf("panic: %v\n%s", e.value, e.stack) }
+
+func recoveredPanic(value any) error { return &panicFailure{value: value, stack: debug.Stack()} }
 
 // projectError is the common client boundary. AppError is the existing explicit
 // operational error API; unexpected errors and internal_error details stay local.
