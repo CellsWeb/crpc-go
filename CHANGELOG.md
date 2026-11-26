@@ -1,5 +1,17 @@
 # Changelog
 
+## P1–P2 hardening candidate — unpublished; version pending approval
+
+- Validate registration integrity automatically; reject accidental duplicates.
+- Sanitize internal failures, contain supported RPC panics, enforce required nil
+  output contracts, and report serialization failure accurately once in telemetry.
+- Require trusted proxy peers, confine storage paths and retain upload ownership.
+- Bound Unix IPC admission, propagate write/serialization failures and provide
+  cancellation-aware socket shutdown without changing frame limits or IDs.
+- No module path/tag/version changes in this review tree. Proposed v2.0.0 requires
+  an independently reviewed /v2 module/import/scaffold migration before tagging.
+- See [hardening migration](docs/hardening-migration.md) for compatibility details.
+
 ## v1.0.2
 
 - Raise ServeStdio's implicit 64 KiB Scanner ceiling to the existing 2,097,152-byte

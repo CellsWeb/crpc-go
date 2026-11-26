@@ -1,5 +1,11 @@
 # Release engineering and compatibility review
 
+The unpublished P1–P2 candidate recommends coordinated major versions; see
+[hardening migration](../hardening-migration.md). Version approval, Go semantic
+import migration and generated dependency updates are pre-publication gates,
+not completed work. Do not tag a root Go v2 module with the current v1 path or
+publish rehearsal npm tarballs under existing public versions.
+
 Current documentation patch versions are Node core1.0.35/client1.0.26/scaffolder1.0.31,
 with runtime code/exports/dependencies unchanged from core1.0.34/client1.0.25/scaffolder1.0.30.
 Go module/CLI remains v1.0.2. The earlier client1.0.25 and Go v1.0.2 corrections

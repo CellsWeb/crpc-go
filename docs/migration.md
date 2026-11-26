@@ -1,5 +1,9 @@
 # Release and migration
 
+The next, unpublished P1–P2 candidate has a separate
+[hardening migration checklist](hardening-migration.md). The released versions
+below remain historical/current public installation targets until publication.
+
 Version **v1.0.2** adds the stdio frame-limit correction to the earlier hardening/documentation fixes.
 The historical v1.0.0 tag predates these changes and remains unchanged. Use
 Go>=1.27.4 and install the exact versioned CLI/module as described in

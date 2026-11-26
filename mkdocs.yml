@@ -60,6 +60,7 @@ nav:
       - Overview: index.md
       - Install & Configure: getting-started.md
       - Release & Migration: migration.md
+      - Hardening Candidate Migration: hardening-migration.md
   - User Guides:
       - Functions & Registration: functions.md
       - Native Schemas: schemas.md
