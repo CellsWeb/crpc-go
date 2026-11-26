@@ -19,11 +19,11 @@ Node filesystem discovery.
 ## Unix framing and daemon ownership
 
 ServeUnixSocket prepares a parent directory, refuses to replace non-socket paths,
-removes an old socket path, binds and chmods the socket 0600. Its listener/socket
+checks for a stale socket path, binds and chmods the socket 0600. Its listener/socket
 cleanup is deferred when the function returns; abrupt process death may leave a
 socket path for the next startup to inspect. Use an application-owned location
-and supervisor policy. HTTP app shutdown does not imply this separate listener
-has a stop handle.
+and supervisor policy. HTTP app shutdown does not stop this separate listener. The P2-B candidate adds
+ServeUnixSocketContext for the process that owns its cancellation.
 
 Each accepted connection gets a goroutine; within that connection, the loop reads
 one frame, executes CallInMemory and writes a response before reading the next.
@@ -89,3 +89,30 @@ parser; do not claim universal envelope validation or new wire conventions.
 Use the [public IPC usage guide](../node-ipc.md), build the maintained client and
 matching crpc.d.ts together, and inspect real-daemon/fault-proxy tests in
 [the testing map](testing.md). IPC transports JSON, not live HTTP File/Blob objects.
+
+## P2-B candidate: admission, shutdown and response I/O
+
+The unpublished candidate limits each Unix listener to128 accepted active/idle
+connections. Excess accepted sockets close promptly without allocating a request
+handler goroutine or inventing an RPC envelope/ID. A slot remains occupied while
+its existing handler executes, even if the peer disconnects. Frames on each
+connection still execute sequentially; failed writes/flushes/deadline setup retire
+the connection and cannot trigger later buffered calls. Stdio returns output errors
+instead of continuing execution after a failed flush. Serialization failure writes
+a safe error string in the existing ID-correlated BridgeResponse, never an empty
+newline; valid anonymous malformed-JSON responses and blank-line policy remain.
+
+ServeUnixSocketContext(ctx, app, path) is additive; the existing ServeUnixSocket
+signature delegates with a background context and installs no global signal
+handlers. Cancellation stops admission, closes owned connections, then joins
+running handlers so their Context cleanup can finish. Arbitrary Go handlers cannot
+be forcibly interrupted; an uncooperative handler can delay return indefinitely.
+The application controls its context/supervisor policy. No calls are replayed.
+
+Startup refuses an active daemon's socket and removes only a confirmed stale one.
+Shutdown unlinks only the socket inode it created; a replacement path is preserved.
+Normal completion/EOF/error paths close owned connections and release admission.
+The existing2,097,152-byte *request* limits and delimiter/prefix rules are unchanged;
+no new outbound-size contract is imposed. Response serialization still allocates
+caller-output-sized memory, so applications must bound their outputs too. The
+connection cap is not a byte-weighted global memory budget or handler cancellation.
