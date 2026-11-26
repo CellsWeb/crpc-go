@@ -31,7 +31,7 @@ sequenceDiagram
   J->>F: Raw data + Context
   F->>F: Adapt input / inject files / call user function
   F-->>J: Result or error
-  J->>V: Validate non-nil output when schema exists
+  J->>V: Validate output including null when schema exists
   J-->>C: HTTP envelope
   H->>H: Deferred Context.Cleanup
 ```
@@ -46,7 +46,7 @@ pointer sentinel distinguishes absent data (empty object) from explicit null
 
 Attachments are resolved and invoked in order; a missing middleware fails closed.
 Input goes through native schema.Validate. Handler invokes either the registered
-raw callback or Register's generic adapter. Successful non-nil output is checked
+raw callback or Register's generic adapter. Successful output (including nil in the P2-B candidate) is checked
 when an output schema exists, then sendSuccessResponse serializes it. Validation
 and middleware/handler errors go through sendErrorResponse/dispatchError.
 
@@ -84,3 +84,27 @@ handler work. No implicit client failure replay or new cancellation API exists.
 When extending behavior, enumerate HTTP JSON, multipart, CallInMemory, CallRaw and
 bridge effects explicitly. A passing test for one is not coverage for all four
 separate execution sites. Use the [test map](testing.md), not an incidental refactor.
+
+## P2-B candidate: outputs, telemetry and cleanup
+
+Required output schemas validate untyped nil instead of bypassing checks. Nil
+pointers/interfaces have the same null semantics as native schema.Optional;
+native nil maps/slices retain object/array semantics, not forced conversion to
+null. JSON-normalized custom outputs are checked again for null. No schema means
+an omitted result remains legitimate, and the existing nil-result output-target
+behavior is unchanged. CallRaw deliberately retains its documented native-result
+behavior without production output validation; use Call/CallInMemory or HTTP to
+exercise that validation. No new schema API or wire representation is introduced.
+
+Success telemetry is emitted only after serialization succeeds. Serialization
+errors, including wrapped AppErrors from marshalers, are internal errors rather
+than public application denials. Safe fallback responses keep correlation metadata,
+use HTTP200 by default/500 in opt-in status mode, and emit exactly one error event.
+A malformed UTF-8 operational error also falls back to a safe internal envelope.
+
+Context cleanup already defers correctly in HTTP, CallInMemory and CallRaw, including
+panics; IPC uses CallInMemory and needs no extra cleanup defer. TrackFile explicitly
+adopts a resource; caller-supplied files are not implicitly adopted by in-memory
+input traversal. Context.Cleanup clears its tracked list so a manual call followed
+by normal deferred cleanup does not delete an untracked replacement. Resources
+remain owned until synchronous handlers finish, even after IPC/HTTP disconnect.

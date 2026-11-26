@@ -572,7 +572,8 @@ func (app *CoreRPC) sendSuccessResponse(reqCtx *fasthttp.RequestCtx, requestID s
 	reqCtx.SetStatusCode(fasthttp.StatusOK)
 	reqCtx.SetContentType("application/json")
 	if err := jsonMarshalToCtx(reqCtx, envelope); err != nil {
-		reqCtx.SetBodyString(`{"status":"error","code":"internal_error","message":"Failed to serialize response"}`)
+		app.dispatchError(reqCtx, requestID, NewError(ErrInternal, fmt.Sprintf("Failed to serialize response: %v", err)), start)
+		return
 	}
 
 	if len(app.config.TelemetryHooks) > 0 {
@@ -602,11 +603,19 @@ func (app *CoreRPC) sendErrorResponse(reqCtx *fasthttp.RequestCtx, requestID, co
 	if app.config.UseHttpStatusCodes {
 		statusCode = mapErrorCodeToHTTPStatus(code)
 	}
-	reqCtx.SetStatusCode(statusCode)
 	reqCtx.SetContentType("application/json")
 	if err := jsonMarshalToCtx(reqCtx, envelope); err != nil {
-		reqCtx.SetBodyString(`{"status":"error","code":"internal_error","message":"Failed to serialize response"}`)
+		// Even an operational error may contain invalid UTF-8. Project a safe
+		// fallback before assigning status and emitting the single final event.
+		projectError(err, requestID)
+		code, message = ErrInternal, internalErrorMessage
+		envelope = ResponseEnvelope{Status: "error", Code: code, Message: message, Meta: envelope.Meta}
+		_ = jsonMarshalToCtx(reqCtx, envelope)
+		if app.config.UseHttpStatusCodes {
+			statusCode = mapErrorCodeToHTTPStatus(code)
+		}
 	}
+	reqCtx.SetStatusCode(statusCode)
 
 	if len(app.config.TelemetryHooks) > 0 {
 		app.triggerTelemetry(TelemetryEvent{
