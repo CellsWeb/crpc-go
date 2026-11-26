@@ -24,6 +24,19 @@ func Validate(rule *SchemaRule, data any, currentPath string) []ValidationErrorD
 
 	var details []ValidationErrorDetail
 
+	// Nil pointers/interfaces encode JSON null. Nil maps/slices retain their
+	// existing object/array semantics (encoding/json/v2 emits {} / []).
+	if data != nil {
+		value := reflect.ValueOf(data)
+		for value.IsValid() && (value.Kind() == reflect.Pointer || value.Kind() == reflect.Interface) {
+			if value.IsNil() {
+				data = nil
+				break
+			}
+			value = value.Elem()
+		}
+	}
+
 	// If data is nil
 	if data == nil {
 		if !rule.Optional {
@@ -57,7 +70,7 @@ func Validate(rule *SchemaRule, data any, currentPath string) []ValidationErrorD
 			if b, err := json.Marshal(data); err == nil {
 				var normalized any
 				if err := json.Unmarshal(b, &normalized); err == nil {
-					data = normalized
+					return Validate(rule, normalized, currentPath)
 				}
 			}
 		}

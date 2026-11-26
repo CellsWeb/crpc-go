@@ -413,7 +413,7 @@ func (app *CoreRPC) handleJsonRPC(reqCtx *fasthttp.RequestCtx, ctx *Context, sta
 	}
 
 	// Validate output schema
-	if fn.OutputSchema != nil && result != nil {
+	if fn.OutputSchema != nil {
 		if valErrors := schema.Validate(fn.OutputSchema, result, ""); len(valErrors) > 0 {
 			app.sendErrorResponse(reqCtx, ctx.RequestID(), ErrSchemaMismatch, fmt.Sprintf("Handler output schema violation: %d error(s)", len(valErrors)), valErrors, start)
 			return
@@ -534,7 +534,7 @@ func (app *CoreRPC) handleMultipartRPC(reqCtx *fasthttp.RequestCtx, ctx *Context
 	}
 
 	// Validate output schema
-	if fn.OutputSchema != nil && result != nil {
+	if fn.OutputSchema != nil {
 		if valErrors := schema.Validate(fn.OutputSchema, result, ""); len(valErrors) > 0 {
 			app.sendErrorResponse(reqCtx, ctx.RequestID(), ErrSchemaMismatch, fmt.Sprintf("Handler output schema violation: %d error(s)", len(valErrors)), valErrors, start)
 			return

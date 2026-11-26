@@ -99,7 +99,7 @@ func (app *CoreRPC) CallInMemory(functionKey string, input any, outputTarget any
 	}
 
 	// Validate output schema
-	if fn.OutputSchema != nil && result != nil {
+	if fn.OutputSchema != nil {
 		if valErrors := schema.Validate(fn.OutputSchema, result, ""); len(valErrors) > 0 {
 			return NewError(ErrInternal, fmt.Sprintf("Handler output schema violation: %d error(s)", len(valErrors)))
 		}
