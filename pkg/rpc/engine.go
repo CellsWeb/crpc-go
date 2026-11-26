@@ -39,6 +39,7 @@ type CoreRPC struct {
 	listener    net.Listener
 	ready       bool
 	proxyRules  trustedProxyRules
+	registryErr error
 }
 
 // New creates and strictly validates a new CoreRPC server instance
@@ -67,10 +68,25 @@ func (app *CoreRPC) UseGlobalRegistry() *CoreRPC {
 	defer app.mu.Unlock()
 	app.ready = false
 
+	if app.registryErr == nil {
+		app.registryErr = globalRegistryErr
+	}
 	for k, v := range globalFunctions {
+		if prior, exists := app.functions[k]; exists && prior != v {
+			if app.registryErr == nil {
+				app.registryErr = fmt.Errorf("registry integrity: duplicate function %q", k)
+			}
+			continue
+		}
 		app.functions[k] = v
 	}
 	for k, v := range globalMws {
+		if prior, exists := app.middlewares[k]; exists && prior != v {
+			if app.registryErr == nil {
+				app.registryErr = fmt.Errorf("registry integrity: duplicate middleware %q", k)
+			}
+			continue
+		}
 		app.middlewares[k] = v
 	}
 
@@ -83,6 +99,12 @@ func (app *CoreRPC) RegisterFunction(fn *FunctionDefinition) *CoreRPC {
 	defer app.mu.Unlock()
 	app.ready = false
 	key := FormatFunctionKey(fn.Namespace, fn.FunctionName)
+	if _, exists := app.functions[key]; exists {
+		if app.registryErr == nil {
+			app.registryErr = fmt.Errorf("registry integrity: duplicate function %q", key)
+		}
+		return app
+	}
 	fn.Key = key
 	app.functions[key] = fn
 	return app
@@ -93,6 +115,12 @@ func (app *CoreRPC) RegisterMiddleware(name, description string, fn MiddlewareFn
 	app.mu.Lock()
 	defer app.mu.Unlock()
 	app.ready = false
+	if _, exists := app.middlewares[name]; exists {
+		if app.registryErr == nil {
+			app.registryErr = fmt.Errorf("registry integrity: duplicate middleware %q", name)
+		}
+		return app
+	}
 	app.middlewares[name] = &RegisteredMiddleware{
 		Metadata: MiddlewareMetadata{
 			Name:        name,
@@ -118,6 +146,9 @@ func (app *CoreRPC) ValidateIntegrity() error {
 	defer app.mu.Unlock()
 	if app.ready {
 		return nil
+	}
+	if app.registryErr != nil {
+		return app.registryErr
 	}
 	for key, fn := range app.functions {
 		if fn == nil || fn.Handler == nil {

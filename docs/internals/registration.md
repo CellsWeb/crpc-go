@@ -82,3 +82,18 @@ Registration/wrapper/context changes need typed/raw input fixtures, middleware
 order/authorization, missing middleware, output errors and actual HTTP/IPC tests.
 The [test map](testing.md) identifies exact files and API differences; do not add
 Node-style filesystem discovery as a contributor convenience.
+
+## P2-B candidate: registry collisions
+
+In the unpublished candidate, duplicate function keys and middleware names latch
+a startup integrity error and preserve the first definition. Global init-time
+registrations and instance registrations retain their existing signatures; existing
+Handler/Serve/CallInMemory/CallRaw/IPC readiness checks reject the invalid graph
+automatically. Finish registration before constructing/serving handlers. No manual
+initialization, dynamic registration or silent replacement API is introduced.
+
+UseGlobalRegistry may import the very same global definitions repeatedly without
+creating duplicates. A different local/global definition colliding with an existing
+key is rejected. Repair an accidental duplicate in startup configuration and build
+a new engine; no documented replacement mode existed. Test fixture global isolation
+also resets its duplicate-error state, so unrelated tests do not share a bad graph.

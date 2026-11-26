@@ -9,13 +9,14 @@ import "testing"
 func IsolateGlobalRegistryForTest(t *testing.T) {
 	t.Helper()
 	globalMu.Lock()
-	functions, middlewares := globalFunctions, globalMws
+	functions, middlewares, registryErr := globalFunctions, globalMws, globalRegistryErr
+	globalRegistryErr = nil
 	globalFunctions = make(map[string]*FunctionDefinition)
 	globalMws = make(map[string]*RegisteredMiddleware)
 	globalMu.Unlock()
 	t.Cleanup(func() {
 		globalMu.Lock()
-		globalFunctions, globalMws = functions, middlewares
+		globalFunctions, globalMws, globalRegistryErr = functions, middlewares, registryErr
 		globalMu.Unlock()
 	})
 }

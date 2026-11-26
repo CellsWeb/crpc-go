@@ -235,13 +235,16 @@ func buildGeneratedDocsServer(t *testing.T) (string, string) {
 	writeFixture(t, filepath.Join(project, "go.sum"), string(sum))
 	// Developer-customizable test fixtures: exercise real middleware enforcement
 	// and ignored compatibility metadata while retaining generated main, typed handler and schema.
-	writeFixture(t, filepath.Join(project, "middlewares/auth/zz_crpc010_fixture.go"), `package auth
+	// Customize the generated Run implementation instead of registering a second
+	// auth middleware from another init function (now a correctly rejected duplicate).
+	writeFixture(t, filepath.Join(project, "middlewares/auth/run.go"), `package auth
 import "github.com/CellsWeb/crpc-go/pkg/rpc"
 func init() {
- rpc.RegisterMiddleware("auth", "Regression auth fixture", func(ctx *rpc.Context, headers map[string]string, options map[string]any) error {
-  if headers["authorization"] != "Bearer valid" { return rpc.NewError(rpc.ErrUnauthorized, "Denied") }
-  return nil
- }, OptionsSchema, HeadersSchema)
+ rpc.RegisterMiddleware("auth", "Regression auth fixture", Run, OptionsSchema, HeadersSchema)
+}
+func Run(ctx *rpc.Context, headers map[string]string, options map[string]any) error {
+ if headers["authorization"] != "Bearer valid" { return rpc.NewError(rpc.ErrUnauthorized, "Denied") }
+ return nil
 }
 `)
 	contractsPath := filepath.Join(project, "functions/user/getProfile/contracts.go")

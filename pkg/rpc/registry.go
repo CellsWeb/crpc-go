@@ -36,8 +36,8 @@ type MiddlewareFn func(ctx *Context, headers map[string]string, options map[stri
 
 // MiddlewareMetadata contains descriptive documentation for the /docs UI
 type MiddlewareMetadata struct {
-	Name        string            `json:"name"`
-	Description string            `json:"description"`
+	Name        string             `json:"name"`
+	Description string             `json:"description"`
 	Options     *schema.SchemaRule `json:"options,omitempty"`
 	Headers     *schema.SchemaRule `json:"headers,omitempty"`
 }
@@ -74,9 +74,10 @@ type FunctionDefinition struct {
 
 // Global Registry instance for package init() self-registration
 var (
-	globalMu         sync.RWMutex
-	globalFunctions  = make(map[string]*FunctionDefinition)
-	globalMws        = make(map[string]*RegisteredMiddleware)
+	globalRegistryErr error
+	globalMu          sync.RWMutex
+	globalFunctions   = make(map[string]*FunctionDefinition)
+	globalMws         = make(map[string]*RegisteredMiddleware)
 )
 
 // RegisterFunction adds a function to the global registry (usable in package init())
@@ -84,6 +85,12 @@ func RegisterFunction(fn *FunctionDefinition) {
 	globalMu.Lock()
 	defer globalMu.Unlock()
 	key := FormatFunctionKey(fn.Namespace, fn.FunctionName)
+	if _, exists := globalFunctions[key]; exists {
+		if globalRegistryErr == nil {
+			globalRegistryErr = fmt.Errorf("registry integrity: duplicate global function %q", key)
+		}
+		return
+	}
 	fn.Key = key
 	globalFunctions[key] = fn
 }
@@ -92,6 +99,12 @@ func RegisterFunction(fn *FunctionDefinition) {
 func RegisterMiddleware(name, description string, fn MiddlewareFn, optionsSchema *schema.SchemaRule, headersSchema *schema.SchemaRule) {
 	globalMu.Lock()
 	defer globalMu.Unlock()
+	if _, exists := globalMws[name]; exists {
+		if globalRegistryErr == nil {
+			globalRegistryErr = fmt.Errorf("registry integrity: duplicate global middleware %q", name)
+		}
+		return
+	}
 	globalMws[name] = &RegisteredMiddleware{
 		Metadata: MiddlewareMetadata{
 			Name:        name,
