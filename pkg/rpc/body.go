@@ -1,6 +1,7 @@
 package rpc
 
 import (
+	"bytes"
 	"errors"
 	"io"
 	"math"
@@ -34,8 +35,40 @@ func (app *CoreRPC) readRPCBody(ctx *fasthttp.RequestCtx) error {
 		}
 		ctx.Request.SetBodyRaw(body)
 	}
+	if bytes.HasPrefix(ctx.Request.Header.ContentType(), []byte("multipart/form-data")) {
+		// Fasthttp may already hold a parsed multipart form. PostBody would
+		// reconstruct an entire upload-sized buffer merely to obtain its size.
+		// Count the same representation without retaining it; never trust an
+		// understated Content-Length, including on externally supplied contexts.
+		counter := bodySizeCounter{limit: limit}
+		err := ctx.Request.BodyWriteTo(&counter)
+		if counter.exceeded {
+			return tooLarge()
+		}
+		if err != nil {
+			return NewError(ErrInternal, "Failed to read cached multipart body")
+		}
+		return nil
+	}
 	if int64(len(ctx.PostBody())) > limit {
 		return tooLarge()
 	}
 	return nil
+}
+
+// bodySizeCounter bounds writes without allocating or retaining uploaded bytes.
+// Once exceeded, the writer stops serialization before reading the rest of a file.
+type bodySizeCounter struct {
+	limit    int64
+	size     int64
+	exceeded bool
+}
+
+func (c *bodySizeCounter) Write(p []byte) (int, error) {
+	if int64(len(p)) > c.limit-c.size {
+		c.exceeded = true
+		return 0, io.ErrShortWrite
+	}
+	c.size += int64(len(p))
+	return len(p), nil
 }
