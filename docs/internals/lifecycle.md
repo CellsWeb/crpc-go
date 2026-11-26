@@ -108,3 +108,9 @@ adopts a resource; caller-supplied files are not implicitly adopted by in-memory
 input traversal. Context.Cleanup clears its tracked list so a manual call followed
 by normal deferred cleanup does not delete an untracked replacement. Resources
 remain owned until synchronous handlers finish, even after IPC/HTTP disconnect.
+
+A17MiB ownership regression also checks both HTTP hosts through success/error/panic:
+the current adaptor's bounded body is memory-backed during form parsing, while
+native fasthttp can spill to disk and removes its own form files when releasing
+the request. Application-owned copies are removed by Context in both cases. Do
+not add a second cleanup pass based only on an assumed parser backing type.
