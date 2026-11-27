@@ -8,10 +8,10 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"github.com/CellsWeb/crpc-go/cmd/crpc-go/commands"
+	"github.com/CellsWeb/crpc-go/v2/cmd/crpc-go/commands"
 )
 
-const version = "1.0.2"
+const version = "2.0.0"
 
 func main() {
 	if len(os.Args) < 2 {

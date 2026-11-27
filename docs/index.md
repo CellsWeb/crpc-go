@@ -1,3 +1,5 @@
+> **2.0.0 release candidate — not published.** Installation commands on this branch target the planned v2 release. Use the inspected candidate artifacts for prepublication testing; public registries still serve the released v1 line.
+
 <p align="center">
   <a href="https://cellsweb.com" target="_blank" rel="noopener noreferrer">
     <img src="https://cellsweb.com/logo.svg" alt="CellsWeb Logo" width="340" style="background: rgba(255, 255, 255, 0.96); padding: 16px 24px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08); display: inline-block; max-width: 100%;" />
@@ -28,7 +30,7 @@ uploads do not become live file objects over JSON IPC.
 Typed native functions and schema contracts behind one RPC endpoint, with
 middleware, multipart handling, Unix IPC and server-rendered documentation.
 
-Version v1.0.2 adds bounded 2 MiB stdio framing to the hardening fixes; see
+Version v2.0.0 adds bounded 2 MiB stdio framing to the hardening fixes; see
 [installation](getting-started.md). Go >=1.27.4 is required. Node 24 LTS is the primary sibling/client test
 runtime; Bun is tested independently in the Node framework.
 
@@ -50,7 +52,7 @@ and [Code of Conduct](code-of-conduct.md) before opening a report.
 ## Start an application
 
 ```sh
-go install github.com/CellsWeb/crpc-go/cmd/crpc-go@v1.0.2
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
 crpc-go init my-api
 cd my-api
 go mod tidy
@@ -59,7 +61,7 @@ go test ./...
 crpc-go dev
 ```
 
-The versioned CLI selects SDKv1.0.2. Register typed functions and middleware
+The versioned CLI selects SDKv2.0.0. Register typed functions and middleware
 before serving; use native schemas for input/output contracts. For direct server
 setup, see the [repository README](https://github.com/CellsWeb/crpc-go#executable-typed-server).
 Review [middleware](middlewares.md), [schemas](schemas.md),

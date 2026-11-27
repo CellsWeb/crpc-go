@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 func TestCallInMemoryJSONPayloadShapes(t *testing.T) {

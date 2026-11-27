@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 func TestDocsCleanupAndMiddlewareParity(t *testing.T) {

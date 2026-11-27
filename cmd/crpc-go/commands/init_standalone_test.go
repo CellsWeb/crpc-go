@@ -18,8 +18,9 @@ import (
 	"time"
 )
 
-// This explicitly exercises the public module proxy rather than silently
-// replacing the generated module. Enable it in release/CI integration runs.
+// Exercises an independent generated module, without replace/workspace overrides.
+// Release CI uses the public proxy; prepublication tests may explicitly select a
+// private candidate proxy and must not describe it as public installation.
 func TestStandaloneScaffold(t *testing.T) {
 	if os.Getenv("CRPC_STANDALONE_INTEGRATION") != "1" {
 		t.Skip("set CRPC_STANDALONE_INTEGRATION=1 to resolve the real published SDK and build an independent project")
@@ -40,17 +41,17 @@ func TestStandaloneScaffold(t *testing.T) {
 	}
 
 	// First use the project exactly as generated: no manifest rewrites,
-	// replacement, workspace, sibling checkout or fabricated module proxy.
+	// replacement, workspace, sibling checkout or sibling SDK checkout.
 	standaloneGo(t, project, "off", "mod", "tidy")
 	var module struct {
 		Path, Version, Dir string
 		Replace            any
 		Main               bool
 	}
-	if err := json.Unmarshal(standaloneGo(t, project, "off", "list", "-m", "-json", "github.com/CellsWeb/crpc-go"), &module); err != nil {
+	if err := json.Unmarshal(standaloneGo(t, project, "off", "list", "-m", "-json", "github.com/CellsWeb/crpc-go/v2"), &module); err != nil {
 		t.Fatal(err)
 	}
-	if module.Path != "github.com/CellsWeb/crpc-go" || module.Version != "v1.0.0" || module.Replace != nil || module.Main {
+	if module.Path != "github.com/CellsWeb/crpc-go/v2" || module.Version != releasedSDKVersion || module.Replace != nil || module.Main {
 		t.Fatalf("expected actual released SDK without replacement, got %+v", module)
 	}
 	t.Logf("independent published SDK: %s@%s from %s", module.Path, module.Version, module.Dir)
@@ -75,7 +76,7 @@ func TestStandaloneScaffold(t *testing.T) {
 					Main bool
 					Dir  string
 				}
-				if err := json.Unmarshal(standaloneGo(t, project, workspace, "list", "-m", "-json", "github.com/CellsWeb/crpc-go"), &local); err != nil {
+				if err := json.Unmarshal(standaloneGo(t, project, workspace, "list", "-m", "-json", "github.com/CellsWeb/crpc-go/v2"), &local); err != nil {
 					t.Fatal(err)
 				}
 				if !local.Main || filepath.Clean(local.Dir) != repo {

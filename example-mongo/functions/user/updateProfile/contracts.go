@@ -1,6 +1,6 @@
 package updateprofile
 
-import "github.com/CellsWeb/crpc-go/pkg/rpc"
+import "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 
 type Input struct {
 	Name   string            `json:"name" doc:"User display name"`

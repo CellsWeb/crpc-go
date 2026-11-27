@@ -5,8 +5,8 @@ import (
 	"log"
 	"os"
 
-	"github.com/CellsWeb/crpc-go/pkg/nodebridge"
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/nodebridge"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 
 	_ "example-mongo/functions/public/hello"
 	_ "example-mongo/functions/system/ping"

@@ -3,7 +3,7 @@ package ping
 import (
 	"time"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 
 var Middlewares = rpc.DefineMiddlewares()

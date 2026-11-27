@@ -73,7 +73,7 @@ func ScaffoldMiddleware(baseDir, name, description string) error {
 	// 1. constants.go
 	constantsCode := fmt.Sprintf(`package %s
 
-import "github.com/CellsWeb/crpc-go/pkg/schema"
+import "github.com/CellsWeb/crpc-go/v2/pkg/schema"
 
 type Options struct {
 	// Add custom middleware options here
@@ -95,7 +95,7 @@ var HeadersSchema = schema.Object(map[string]*schema.SchemaRule{
 	runCode := fmt.Sprintf(`package %s
 
 import (
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 
 func init() {
@@ -153,7 +153,7 @@ func generateContractsCode(pkg, ns, fn string, isMultipart bool) string {
 		cType = "multipart/form-data"
 		return fmt.Sprintf(`package %s
 
-import "github.com/CellsWeb/crpc-go/pkg/rpc"
+import "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 
 const (
 	Namespace    = %q
@@ -180,7 +180,7 @@ type Output struct {
 
 	return fmt.Sprintf(`package %s
 
-import "github.com/CellsWeb/crpc-go/pkg/rpc"
+import "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 
 const (
 	Namespace    = %q
@@ -216,7 +216,7 @@ func generateMiddlewaresCode(pkg string, middlewares []string) string {
 
 	return fmt.Sprintf(`package %s
 
-import "github.com/CellsWeb/crpc-go/pkg/rpc"
+import "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 
 var Middlewares = rpc.DefineMiddlewares(%s)
 `, pkg, mwLines.String())
@@ -245,7 +245,7 @@ func generateRunCode(pkg string, isMultipart bool) string {
 import (
 	"time"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 
 func init() {

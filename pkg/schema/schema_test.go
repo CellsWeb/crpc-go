@@ -5,7 +5,7 @@ import (
 	"math"
 	"testing"
 
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 type TestUserStruct struct {

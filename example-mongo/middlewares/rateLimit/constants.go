@@ -1,6 +1,6 @@
 package ratelimit
 
-import "github.com/CellsWeb/crpc-go/pkg/schema"
+import "github.com/CellsWeb/crpc-go/v2/pkg/schema"
 
 type Options struct {
 	WindowSeconds int `json:"windowSeconds"`

@@ -12,7 +12,7 @@ package testing_test
 import (
     "testing"
     _ "docsexamples/functions/hello"
-    "github.com/CellsWeb/crpc-go/pkg/rpc"
+    "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 func TestHello(t *testing.T) {
     app, err := rpc.New(rpc.Config{RpcPath: "/rpc", CORS: &rpc.CorsConfig{AllowOrigins: []string{"*"}}})

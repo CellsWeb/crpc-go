@@ -29,7 +29,7 @@ func TestScaffoldModuleConfiguration(t *testing.T) {
 	if err := json.Unmarshal(output, &module); err != nil {
 		t.Fatal(err)
 	}
-	if module.Module.Path != "independent" || module.Go != "1.27.4" || len(module.Replace) != 0 || len(module.Require) != 1 || module.Require[0].Path != "github.com/CellsWeb/crpc-go" || module.Require[0].Version != releasedSDKVersion {
+	if module.Module.Path != "independent" || module.Go != "1.27.4" || len(module.Replace) != 0 || len(module.Require) != 1 || module.Require[0].Path != "github.com/CellsWeb/crpc-go/v2" || module.Require[0].Version != releasedSDKVersion {
 		t.Fatalf("unexpected standalone module: %s", output)
 	}
 	// Init must not create an implicit workspace that redirects sibling projects.
@@ -45,13 +45,14 @@ func TestScaffoldSDKVersion(t *testing.T) {
 		replacement         bool
 		want                string
 	}{
-		{"source", "github.com/CellsWeb/crpc-go", "(devel)", false, releasedSDKVersion},
-		{"missing_version", "github.com/CellsWeb/crpc-go", "", false, releasedSDKVersion},
-		{"released", "github.com/CellsWeb/crpc-go", "v1.0.0", false, "v1.0.0"},
-		{"versioned_prerelease", "github.com/CellsWeb/crpc-go", "v1.2.3-rc.1", false, "v1.2.3-rc.1"},
-		{"versioned_pseudo", "github.com/CellsWeb/crpc-go", "v1.0.1-0.20261117000000-abcdef123456", false, "v1.0.1-0.20261117000000-abcdef123456"},
+		{"source", "github.com/CellsWeb/crpc-go/v2", "(devel)", false, releasedSDKVersion},
+		{"missing_version", "github.com/CellsWeb/crpc-go/v2", "", false, releasedSDKVersion},
+		{"released", "github.com/CellsWeb/crpc-go/v2", "v2.0.0", false, "v2.0.0"},
+		{"versioned_prerelease", "github.com/CellsWeb/crpc-go/v2", "v2.2.3-rc.1", false, "v2.2.3-rc.1"},
+		{"versioned_pseudo", "github.com/CellsWeb/crpc-go/v2", "v2.0.1-0.20261117000000-abcdef123456", false, "v2.0.1-0.20261117000000-abcdef123456"},
+		{"legacy_module", "github.com/CellsWeb/crpc-go", "v1.0.2", false, releasedSDKVersion},
 		{"wrapper", "example.com/other-cli", "v9.0.0", false, releasedSDKVersion},
-		{"replaced", "github.com/CellsWeb/crpc-go", "v1.2.3", true, releasedSDKVersion},
+		{"replaced", "github.com/CellsWeb/crpc-go/v2", "v2.2.3", true, releasedSDKVersion},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			info := &debug.BuildInfo{Main: debug.Module{Path: tc.path, Version: tc.version}}
@@ -68,7 +69,7 @@ func TestScaffoldSDKVersion(t *testing.T) {
 	}
 	for _, key := range []string{"vcs", "vcs.revision", "vcs.modified", "vcs.time"} {
 		t.Run("local_"+key, func(t *testing.T) {
-			info := &debug.BuildInfo{Main: debug.Module{Path: "github.com/CellsWeb/crpc-go", Version: "v1.0.1-0.20261117000000-abcdef123456"}, Settings: []debug.BuildSetting{{Key: key, Value: "fixture"}}}
+			info := &debug.BuildInfo{Main: debug.Module{Path: "github.com/CellsWeb/crpc-go/v2", Version: "v2.0.1-0.20261117000000-abcdef123456"}, Settings: []debug.BuildSetting{{Key: key, Value: "fixture"}}}
 			if got := scaffoldSDKVersion(info); got != releasedSDKVersion {
 				t.Fatalf("unpublished VCS build selected %s", got)
 			}

@@ -8,12 +8,12 @@ import (
 	"strings"
 )
 
-// Source builds have no published module version. Use a real released fallback;
-// an explicit Go workspace can select an unreleased SDK checkout for development.
-const releasedSDKVersion = "v1.0.0"
+// Source builds target this major release. Before v2.0.0 publication, use an
+// explicit candidate workspace or private candidate module proxy for development.
+const releasedSDKVersion = "v2.0.0"
 
 func scaffoldSDKVersion(info *debug.BuildInfo) string {
-	if info == nil || info.Main.Path != "github.com/CellsWeb/crpc-go" || info.Main.Version == "" || info.Main.Version == "(devel)" || info.Main.Replace != nil {
+	if info == nil || info.Main.Path != "github.com/CellsWeb/crpc-go/v2" || info.Main.Version == "" || info.Main.Version == "(devel)" || info.Main.Replace != nil {
 		return releasedSDKVersion
 	}
 	// Go can derive a version from a local Git commit that was never published.
@@ -40,7 +40,7 @@ func InitProject(targetDir string) error {
 
 go 1.27.4
 
-require github.com/CellsWeb/crpc-go %s
+require github.com/CellsWeb/crpc-go/v2 %s
 `, projectName, sdkVersion)
 	_ = os.WriteFile(filepath.Join(targetDir, "go.mod"), []byte(goMod), 0644)
 
@@ -316,7 +316,7 @@ func (e *Engine) cleanStoragePath(inputPath string) string {
 	imageHandlerGo := `package imagehandler
 
 import (
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 	"` + projectName + `/utils/storage"
 )
 
@@ -415,7 +415,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 
 	// Register functions & middlewares via init()
 	_ "%s/functions/user/getProfile"
@@ -475,7 +475,7 @@ func main() {
 	_ = os.WriteFile(filepath.Join(targetDir, "cmd", "server", "main.go"), []byte(mainGo), 0644)
 
 	fmt.Printf("\n🎉 Project %s created successfully!\n", projectName)
-	fmt.Printf("SDK dependency: github.com/CellsWeb/crpc-go@%s\n", sdkVersion)
+	fmt.Printf("SDK dependency: github.com/CellsWeb/crpc-go/v2@%s\n", sdkVersion)
 	fmt.Printf("Next steps:\n  cd %s\n  go mod tidy\n  crpc-go dev\n", projectName)
 	return nil
 }

@@ -4,7 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 // CallOptions configures in-memory RPC execution parameters

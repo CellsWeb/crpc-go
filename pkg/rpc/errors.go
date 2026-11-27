@@ -7,7 +7,7 @@ import (
 	"log"
 	"runtime/debug"
 
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 // Standard Error Codes matching the CellsWeb RPC protocol

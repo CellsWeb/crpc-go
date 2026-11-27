@@ -3,7 +3,7 @@ package test
 import (
 	"testing"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 
 	_ "example/functions/user/getProfile"
 	_ "example/functions/user/updateProfile"

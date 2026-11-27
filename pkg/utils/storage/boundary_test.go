@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/CellsWeb/crpc-go/pkg/utils/storage"
+	"github.com/CellsWeb/crpc-go/v2/pkg/utils/storage"
 )
 
 func TestP1StorageSiblingPrefixBoundary(t *testing.T) {

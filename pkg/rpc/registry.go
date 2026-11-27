@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 // MiddlewareAttachment defines a named middleware with options attached to a function

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/CellsWeb/crpc-go/pkg/utils/storage"
+	"github.com/CellsWeb/crpc-go/v2/pkg/utils/storage"
 )
 
 func TestStorageLocalUploadAndTraversalProtection(t *testing.T) {

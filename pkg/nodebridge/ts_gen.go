@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 // GenerateTypeScriptDeclarations produces a strictly-typed TypeScript declaration file (.d.ts)

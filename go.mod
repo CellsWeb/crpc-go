@@ -1,4 +1,4 @@
-module github.com/CellsWeb/crpc-go
+module github.com/CellsWeb/crpc-go/v2
 
 go 1.27.4
 

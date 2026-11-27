@@ -7,9 +7,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/CellsWeb/crpc-go/pkg/nodebridge"
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/nodebridge"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 func main() {

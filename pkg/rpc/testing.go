@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/CellsWeb/crpc-go/pkg/schema"
+	"github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 // TestOptions configures test execution parameters

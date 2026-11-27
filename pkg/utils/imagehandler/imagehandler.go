@@ -1,8 +1,8 @@
 package imagehandler
 
 import (
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
-	"github.com/CellsWeb/crpc-go/pkg/utils/storage"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/utils/storage"
 )
 
 // ProcessImageField handles uploading a new file and cleaning up replaced images

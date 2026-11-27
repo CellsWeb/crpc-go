@@ -1,8 +1,10 @@
 # Release and migration
 
-The next, unpublished P1–P2 candidate has a separate
-[hardening migration checklist](hardening-migration.md). The released versions
-below remain historical/current public installation targets until publication.
+For the current unpublished2.0.0 candidate, follow the
+[v2 hardening migration](hardening-migration.md), including proxy, registration,
+client/React and Go `/v2` changes. The sections below retain historical v1
+migration information; they do not describe current candidate version selection.
+
 
 Version **v1.0.2** adds the stdio frame-limit correction to the earlier hardening/documentation fixes.
 The historical v1.0.0 tag predates these changes and remains unchanged. Use

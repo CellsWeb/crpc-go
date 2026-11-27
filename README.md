@@ -1,3 +1,5 @@
+> **2.0.0 release candidate — not published.** Installation commands on this branch target the planned v2 release. Use the inspected candidate artifacts for prepublication testing; public registries still serve the released v1 line.
+
 <p align="center">
   <a href="https://cellsweb.com" target="_blank" rel="noopener noreferrer">
     <img src="https://cellsweb.com/logo.svg" alt="CellsWeb Logo" width="340" style="background: rgba(255, 255, 255, 0.96); padding: 16px 24px; border-radius: 16px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08); display: inline-block; max-width: 100%;" />
@@ -30,11 +32,11 @@ uploads do not become live file objects over JSON IPC.
 
 ## Install the versioned SDK and CLI
 
-**github.com/CellsWeb/crpc-go@v1.0.2** includes the hardening, documentation
+**github.com/CellsWeb/crpc-go/v2@v2.0.0** includes the hardening, documentation
 parity, explicit HTTP null and standalone scaffold fixes. Use Go>=1.27.4:
 
 ```sh
-go install github.com/CellsWeb/crpc-go/cmd/crpc-go@v1.0.2
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
 crpc-go version
 crpc-go init my-api
 cd my-api
@@ -45,17 +47,17 @@ crpc-go dev
 ```
 
 Put GOBIN (or `$(go env GOPATH)/bin`) on PATH. The versioned CLI generates a
-matching SDK v1.0.2 dependency without a workspace or local replacement. For an
-existing module: `go get github.com/CellsWeb/crpc-go@v1.0.2`.
+matching SDK v2.0.0 dependency without a workspace or local replacement. For an
+existing module: `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`.
 
-Source/VCS-built CLIs still intentionally select the older v1.0.0 SDK fallback;
+Source/VCS-built CLIs also target SDK v2.0.0;
 use an explicit workspace when testing local SDK changes. The CLI display
 version alone does not identify its generated dependency. See
 [installation](docs/getting-started.md) and [migration](docs/migration.md).
 
 ## Executable typed server
 
-In a fresh Go module, `go get github.com/CellsWeb/crpc-go@v1.0.2`, then save this
+In a fresh Go module, `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`, then save this
 as `main.go`. The example registers before serving and uses explicit CORS/config.
 The documentation decision below is application configuration, not an implicit
 Go core environment parser.
@@ -67,8 +69,8 @@ package main
 import (
     "log"
     "os"
-    "github.com/CellsWeb/crpc-go/pkg/rpc"
-    "github.com/CellsWeb/crpc-go/pkg/schema"
+    "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
+    "github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 
 type Input struct { Name string `json:"name"` }

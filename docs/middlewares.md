@@ -10,8 +10,8 @@ package auth
 
 import (
     "strings"
-    "github.com/CellsWeb/crpc-go/pkg/rpc"
-    "github.com/CellsWeb/crpc-go/pkg/schema"
+    "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
+    "github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 type Session struct { UserID, Role string }
 // Application integration point; this example denies until it is implemented.

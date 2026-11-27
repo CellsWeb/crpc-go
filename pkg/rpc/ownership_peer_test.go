@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 
 // Go executes this pipeline synchronously, without Node's Promise.race. A

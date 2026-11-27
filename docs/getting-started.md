@@ -1,11 +1,13 @@
+> **2.0.0 release candidate — not published.** Installation commands on this branch target the planned v2 release. Use the inspected candidate artifacts for prepublication testing; public registries still serve the released v1 line.
+
 # Getting started
 
 ## Public installation
 
-Go>=1.27.4 is required. Module and CLI version **v1.0.2** use the same versioned release:
+Go>=1.27.4 is required. Module and CLI version **v2.0.0** use the same versioned release:
 
 ```sh
-go install github.com/CellsWeb/crpc-go/cmd/crpc-go@v1.0.2
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
 crpc-go version
 crpc-go init my-api
 cd my-api
@@ -16,16 +18,14 @@ crpc-go dev
 ```
 
 Put GOBIN, or the default Go bin directory, on PATH. The versioned installed CLI
-selects SDK v1.0.2 automatically. No parent checkout, replace directive or workspace
+selects SDK v2.0.0 automatically. No parent checkout, replace directive or workspace
 is required for generated applications. For an existing module, use
-`go get github.com/CellsWeb/crpc-go@v1.0.2`.
+`go get github.com/CellsWeb/crpc-go/v2@v2.0.0`.
 
-Local/VCS-stamped builds retain the older v1.0.0 fallback because a local Git
-revision may not identify published code. This is independent of the CLI's
-human-readable version. Use `go work init . /absolute/path/to/rpc-go` only for
-intentional local SDK development; keep machine-specific workspaces local.
-`GOWORK=off` selects the declared released dependency. The older v1.0.0 does not
-contain the v1.0.2 hardening fixes; prefer the versioned installed CLI for users.
+Local/VCS-stamped builds targetv2.0.0. This is independent of display version.
+Before publication, use an explicit workspace or private candidate module proxy;
+public resolution will not work until the v2 tag is published and propagated.
+Keep machine-specific workspaces local. Generated go.mod files need no replace.
 
 ## Generated layout and CLI
 

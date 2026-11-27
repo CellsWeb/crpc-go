@@ -1,9 +1,8 @@
 # P1–P2 hardening release candidate migration
 
-This is an **unpublished, version-neutral candidate** for independent release
-review. It does not change the versions already available from npm or the Go
-proxy. Keep the existing installation instructions for released artifacts until
-new versions are approved, published and tested from public registries.
+This is the coordinated **2.0.0 release candidate**, not a published release.
+The approved major version accounts for the intentional hardening changes below.
+Use candidate artifacts until public installation is independently verified.
 
 ## Shared contracts retained
 
@@ -94,7 +93,7 @@ size is not newly capped; applications must bound generated output.
 ```go
 package example
 
-import "github.com/CellsWeb/crpc-go/pkg/rpc"
+import "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 
 func config() rpc.Config {
     return rpc.Config{
@@ -107,24 +106,33 @@ func config() rpc.Config {
 }
 ```
 
-## Version and distribution proposal — approval required
+## v2 semantic import migration
 
-Recommend **Go module/CLI v2.0.0**, because fail-closed registration, proxy trust
-and required-output validation reject previously accepted programs/configuration.
-The existing candidate still uses `github.com/CellsWeb/crpc-go`, the v1 module
-path. **Do not tag this tree v2.0.0.** Go requires a
-[/v2 module path and matching imports](https://go.dev/doc/modules/major-version)
-for a root v2 module. Approve and verify that dedicated migration before release,
-including module/internal/example imports, CLI build metadata detection, generated
-imports/dependency selection and public installation commands. The code snippet
-above intentionally describes the current candidate's v1-path API, not a future
-published v2 import.
+The module is now **github.com/CellsWeb/crpc-go/v2**. Update application imports,
+module requirements and CLI installations together. After publication:
 
-No version/module path changes or new tags are part of this candidate. A source
-CLI still selects the real historical v1.0.0 fallback. Use an explicit local
-workspace for candidate testing. Only a real versioned installation plus
-`go list -m` proves release SDK selection; CLI display text alone does not. The
-future v2 CLI must generate the approved hardened v2 SDK, not the v1 fallback.
-No new mandatory init call or live middleware registration is introduced.
+```sh
+go get github.com/CellsWeb/crpc-go/v2@v2.0.0
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
+```
+
+Root tag `v2.0.0` must target this `/v2` tree. Keep all v1 tags unchanged. The CLI
+reports2.0.0 and generates `/v2` SDK requirements; source/VCS builds now target
+v2.0.0 instead of the incompatible historical v1 fallback. A versioned v2 module
+installation selects its actual module version. Before publication use an explicit
+candidate workspace or private candidate module proxy; fresh generated manifests
+contain no replace/workspace requirements. Public v2 resolution is not yet claimed.
 
 For the peer migration see [Node hardening migration](https://cellsweb.github.io/crpc-node/hardening-migration/).
+
+## Accepted performance and runtime limits
+
+The maintainer accepts the measured Bun Fetch cost of bounded incoming streams
+for v2. Local synthetic echo/multipart benchmarks showed roughly 20–29% lower
+throughput than the pre-hardening baseline. This is not a production guarantee.
+Two final safe-optimization experiments were rejected; no rejected prototype is
+included. Native Node JSON remains broadly stable. The verified Go multipart
+optimization is retained. Never bypass received-byte counting based on declared
+Content-Length. Existing file-array completion ordering, worker-context
+serialization and physical Hermes-device testing limitations remain. Bun may use
+`file` as the fallback name for a zero-byte multipart upload.

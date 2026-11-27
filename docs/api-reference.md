@@ -1,6 +1,6 @@
 # Public API reference
 
-Module version: github.com/CellsWeb/crpc-go@v1.0.2; see
+Module version: github.com/CellsWeb/crpc-go/v2@v2.0.0; see
 [installation](getting-started.md). Go >=1.27.4 is required.
 
 ## rpc

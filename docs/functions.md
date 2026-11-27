@@ -9,8 +9,8 @@ below are compiled together as a small application.
 package hello
 
 import (
-    "github.com/CellsWeb/crpc-go/pkg/rpc"
-    "github.com/CellsWeb/crpc-go/pkg/schema"
+    "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
+    "github.com/CellsWeb/crpc-go/v2/pkg/schema"
 )
 type Input struct { Name string `json:"name" doc:"Caller name"` }
 type Output struct { Greeting string `json:"greeting"` }
@@ -28,7 +28,7 @@ func init() {
 ```go
 package hello
 
-import "github.com/CellsWeb/crpc-go/pkg/rpc"
+import "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 func Run(_ *rpc.Context, input Input) (*Output, error) {
     return &Output{Greeting: "Hello, " + input.Name + "!"}, nil
 }

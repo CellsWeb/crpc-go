@@ -1,32 +1,16 @@
 # Release engineering and compatibility review
 
-The unpublished P1–P2 candidate recommends coordinated major versions; see
-[hardening migration](../hardening-migration.md). Version approval, Go semantic
-import migration and generated dependency updates are pre-publication gates,
-not completed work. Do not tag a root Go v2 module with the current v1 path or
-publish rehearsal npm tarballs under existing public versions.
+The coordinated **2.0.0 release candidate is unpublished**. Node core, client and
+initializer are2.0.0; Go module/CLI isv2.0.0 under
+`github.com/CellsWeb/crpc-go/v2`. Public v1 tags/artifacts remain immutable.
+Candidate tests use inspected npm tarballs and an explicitly private Go module
+proxy; they are not public installation checks. Follow the
+[hardening migration](../hardening-migration.md).
 
-Current documentation patch versions are Node core1.0.35/client1.0.26/scaffolder1.0.31,
-with runtime code/exports/dependencies unchanged from core1.0.34/client1.0.25/scaffolder1.0.30.
-Go module/CLI remains v1.0.2. The earlier client1.0.25 and Go v1.0.2 corrections
-are already publicly released; they must not be described as unpublished.
-Contributing a PR does not authorize pushing, tagging or publishing. Every release
-still requires author approval, validation and actual public-registry verification.
-
-## Version and artifact boundaries
-
-Node has three public npm workspaces plus a private root. Core runtime/helpers,
-client/React exports and the initializer have separate versions. Generated Node
-apps currently require core^1.0.34, so a new scaffolder must never require a core
-version that has not been published. Check actual registry state, not just local
-package manifests or a changed version string. Stable ranges do not select an
-unrelated prerelease; prerelease testing needs explicit versions/ranges/dist-tags.
-
-Go is one root module, github.com/CellsWeb/crpc-go. Root tags select both SDK and
-cmd/crpc-go; no separate invented CLI tag is needed. An installed versioned CLI
-uses its module version for the generated dependency. Source/VCS builds still
-use the real older v1.0.0 fallback; select a local SDK explicitly with a workspace.
-A CLI printing1.0.2 is not by itself evidence of generated SDK selection.
+Generated Node applications require core ^2.0.0. Generated Go applications require
+`github.com/CellsWeb/crpc-go/v2 v2.0.0` with no implicit replacement or workspace.
+Versioned CLI installations select their actual module version; source/VCS builds
+target v2.0.0. Never silently fall back to v1 during v2 release validation.
 
 ## Review and integration gates
 

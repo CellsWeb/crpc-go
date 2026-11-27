@@ -17,8 +17,8 @@ package main
 import (
     "log"
     _ "docsexamples/functions/hello"
-    "github.com/CellsWeb/crpc-go/pkg/rpc"
-    "github.com/CellsWeb/crpc-go/pkg/nodebridge"
+    "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
+    "github.com/CellsWeb/crpc-go/v2/pkg/nodebridge"
 )
 func main() {
     app, err := rpc.New(rpc.Config{RpcPath:"/rpc", CORS:&rpc.CorsConfig{AllowOrigins:[]string{"*"}}})

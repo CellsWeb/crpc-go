@@ -3,7 +3,7 @@ module example-mongo
 go 1.27.4
 
 require (
-	github.com/CellsWeb/crpc-go v0.0.0
+	github.com/CellsWeb/crpc-go/v2 v2.0.0
 	go.mongodb.org/mongo-driver/v2 v2.10.0
 )
 
@@ -20,4 +20,4 @@ require (
 	golang.org/x/text v0.43.0 // indirect
 )
 
-replace github.com/CellsWeb/crpc-go => ../
+replace github.com/CellsWeb/crpc-go/v2 => ../

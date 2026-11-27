@@ -15,7 +15,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 
 // BridgeRequest represents an IPC call from Node.js

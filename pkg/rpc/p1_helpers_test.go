@@ -2,7 +2,7 @@ package rpc_test
 
 import (
 	"encoding/json"
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 	"github.com/valyala/fasthttp"
 	"testing"
 )

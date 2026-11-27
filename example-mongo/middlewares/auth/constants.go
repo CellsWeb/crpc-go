@@ -1,6 +1,6 @@
 package auth
 
-import "github.com/CellsWeb/crpc-go/pkg/schema"
+import "github.com/CellsWeb/crpc-go/v2/pkg/schema"
 
 type Options struct {
 	Roles    []string `json:"roles,omitempty"`

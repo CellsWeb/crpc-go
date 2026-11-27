@@ -225,8 +225,8 @@ func buildGeneratedDocsServer(t *testing.T) (string, string) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	localMod := strings.Replace(string(mod), "module github.com/CellsWeb/crpc-go", "module app", 1)
-	localMod += fmt.Sprintf("\nrequire github.com/CellsWeb/crpc-go v0.0.0\nreplace github.com/CellsWeb/crpc-go => %s\n", filepath.ToSlash(repo))
+	localMod := strings.Replace(string(mod), "module github.com/CellsWeb/crpc-go/v2", "module app", 1)
+	localMod += fmt.Sprintf("\nrequire github.com/CellsWeb/crpc-go/v2 v2.0.0\nreplace github.com/CellsWeb/crpc-go/v2 => %s\n", filepath.ToSlash(repo))
 	writeFixture(t, filepath.Join(project, "go.mod"), localMod)
 	sum, err := os.ReadFile(filepath.Join(repo, "go.sum"))
 	if err != nil {
@@ -238,7 +238,7 @@ func buildGeneratedDocsServer(t *testing.T) (string, string) {
 	// Customize the generated Run implementation instead of registering a second
 	// auth middleware from another init function (now a correctly rejected duplicate).
 	writeFixture(t, filepath.Join(project, "middlewares/auth/run.go"), `package auth
-import "github.com/CellsWeb/crpc-go/pkg/rpc"
+import "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 func init() {
  rpc.RegisterMiddleware("auth", "Regression auth fixture", Run, OptionsSchema, HeadersSchema)
 }

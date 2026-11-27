@@ -15,7 +15,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/CellsWeb/crpc-go/pkg/rpc"
+	"github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 
 func p1BridgeApp(t *testing.T) *rpc.CoreRPC {

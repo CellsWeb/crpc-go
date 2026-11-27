@@ -8,7 +8,7 @@ keyword or union. Keep shared logical conformance tests for the contracts used.
 ```go
 package schemas
 
-import "github.com/CellsWeb/crpc-go/pkg/schema"
+import "github.com/CellsWeb/crpc-go/v2/pkg/schema"
 
 var Submission = schema.Object(map[string]*schema.SchemaRule{
 	"title":  schema.String().Min(1).Max(100),

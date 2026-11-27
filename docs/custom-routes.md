@@ -11,7 +11,7 @@ package main
 import (
     "log"
     _ "docsexamples/functions/hello"
-    "github.com/CellsWeb/crpc-go/pkg/rpc"
+    "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 func main() {
     app, err := rpc.New(rpc.Config{RpcPath:"/rpc", Host:"127.0.0.1", Port:4000,

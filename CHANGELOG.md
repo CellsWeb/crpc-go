@@ -1,16 +1,17 @@
 # Changelog
 
-## P1–P2 hardening candidate — unpublished; version pending approval
+## 2.0.0 — release candidate, unpublished
 
-- Validate registration integrity automatically; reject accidental duplicates.
-- Sanitize internal failures, contain supported RPC panics, enforce required nil
-  output contracts, and report serialization failure accurately once in telemetry.
-- Require trusted proxy peers, confine storage paths and retain upload ownership.
-- Bound Unix IPC admission, propagate write/serialization failures and provide
-  cancellation-aware socket shutdown without changing frame limits or IDs.
-- No module path/tag/version changes in this review tree. Proposed v2.0.0 requires
-  an independently reviewed /v2 module/import/scaffold migration before tagging.
-- See [hardening migration](docs/hardening-migration.md) for compatibility details.
+- Coordinated major release for fail-closed registry integrity, explicit trusted
+  proxy configuration, bounded intake/worker queues and upload ownership.
+- Preserve single-endpoint RPC, schemas, middleware and default HTTP 200 errors.
+- Validate malformed client envelopes and stabilize React callbacks/query keys.
+- Node packages and generated core dependency target 2.0.0; Go uses `/v2`, with
+  matching CLI version and generated SDK selection.
+- Retain verified Go multipart allocation optimization. Accept documented Bun
+  Fetch stream-bounding overhead; no rejected optimization prototype is included.
+- See [migration](docs/hardening-migration.md) before upgrading. This branch is not
+  evidence of public npm/Go-proxy publication.
 
 ## v1.0.2
 
