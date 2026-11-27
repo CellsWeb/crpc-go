@@ -22,15 +22,15 @@ Success normally carries status:"ok", data and optional metadata. Some Go paths
 omit nil output data under existing omitempty rules; explicit null input is a
 separate guarantee. Errors have status:"error",
 code, message and optional details/metadata. Successfully handled application
-errors use HTTP200 by default, with explicit opt-in HTTP status mapping.
+errors use HTTP 200 by default, with explicit opt-in HTTP status mapping.
 Framework/server framing errors, custom routes and unmatched paths may instead
 use transport statuses or different non-RPC bodies.
 
 Both interceptors in Node and sendErrorResponse in Go send their handled parsing
-errors through the default HTTP200 path too. **Do not claim all malformed JSON,
-routing conflicts or missing boundaries automatically become HTTP400.** Inspect
+errors through the default HTTP 200 path too. **Do not claim all malformed JSON,
+routing conflicts or missing boundaries automatically become HTTP 400.** Inspect
 which layer produced the failure, plus its configuration. Clients inspect the
-RPC status field instead of treating HTTP200 alone as success.
+RPC status field instead of treating HTTP 200 alone as success.
 
 ## Authentication, context and docs
 

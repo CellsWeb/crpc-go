@@ -1,10 +1,10 @@
-# Release and migration
+# Migration and historical releases
 
-For the current unpublished2.0.0 candidate, follow the
-[v2 hardening migration](hardening-migration.md), including proxy, registration,
-client/React and Go `/v2` changes. The sections below retain historical v1
-migration information; they do not describe current candidate version selection.
+Use the [v1-to-v2 checklist](hardening-migration.md) for the current published
+release. The notes below are historical v1 behavior, not current installation
+instructions or current source-build SDK selection.
 
+## Historical v1 notes
 
 Version **v1.0.2** adds the stdio frame-limit correction to the earlier hardening/documentation fixes.
 The historical v1.0.0 tag predates these changes and remains unchanged. Use

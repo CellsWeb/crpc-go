@@ -23,10 +23,9 @@ imported/registered deliberately; adding files is not function discovery.
 
 scaffoldSDKVersion reads runtime/debug build information. A proper versioned module
 installation selects its installed module version. Missing/wrong/replaced/devel or
-VCS-stamped source builds targetv2.0.0. This candidate is not yet published; do not claim a private-proxy
-installation proves public availability. A CLI installed from the versioned v2.0.0 module selects SDK v2.0.0. Release
-preparation validates this with an isolated candidate proxy; public installation
-must be checked again after the real tag is published.
+VCS-stamped source builds target v2.0.0. The module is public. Install the versioned
+CLI with `go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0`; it selects
+SDK v2.0.0. Check both `crpc-go version` and `go list -m` in the generated application.
 
 For local SDK development, create a disposable app and explicitly use go.work to
 select the checkout. Its generated go.mod stays portable without parent-relative

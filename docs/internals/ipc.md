@@ -22,7 +22,7 @@ ServeUnixSocket prepares a parent directory, refuses to replace non-socket paths
 checks for a stale socket path, binds and chmods the socket 0600. Its listener/socket
 cleanup is deferred when the function returns; abrupt process death may leave a
 socket path for the next startup to inspect. Use an application-owned location
-and supervisor policy. HTTP app shutdown does not stop this separate listener. The P2-B candidate adds
+and supervisor policy. HTTP app shutdown does not stop this separate listener. The v2 adds
 ServeUnixSocketContext for the process that owns its cancellation.
 
 Each accepted connection gets a goroutine; within that connection, the loop reads
@@ -37,7 +37,7 @@ new goroutine for every frame on that same connection.
   four-byte prefix is separate from the length-framed payload maximum.
 - readLineFrame uses buffered fragments and at most a capped overflow buffer,
   rejecting oversized/no-newline streams before unlimited allocation.
-- Read deadlines are reset to60s for each frame; write deadlines are30s. Partial
+- Read deadlines are reset to60s for each frame; write deadlines are 30s. Partial
   EOF/deadline/frame errors retire the connection. Valid framing with malformed
   request JSON yields an anonymous error and can continue at the next frame.
 - Responses are JSON-Lines for both accepted request framing modes.
@@ -90,9 +90,9 @@ Use the [public IPC usage guide](../node-ipc.md), build the maintained client an
 matching crpc.d.ts together, and inspect real-daemon/fault-proxy tests in
 [the testing map](testing.md). IPC transports JSON, not live HTTP File/Blob objects.
 
-## P2-B candidate: admission, shutdown and response I/O
+## v2: admission, shutdown and response I/O
 
-The unpublished candidate limits each Unix listener to128 accepted active/idle
+The v2 implementation limits each Unix listener to128 accepted active/idle
 connections. Excess accepted sockets close promptly without allocating a request
 handler goroutine or inventing an RPC envelope/ID. A slot remains occupied while
 its existing handler executes, even if the peer disconnects. Frames on each

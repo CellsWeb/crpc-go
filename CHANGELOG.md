@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 — release candidate, unpublished
+## 2.0.0 — published
 
 - Coordinated major release for fail-closed registry integrity, explicit trusted
   proxy configuration, bounded intake/worker queues and upload ownership.
@@ -10,8 +10,8 @@
   matching CLI version and generated SDK selection.
 - Retain verified Go multipart allocation optimization. Accept documented Bun
   Fetch stream-bounding overhead; no rejected optimization prototype is included.
-- See [migration](docs/hardening-migration.md) before upgrading. This branch is not
-  evidence of public npm/Go-proxy publication.
+- See [migration](docs/hardening-migration.md) before upgrading. Public npm and
+  Go proxy/checksum installations were verified.
 
 ## v1.0.2
 

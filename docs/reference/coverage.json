@@ -1,0 +1,23 @@
+{
+  "sourceCommit": "6b181b68ac93f106b25ecfb06f9fc8d15129c48b",
+  "records": 329,
+  "documented": 329,
+  "justifiedExclusions": [
+    {
+      "identifier": "unexported lower-case Go symbols and test fixtures",
+      "reason": "Implementation/testing symbols, not public SDK API."
+    },
+    {
+      "identifier": "nested example and example-mongo modules",
+      "reason": "Applications with independent module boundaries, not root SDK APIs."
+    }
+  ],
+  "missingReference": [],
+  "baselineExactIdentifierMentions": 84,
+  "beforeMentionMethod": "Exact text search only; not a claim of semantic coverage",
+  "behaviorLimitations": [
+    "pkg/schema:SchemaRule.Default",
+    "pkg/schema:SchemaRule.Pattern"
+  ],
+  "sourceAPIUnchanged": true
+}

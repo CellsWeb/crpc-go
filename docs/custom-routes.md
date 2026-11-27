@@ -10,14 +10,12 @@ package main
 
 import (
     "log"
-    _ "docsexamples/functions/hello"
     "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
 )
 func main() {
     app, err := rpc.New(rpc.Config{RpcPath:"/rpc", Host:"127.0.0.1", Port:4000,
         DocsEnabled:false, CORS:&rpc.CorsConfig{AllowOrigins:[]string{"http://localhost:3000"}}})
     if err != nil { log.Fatal(err) }
-    app.UseGlobalRegistry()
     app.GET("/health", func(c *rpc.HTTPContext) error { return c.SendString("OK") })
     app.POST("/example", func(c *rpc.HTTPContext) error { return c.Status(202).JSON(map[string]any{"accepted":true}) })
     if err := app.ListenAndServe(); err != nil { log.Fatal(err) }

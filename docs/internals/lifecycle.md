@@ -46,7 +46,7 @@ pointer sentinel distinguishes absent data (empty object) from explicit null
 
 Attachments are resolved and invoked in order; a missing middleware fails closed.
 Input goes through native schema.Validate. Handler invokes either the registered
-raw callback or Register's generic adapter. Successful output (including nil in the P2-B candidate) is checked
+raw callback or Register's generic adapter. Successful output (including nil in the v2) is checked
 when an output schema exists, then sendSuccessResponse serializes it. Validation
 and middleware/handler errors go through sendErrorResponse/dispatchError.
 
@@ -67,7 +67,7 @@ See [validation](validation.md) and [IPC](ipc.md) before editing shared behavior
 
 ## Error/telemetry and resource boundaries
 
-sendErrorResponse defaults to HTTP200; UseHttpStatusCodes invokes the explicit
+sendErrorResponse defaults to HTTP 200; UseHttpStatusCodes invokes the explicit
 mapper. Errors from malformed JSON, invalid routing and similar handled cases
 also use that default, contrary to a blanket400 claim. fasthttp body/parser errors,
 custom route errors and unmatched paths can occur outside the RPC wrapper.
@@ -85,7 +85,7 @@ When extending behavior, enumerate HTTP JSON, multipart, CallInMemory, CallRaw a
 bridge effects explicitly. A passing test for one is not coverage for all four
 separate execution sites. Use the [test map](testing.md), not an incidental refactor.
 
-## P2-B candidate: outputs, telemetry and cleanup
+## v2: outputs, telemetry and cleanup
 
 Required output schemas validate untyped nil instead of bypassing checks. Nil
 pointers/interfaces have the same null semantics as native schema.Optional;
@@ -99,7 +99,7 @@ exercise that validation. No new schema API or wire representation is introduced
 Success telemetry is emitted only after serialization succeeds. Serialization
 errors, including wrapped AppErrors from marshalers, are internal errors rather
 than public application denials. Safe fallback responses keep correlation metadata,
-use HTTP200 by default/500 in opt-in status mode, and emit exactly one error event.
+use HTTP 200 by default/500 in opt-in status mode, and emit exactly one error event.
 A malformed UTF-8 operational error also falls back to a safe internal envelope.
 
 Context cleanup already defers correctly in HTTP, CallInMemory and CallRaw, including

@@ -1,8 +1,8 @@
-# P1–P2 hardening release candidate migration
+# Migrate from v1 to v2
 
-This is the coordinated **2.0.0 release candidate**, not a published release.
-The approved major version accounts for the intentional hardening changes below.
-Use candidate artifacts until public installation is independently verified.
+Install the published 2.0.0 packages/module, then review the intentional compatibility
+changes below before deploying. Wire envelopes and default application HTTP 200 are
+preserved; old insecure configuration is not silently accepted.
 
 ## Shared contracts retained
 
@@ -18,8 +18,9 @@ are not a new supported wire format. No replacement docs-visibility flag exists.
 
 ## Registration and readiness
 
-Fix missing middleware references, invalid registry identifiers, broken companion
-modules and accidental duplicate keys before starting a server. Integrity checks
+Fix missing middleware references, broken companion modules and accidental
+duplicate keys before starting a server. Use valid HTTP routing identifiers;
+request identifier checks happen at transport intake. Integrity checks
 now run automatically through supported serving/invocation entrypoints; **do not
 add a mandatory initialization call**. An invalid registry cannot report healthy
 or dispatch work. Node retains filesystem discovery. Go retains global `init()`
@@ -106,22 +107,18 @@ func config() rpc.Config {
 }
 ```
 
-## v2 semantic import migration
-
-The module is now **github.com/CellsWeb/crpc-go/v2**. Update application imports,
-module requirements and CLI installations together. After publication:
+## Install the /v2 module
 
 ```sh
 go get github.com/CellsWeb/crpc-go/v2@v2.0.0
 go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
 ```
 
-Root tag `v2.0.0` must target this `/v2` tree. Keep all v1 tags unchanged. The CLI
-reports2.0.0 and generates `/v2` SDK requirements; source/VCS builds now target
-v2.0.0 instead of the incompatible historical v1 fallback. A versioned v2 module
-installation selects its actual module version. Before publication use an explicit
-candidate workspace or private candidate module proxy; fresh generated manifests
-contain no replace/workspace requirements. Public v2 resolution is not yet claimed.
+Update imports and requirements together. The real v2.0.0 tag points to a /v2
+module; v1 tags are unchanged. Installed CLI generates the matching /v2 SDK.
+Source/VCS CLI builds target the real releasedv2.0.0 fallback. Newly generated
+projects require no replacement or parent checkout. An explicit go.work remains
+available for deliberate local SDK development.
 
 For the peer migration see [Node hardening migration](https://cellsweb.github.io/crpc-node/hardening-migration/).
 

@@ -1,16 +1,8 @@
-# Release engineering and compatibility review
+# Release engineering
 
-The coordinated **2.0.0 release candidate is unpublished**. Node core, client and
-initializer are2.0.0; Go module/CLI isv2.0.0 under
-`github.com/CellsWeb/crpc-go/v2`. Public v1 tags/artifacts remain immutable.
-Candidate tests use inspected npm tarballs and an explicitly private Go module
-proxy; they are not public installation checks. Follow the
-[hardening migration](../hardening-migration.md).
-
-Generated Node applications require core ^2.0.0. Generated Go applications require
-`github.com/CellsWeb/crpc-go/v2 v2.0.0` with no implicit replacement or workspace.
-Versioned CLI installations select their actual module version; source/VCS builds
-target v2.0.0. Never silently fall back to v1 during v2 release validation.
+Node core/client/initializer 2.0.0 and Go /v2@v2.0.0 are published. Main source and
+public package/module installations were independently verified. Future releases
+still require explicit author approval and immutable version/tag handling.
 
 ## Review and integration gates
 

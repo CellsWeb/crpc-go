@@ -26,7 +26,9 @@ theme:
         name: Switch to dark mode
   features:
     - navigation.sections
-    - navigation.expand
+    - navigation.tabs
+    - navigation.indexes
+    - toc.follow
     - navigation.top
     - search.suggest
     - search.highlight
@@ -55,40 +57,75 @@ markdown_extensions:
   - attr_list
   - md_in_html
 
+extra_css:
+  - assets/stylesheets/learning.css
+
 nav:
   - Start:
       - Overview: index.md
-      - Install & Configure: getting-started.md
-      - Release & Migration: migration.md
-      - Hardening Candidate Migration: hardening-migration.md
-  - User Guides:
-      - Functions & Registration: functions.md
-      - Native Schemas: schemas.md
-      - Middleware & Context: middlewares.md
-      - Custom HTTP Routes: custom-routes.md
-      - Node IPC Client: node-ipc.md
-      - In-Memory Testing: testing.md
-      - Interactive API Docs: interactive-docs.md
-      - Deployment: deployment.md
+      - Install: getting-started.md
+      - Five-minute quickstart: quickstart.md
+      - Project structure: project-structure.md
+      - First function: functions.md
+      - Function options: function-options.md
+  - Build:
+      - Create/attach middleware: middlewares.md
+      - Authentication: authentication.md
+      - Header validation: headers.md
+      - Context and authorization: context.md
+      - Rate limiting: rate-limiting.md
+      - Configuration: configuration.md
+      - CORS and trusted proxies: security-configuration.md
+      - Deploy a server: deployment.md
+      - Request limits and cleanup: limits.md
+      - Error handling: errors.md
+      - API docs controls: interactive-docs.md
+      - In-process tests: testing.md
+  - Schemas and uploads:
+      - Inputs and outputs: schemas.md
+      - Multipart coercion: coercion.md
+      - Files and file arrays: uploads.md
+  - HTTP and IPC:
+      - HTTP integration: http.md
+      - Custom routes: custom-routes.md
+      - Node IPC quickstart: node-ipc.md
+      - IPC lifecycle: ipc-lifecycle.md
+      - Browser/React client: https://cellsweb.github.io/crpc-node/client/
   - Reference:
-      - Public Go API: api-reference.md
-      - Protocol Overview: architecture.md
-      - Benchmarks & Limits: benchmarks.md
-  - Contributor Guides:
+      - API index: api-reference.md
+      - Coverage and exclusions: reference/coverage.md
+      - RPC API: reference/rpc.md
+      - Native schema API: reference/schema.md
+      - Nodebridge API: reference/nodebridge.md
+      - IPC example client: reference/node-client.md
+      - Storage/image utilities: reference/utilities.md
+      - CLI commands and prompts: cli.md
+      - CLI source inventory: reference/cli.md
+      - Every environment key: reference/environment.md
+      - Defaults and limits: reference/limits.md
+      - Error codes: reference/errors.md
+      - Compatibility matrix: reference/compatibility.md
+      - v1 to v2 migration: hardening-migration.md
+      - Historical migrations: migration.md
+      - Troubleshooting: troubleshooting.md
+      - Recipes: recipes.md
+  - Advanced:
+      - Request lifecycle diagrams: architecture.md
+      - Performance and boundaries: benchmarks.md
+      - Source architecture: internals/index.md
+      - Protocol details: internals/protocol.md
+      - Pipeline internals: internals/lifecycle.md
+      - Registration internals: internals/registration.md
+      - Schema/error internals: internals/validation.md
+      - Transport internals: internals/transports.md
+      - IPC internals: internals/ipc.md
+      - Renderer internals: internals/renderer.md
+      - CLI internals: internals/tooling.md
+      - Testing internals: internals/testing.md
+      - Release engineering: internals/releasing.md
+  - Contribute:
       - Contributing: contributing.md
-      - Development Setup: development.md
-      - Source Map & Design: internals/index.md
-      - Shared Protocol: internals/protocol.md
-      - Request Lifecycle: internals/lifecycle.md
-      - Registration, Middleware & Context: internals/registration.md
-      - Native Schemas, Call APIs & Errors: internals/validation.md
-      - HTTP, Multipart & Uploads: internals/transports.md
-      - IPC & Client Lifecycle: internals/ipc.md
-      - Embedded Renderer: internals/renderer.md
-      - CLI & Scaffolding: internals/tooling.md
-      - Testing & Safe Extension: internals/testing.md
-      - Release Engineering: internals/releasing.md
-  - Community:
-      - Security Policy: security.md
-      - Code of Conduct: code-of-conduct.md
-      - Node Contributor Docs: https://cellsweb.github.io/crpc-node/internals/
+      - Development setup: development.md
+      - Security: security.md
+      - Code of conduct: code-of-conduct.md
+      - Other runtime: https://cellsweb.github.io/crpc-node/

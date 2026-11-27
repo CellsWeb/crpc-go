@@ -63,8 +63,7 @@ go build ./...
 ```
 
 Replace the absolute checkout path. Do not commit machine-specific workspaces.
-Source/VCS-built CLIs target SDK v2.0.0; before publication use an explicit
-candidate workspace or private module proxy.
+Source/VCS-built CLIs target SDK v2.0.0; for local SDK development use an explicit workspace.
 the versioned v2.0.0 CLI selects SDK v2.0.0. Check go list -m, not just the
 CLI display. Generated Go functions require explicit imports/registration;
 there is no Node-style filesystem discovery or --middlewares CLI flag.

@@ -47,7 +47,7 @@ creates the envelope. UseHttpStatusCodes chooses the explicit status mapper;
 otherwise handled application and parser errors return200. A library/framework
 framing rejection or custom route has its own status/body boundary.
 
-On the unpublished P1 hardening branch, HTTP, CallInMemory and CallRaw share
+On the published v2 implementation, HTTP, CallInMemory and CallRaw share
 internal-error projection: ordinary errors and internal_error AppErrors become
 `internal_error` with `An unexpected error occurred on the server.` Operational
 AppErrors (including wrapped ones) retain their code/message/details. Projection

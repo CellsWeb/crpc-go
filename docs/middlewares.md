@@ -1,57 +1,35 @@
-# Middleware and authentication
+# Create and attach middleware
 
-Go middleware receives `(*rpc.Context, headers, options)` and returns an error
-to stop processing. It runs before input validation and the handler. Store
-verified application state under a middleware-specific context key.
+A middleware receives context, headers and server-owned options; returning an error
+stops the call. Its context values are available to later middleware and the handler.
 
-<!-- compile-go: middlewares/auth/run.go -->
 ```go
-package auth
-
-import (
-    "strings"
-    "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
-    "github.com/CellsWeb/crpc-go/v2/pkg/schema"
-)
-type Session struct { UserID, Role string }
-// Application integration point; this example denies until it is implemented.
-var VerifyToken = func(_ string) (Session, error) {
-    return Session{}, rpc.NewError(rpc.ErrUnauthorized, "Configure credential verification")
-}
-func Run(ctx *rpc.Context, headers map[string]string, options map[string]any) error {
-    raw := headers["authorization"]
-    if !strings.HasPrefix(raw, "Bearer ") { return rpc.NewError(rpc.ErrUnauthorized, "Bearer credentials required") }
-    session, err := VerifyToken(strings.TrimPrefix(raw, "Bearer "))
-    if err != nil { return err }
-    if session.UserID == "" { return rpc.NewError(rpc.ErrUnauthorized, "Invalid credentials") }
-    role, _ := options["role"].(string)
-    if role != "" && session.Role != role { return rpc.NewError(rpc.ErrForbidden, "Insufficient role") }
-    ctx.Set("auth", session)
-    return nil
-}
-func init() {
-    rpc.RegisterMiddleware("auth", "Verify a bearer session and role", Run,
-        schema.Object(map[string]*schema.SchemaRule{"role": schema.Optional(schema.String())}),
-        schema.Object(map[string]*schema.SchemaRule{"authorization": schema.String().Describe("Bearer credentials")}),
-    )
-}
+app.RegisterMiddleware("apiKey", "Verify a service credential", recipes.APIKey, nil, nil)
+app.RegisterFunction(&rpc.FunctionDefinition{
+    Namespace: "service", FunctionName: "identity",
+    Middlewares: rpc.DefineMiddlewares(rpc.M("apiKey", nil)),
+    Handler: func(ctx *rpc.Context, _ any) (any, error) {
+        actor, _ := rpc.GetContext[string](ctx, "actor")
+        return map[string]any{"actor": actor}, nil
+    },
+})
 ```
 
-These option/header schemas are native documentation metadata. Go does not gain
-automatic middleware option/header validation from them; the application must
-validate its configuration and credentials. Node's middleware schema checks are
-different implementation semantics, while auth responsibility is shared.
+This attachment fragment belongs in a configured application; the complete
+[authentication recipe](authentication.md) defines recipes.APIKey. Global
+`rpc.RegisterMiddleware` is also available for init()-registered packages.
 
-Consume state with `rpc.GetContext[auth.Session](ctx,"auth")` after the matching
-middleware establishes it. Middleware namespacing organizes server-owned state;
-it is not a mechanism for accepting identity from caller JSON.
+| Argument / field | Required / behavior |
+|---|---|
+| name | unique middleware key |
+| description | documentation text; empty allowed |
+| handler | MiddlewareFn; must enforce its own credential/option policy |
+| optionsSchema / headersSchema | nil allowed; native **documentation metadata** |
+| attachment options | map[string]any, nil becomes an empty map via rpc.M |
 
-There is no supported remote middleware-skip/context-injection authentication
-workflow. Legacy Node IPC CallOptions fields named skipMiddlewares/context are
-retained/transmitted for compatibility, but the Go bridge ignores them and always
-uses the middleware pipeline. Forward credentials through headers instead.
+**Go does not automatically validate middleware headers/options from these
+schemas.** Validate application configuration and credentials inside your
+middleware. Node does validate its middleware schemas. Do not copy a Node security
+assumption into Go. Configured private option values are not rendered in docs.
 
-Generated middleware is an editable no-op stub, not production authentication.
-Docs show structural options/header schemas, descriptions and required status;
-they do not read live configured options/defaults. IsPublic is deprecated and
-ignored; it cannot grant or deny execution.
+[Complete API](reference/rpc.md) · [Context](context.md) · [Authentication](authentication.md).

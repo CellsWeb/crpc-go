@@ -82,9 +82,9 @@ Go has fasthttp and net/http entrypoints, not seven Go framework templates. The
 describes its different stream/Fetch boundaries. See [testing](testing.md) for
 exact Go HTTP and multipart regression files.
 
-## P2-A candidate: trusted upstream proxies
+## v2: trusted upstream proxies
 
-This describes the unpublished hardening candidate. Forwarding headers are ignored
+This describes the published v2 implementation. Forwarding headers are ignored
 unless `TrustProxy: true` **and** `TrustedProxies` explicitly includes the actual
 socket peer. Rules accept IP addresses and CIDRs; invalid rules fail New/Validate.
 IPv4-mapped peers normalize to IPv4; use IPv4 CIDRs, not mapped IPv6 CIDRs.
@@ -103,19 +103,19 @@ Choose addresses belonging to your own deployment. Starting at the socket, walk
 X-Forwarded-For right to left until the nearest untrusted hop; attacker-supplied
 prefixes beyond it are ignored. X-Real-IP is a fallback from a trusted peer only
 when X-Forwarded-For is absent. Missing peers, malformed relevant hops or chains
-over64 hops/4096 characters return `unknown`. Context.ClientIP and telemetry agree.
+over 64 hops/4096 characters return `unknown`. Context.ClientIP and telemetry agree.
 NewContext alone cannot accept a trust list without changing its public signature;
 its existing bool alone therefore uses the peer. The engine applies its compiled
 config policy. Never use forwarding metadata as authentication, and configure the
 proxy to replace or correctly append headers. Node uses the same logical policy.
 
-## P2-A candidate: streamed body limits
+## v2: streamed body limits
 
 Before JSON or multipart parsing, the engine checks known lengths and boundedly
 reads adaptor streams (at most MaxRequestBodySize +1 bytes), propagating read errors
 instead of silently consuming PostBody. Oversized input is payload_too_large;
 failed stream reads are invalid_body. CRPC-handled application errors remain
-HTTP200 unless status mapping is opted into. Native fasthttp may independently
+HTTP 200 unless status mapping is opted into. Native fasthttp may independently
 reject HTTP framing/body limits at the transport layer. Paired-header multipart
 authorization runs before engine body reads; headerless routing needs a bounded
 read first. Adaptor body streams close on every path. Already-buffered native

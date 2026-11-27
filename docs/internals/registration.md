@@ -17,7 +17,7 @@ all registry reads just because registration methods use locks. FormatFunctionKe
 trims components and joins namespace/function; HTTP route validation remains a
 separate boundary. SplitFunctionKey separates at the final dot for IPC/codegen.
 
-On the unpublished P1 hardening branch, readiness automatically validates every
+On the published v2 implementation, readiness automatically validates every
 registered function's middleware dependencies. Handler/NetHTTPHandler fail during
 construction on an invalid graph; Serve/ListenAndServe and stdio/Unix bridge
 startup validate before serving. CallInMemory and CallRaw validate before calling
@@ -63,7 +63,7 @@ It can use ctx.Set and typed GetContext to establish/retrieve trusted state.
 Context owns a synchronized key/value store, request identity, normalized headers,
 client IP/path and tracked files. Header/Headers are request data, not identity.
 TrustProxy enables forwarding only through explicit TrustedProxies addresses/CIDRs;
-a bare true does not trust arbitrary senders. See the [transport trust boundary](transports.md#p2-a-candidate-trusted-upstream-proxies).
+a bare true does not trust arbitrary senders. See the [transport trust boundary](transports.md#v2-trusted-upstream-proxies).
 Raw returns the request context only where a live HTTP request exists; in-memory
 and IPC callers must not depend on HTTP-only fields.
 
@@ -83,9 +83,9 @@ order/authorization, missing middleware, output errors and actual HTTP/IPC tests
 The [test map](testing.md) identifies exact files and API differences; do not add
 Node-style filesystem discovery as a contributor convenience.
 
-## P2-B candidate: registry collisions
+## v2: registry collisions
 
-In the unpublished candidate, duplicate function keys and middleware names latch
+In the v2 implementation, duplicate function keys and middleware names latch
 a startup integrity error and preserve the first definition. Global init-time
 registrations and instance registrations retain their existing signatures; existing
 Handler/Serve/CallInMemory/CallRaw/IPC readiness checks reject the invalid graph

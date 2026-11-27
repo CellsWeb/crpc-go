@@ -5,26 +5,11 @@ schema checks. They are not transport tests and do not bypass authorization.
 Call unwraps data/errors; CallRaw returns an envelope plus its helper error.
 An application error can be in that envelope even when the Go error return is nil.
 
-<!-- compile-go: testing/testing_test.go -->
 ```go
-package testing_test
-
-import (
-    "testing"
-    _ "docsexamples/functions/hello"
-    "github.com/CellsWeb/crpc-go/v2/pkg/rpc"
-)
-func TestHello(t *testing.T) {
-    app, err := rpc.New(rpc.Config{RpcPath: "/rpc", CORS: &rpc.CorsConfig{AllowOrigins: []string{"*"}}})
-    if err != nil { t.Fatal(err) }
-    app.UseGlobalRegistry()
-    caller := rpc.NewTestCaller(app)
-    response, err := caller.CallRaw("public.hello", map[string]any{"name":"Test"})
-    if err != nil || response == nil || response.Status != "ok" { t.Fatalf("%+v %v", response, err) }
-    response, err = caller.CallRaw("public.hello", map[string]any{"name":123})
-    if err != nil || response == nil || response.Code != rpc.ErrValidation { t.Fatalf("%+v %v", response, err) }
-}
+--8<-- "docs/examples/testing/hello_test.go"
 ```
+
+Save the test in your Go module, then run `go test ./...`.
 
 Both helpers support objects, arrays, scalars and nil subject to schemas. Return
 types differ: CallInMemory populates your output target; CallRaw exposes protocol
