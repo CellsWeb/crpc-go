@@ -16,56 +16,45 @@ type FunctionSpec struct {
 	Middlewares  []string `json:"middlewares,omitempty"`
 }
 
-// ScaffoldFunction generates the co-located files for an RPC function
-func ScaffoldFunction(baseDir, namespace, functionName string, isMultipart bool, middlewares []string) error {
+func planFunction(namespace, functionName string, isMultipart bool, middlewares []string) (scaffoldPlan, error) {
 	ns := strings.TrimSpace(namespace)
 	fn := strings.TrimSpace(functionName)
-	if ns == "" || fn == "" {
-		return fmt.Errorf("namespace and functionName are required")
+	if !scaffoldName.MatchString(ns) || !validScaffoldName(fn) {
+		return scaffoldPlan{}, fmt.Errorf("invalid namespace or functionName: use names, not paths")
 	}
-
-	targetDir := filepath.Join(baseDir, "functions", ns, fn)
-	if err := os.MkdirAll(targetDir, 0755); err != nil {
-		return fmt.Errorf("failed to create directory %s: %w", targetDir, err)
+	for _, name := range middlewares {
+		if !validScaffoldName(name) {
+			return scaffoldPlan{}, fmt.Errorf("invalid middleware name %q", name)
+		}
 	}
-
 	packageName := sanitizePackageName(fn)
+	return scaffoldPlan{target: filepath.Join("functions", ns, fn), files: []scaffoldFile{
+		{"contracts.go", generateContractsCode(packageName, ns, fn, isMultipart)},
+		{"middlewares.go", generateMiddlewaresCode(packageName, middlewares)},
+		{"run.go", generateRunCode(packageName, isMultipart)},
+	}}, nil
+}
 
-	// 1. Generate contracts.go
-	contractsContent := generateContractsCode(packageName, ns, fn, isMultipart)
-	if err := os.WriteFile(filepath.Join(targetDir, "contracts.go"), []byte(contractsContent), 0644); err != nil {
+// ScaffoldFunction creates a new target exclusively; existing targets are refused.
+func ScaffoldFunction(baseDir, namespace, functionName string, isMultipart bool, middlewares []string) error {
+	plan, err := planFunction(namespace, functionName, isMultipart, middlewares)
+	if err != nil {
 		return err
 	}
-
-	// 2. Generate middlewares.go
-	middlewaresContent := generateMiddlewaresCode(packageName, middlewares)
-	if err := os.WriteFile(filepath.Join(targetDir, "middlewares.go"), []byte(middlewaresContent), 0644); err != nil {
+	if err = writeScaffoldPlans(baseDir, []scaffoldPlan{plan}, writeScaffoldFiles); err != nil {
 		return err
 	}
-
-	// 3. Generate run.go
-	runContent := generateRunCode(packageName, isMultipart)
-	if err := os.WriteFile(filepath.Join(targetDir, "run.go"), []byte(runContent), 0644); err != nil {
-		return err
-	}
-
-	fmt.Printf("✓ Scaffolded function %s.%s at %s\n", ns, fn, targetDir)
+	fmt.Printf("✓ Scaffolded function %s.%s at %s\n", strings.TrimSpace(namespace), strings.TrimSpace(functionName), filepath.Join(baseDir, plan.target))
 	return nil
 }
 
-// ScaffoldMiddleware generates boilerplate for a reusable middleware
-func ScaffoldMiddleware(baseDir, name, description string) error {
+func planMiddleware(name, description string) (scaffoldPlan, error) {
 	mwName := strings.TrimSpace(name)
-	if mwName == "" {
-		return fmt.Errorf("middleware name is required")
+	if !validScaffoldName(mwName) {
+		return scaffoldPlan{}, fmt.Errorf("invalid middleware name: use a name, not a path")
 	}
 	if description == "" {
 		description = fmt.Sprintf("Middleware %s", mwName)
-	}
-
-	targetDir := filepath.Join(baseDir, "middlewares", mwName)
-	if err := os.MkdirAll(targetDir, 0755); err != nil {
-		return fmt.Errorf("failed creating directory %s: %w", targetDir, err)
 	}
 
 	packageName := sanitizePackageName(mwName)
@@ -87,9 +76,6 @@ var HeadersSchema = schema.Object(map[string]*schema.SchemaRule{
 	// Add required HTTP headers schema here
 })
 `, packageName)
-	if err := os.WriteFile(filepath.Join(targetDir, "constants.go"), []byte(constantsCode), 0644); err != nil {
-		return err
-	}
 
 	// 2. run.go
 	runCode := fmt.Sprintf(`package %s
@@ -108,20 +94,37 @@ func Run(ctx *rpc.Context, headers map[string]string, options map[string]any) er
 	return nil
 }
 `, packageName, mwName, description)
-	if err := os.WriteFile(filepath.Join(targetDir, "run.go"), []byte(runCode), 0644); err != nil {
+	return scaffoldPlan{target: filepath.Join("middlewares", mwName), files: []scaffoldFile{{"constants.go", constantsCode}, {"run.go", runCode}}}, nil
+}
+
+// ScaffoldMiddleware creates a new middleware without replacing existing files.
+func ScaffoldMiddleware(baseDir, name, description string) error {
+	plan, err := planMiddleware(name, description)
+	if err != nil {
 		return err
 	}
-
-	fmt.Printf("✓ Scaffolded middleware %s at %s\n", mwName, targetDir)
+	if err = writeScaffoldPlans(baseDir, []scaffoldPlan{plan}, writeScaffoldFiles); err != nil {
+		return err
+	}
+	fmt.Printf("✓ Scaffolded middleware %s at %s\n", strings.TrimSpace(name), filepath.Join(baseDir, plan.target))
 	return nil
 }
 
 // ScaffoldBatch processes a JSON array of FunctionSpecs
 func ScaffoldBatch(baseDir string, specs []FunctionSpec) error {
+	plans := make([]scaffoldPlan, 0, len(specs))
 	for _, s := range specs {
-		if err := ScaffoldFunction(baseDir, s.Namespace, s.FunctionName, s.Multipart, s.Middlewares); err != nil {
+		plan, err := planFunction(s.Namespace, s.FunctionName, s.Multipart, s.Middlewares)
+		if err != nil {
 			return err
 		}
+		plans = append(plans, plan)
+	}
+	if err := writeScaffoldPlans(baseDir, plans, writeScaffoldFiles); err != nil {
+		return err
+	}
+	for i, plan := range plans {
+		fmt.Printf("✓ Scaffolded function %s.%s at %s\n", strings.TrimSpace(specs[i].Namespace), strings.TrimSpace(specs[i].FunctionName), filepath.Join(baseDir, plan.target))
 	}
 	return nil
 }

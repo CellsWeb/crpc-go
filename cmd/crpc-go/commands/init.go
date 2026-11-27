@@ -28,10 +28,17 @@ func scaffoldSDKVersion(info *debug.BuildInfo) string {
 
 // InitProject scaffolds a complete, production-ready CellsWeb RPC Go project
 func InitProject(targetDir string) error {
+	targetDir = filepath.Clean(targetDir)
 	projectName := filepath.Base(targetDir)
-	if err := os.MkdirAll(targetDir, 0755); err != nil {
+	if _, err := os.Lstat(targetDir); err == nil {
+		return scaffoldConflict(targetDir)
+	} else if !os.IsNotExist(err) {
 		return err
 	}
+	if !scaffoldProjectName.MatchString(projectName) {
+		return fmt.Errorf("invalid project directory name %q", projectName)
+	}
+	files := []scaffoldFile{}
 
 	// 1. go.mod
 	buildInfo, _ := debug.ReadBuildInfo()
@@ -42,7 +49,7 @@ go 1.27.4
 
 require github.com/CellsWeb/crpc-go/v2 %s
 `, projectName, sdkVersion)
-	_ = os.WriteFile(filepath.Join(targetDir, "go.mod"), []byte(goMod), 0644)
+	files = append(files, scaffoldFile{"go.mod", goMod})
 
 	// 2. .env.example & .env
 	envContent := `# Neither the generated binary nor crpc-go dev automatically loads .env.
@@ -57,8 +64,8 @@ DOCS_ENABLED=true
 DOCS_PATH=/docs
 NODE_ENV=development
 `
-	_ = os.WriteFile(filepath.Join(targetDir, ".env.example"), []byte(envContent), 0644)
-	_ = os.WriteFile(filepath.Join(targetDir, ".env"), []byte(envContent), 0644)
+	files = append(files, scaffoldFile{".env.example", envContent})
+	files = append(files, scaffoldFile{".env", envContent})
 
 	// 3. Makefile
 	makefile := `dev:
@@ -70,11 +77,9 @@ build:
 test:
 	go test -v ./...
 `
-	_ = os.WriteFile(filepath.Join(targetDir, "Makefile"), []byte(makefile), 0644)
+	files = append(files, scaffoldFile{"Makefile", makefile})
 
 	// 4. storage and imagehandler utilities (bonus headstart)
-	_ = os.MkdirAll(filepath.Join(targetDir, "utils", "storage"), 0755)
-	_ = os.MkdirAll(filepath.Join(targetDir, "utils", "imagehandler"), 0755)
 
 	storageGo := `package storage
 
@@ -97,10 +102,10 @@ const (
 )
 
 type UploadResult struct {
-	URL     string `+"`"+`json:"url"`+"`"+`
-	FullURL string `+"`"+`json:"fullUrl"`+"`"+`
-	Path    string `+"`"+`json:"path"`+"`"+`
-	Name    string `+"`"+`json:"name"`+"`"+`
+	URL     string ` + "`" + `json:"url"` + "`" + `
+	FullURL string ` + "`" + `json:"fullUrl"` + "`" + `
+	Path    string ` + "`" + `json:"path"` + "`" + `
+	Name    string ` + "`" + `json:"name"` + "`" + `
 }
 
 type Config struct {
@@ -311,7 +316,7 @@ func (e *Engine) cleanStoragePath(inputPath string) string {
 	return filepath.Clean(p)
 }
 `
-	_ = os.WriteFile(filepath.Join(targetDir, "utils", "storage", "storage.go"), []byte(storageGo), 0644)
+	files = append(files, scaffoldFile{filepath.Join("utils", "storage", "storage.go"), storageGo})
 
 	imageHandlerGo := `package imagehandler
 
@@ -394,19 +399,36 @@ func ProcessMultipleImageFields(files []*rpc.UploadedFile, dir string, removeLis
 	return finalURLs, nil
 }
 `
-	_ = os.WriteFile(filepath.Join(targetDir, "utils", "imagehandler", "imagehandler.go"), []byte(imageHandlerGo), 0644)
+	files = append(files, scaffoldFile{filepath.Join("utils", "imagehandler", "imagehandler.go"), imageHandlerGo})
 
 	// 5. Scaffold sample middleware: auth
-	_ = ScaffoldMiddleware(targetDir, "auth", "Validates Bearer token and injects auth context")
+	middleware, err := planMiddleware("auth", "Validates Bearer token and injects auth context")
+	if err != nil {
+		return err
+	}
+	for _, f := range middleware.files {
+		files = append(files, scaffoldFile{filepath.Join(middleware.target, f.name), f.content})
+	}
 
 	// 6. Scaffold sample function: user.getProfile
-	_ = ScaffoldFunction(targetDir, "user", "getProfile", false, []string{"auth"})
+	profile, err := planFunction("user", "getProfile", false, []string{"auth"})
+	if err != nil {
+		return err
+	}
+	for _, f := range profile.files {
+		files = append(files, scaffoldFile{filepath.Join(profile.target, f.name), f.content})
+	}
 
 	// 7. Scaffold sample function: user.updateProfile (multipart)
-	_ = ScaffoldFunction(targetDir, "user", "updateProfile", true, []string{"auth"})
+	upload, err := planFunction("user", "updateProfile", true, []string{"auth"})
+	if err != nil {
+		return err
+	}
+	for _, f := range upload.files {
+		files = append(files, scaffoldFile{filepath.Join(upload.target, f.name), f.content})
+	}
 
 	// 8. cmd/server/main.go
-	_ = os.MkdirAll(filepath.Join(targetDir, "cmd", "server"), 0755)
 	mainGo := fmt.Sprintf(`package main
 
 import (
@@ -472,7 +494,10 @@ func main() {
 	}
 }
 `, projectName, projectName, projectName)
-	_ = os.WriteFile(filepath.Join(targetDir, "cmd", "server", "main.go"), []byte(mainGo), 0644)
+	files = append(files, scaffoldFile{filepath.Join("cmd", "server", "main.go"), mainGo})
+	if err := writeScaffoldPlans(filepath.Dir(targetDir), []scaffoldPlan{{target: projectName, files: files}}, writeScaffoldFiles); err != nil {
+		return err
+	}
 
 	fmt.Printf("\n🎉 Project %s created successfully!\n", projectName)
 	fmt.Printf("SDK dependency: github.com/CellsWeb/crpc-go/v2@%s\n", sdkVersion)

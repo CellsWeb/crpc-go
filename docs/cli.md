@@ -1,5 +1,19 @@
 # Go CLI commands and flags
 
+## Non-destructive generation
+
+`init`, `create:function` and `create:middleware` create **new targets only**. An
+existing directory (even empty), file or symlink is refused with a nonzero CLI
+exit. There is no merge, force or overwrite mode. Manually review, remove or
+rename the existing target before rerunning. An existing namespace parent is
+allowed. The exported scaffold functions return an error for the same conflicts.
+
+Function batch/file generation preflights every name, target and duplicate before
+writing. On I/O failure, cleanup removes only unchanged artifacts created by that
+invocation. Edited/injected files and nonempty directories are retained when
+ownership is uncertain. Generation is not an update command.
+
+
 ```sh
 crpc-go init my-api
 crpc-go create:function --ns catalog --name get
