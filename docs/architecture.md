@@ -15,7 +15,7 @@ sequenceDiagram
     H->>H: Bound body and validate routing
     H->>R: Resolve function key
     R-->>H: Function and ordered attachments
-    H->>M: Verify headers, credentials, context
+    H->>M: Run configured application middleware
     M-->>H: Trusted context or error
     H->>V: Validate input
     V->>F: Typed/validated input
@@ -61,7 +61,7 @@ application authorization.
 ```mermaid
 flowchart TD
     A[Multipart request] --> B{Both routing headers?}
-    B -->|yes| C[Resolve route and run access middleware]
+    B -->|yes| C[Resolve route and run attached middleware]
     B -->|neither| D[Read routing text parts before file parts]
     B -->|only one| X[Reject]
     D --> C

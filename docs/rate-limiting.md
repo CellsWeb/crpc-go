@@ -1,4 +1,7 @@
-# Rate-limit through middleware
+# Optional application recipe: rate limiting
+
+Rate limiting here is an editable application policy, not privileged framework
+middleware or a mandatory quota system.
 
 Go exports the rate_limited error code, not a built-in distributed limiter or
 rpc.Config quota field. Attach application middleware enforcing your chosen policy.

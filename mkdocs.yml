@@ -70,10 +70,8 @@ nav:
       - Function options: function-options.md
   - Build:
       - Create/attach middleware: middlewares.md
-      - Authentication: authentication.md
       - Header validation: headers.md
-      - Context and authorization: context.md
-      - Rate limiting: rate-limiting.md
+      - Context and typing: context.md
       - Configuration: configuration.md
       - CORS and trusted proxies: security-configuration.md
       - Deploy a server: deployment.md
@@ -108,7 +106,10 @@ nav:
       - v1 to v2 migration: hardening-migration.md
       - Historical migrations: migration.md
       - Troubleshooting: troubleshooting.md
-      - Recipes: recipes.md
+  - Recipes:
+      - Optional application policies: recipes.md
+      - Service-credential example: authentication.md
+      - Rate-limit example: rate-limiting.md
   - Advanced:
       - Request lifecycle diagrams: architecture.md
       - Performance and boundaries: benchmarks.md

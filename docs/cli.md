@@ -29,3 +29,10 @@ for single-function CLI mode and no function-level worker flag.
 Go's flag parser expects flags after the command, before extra positional values.
 No hidden interactive prompts or unsupported Go authentication flags are documented.
 [Generated project layout](project-structure.md) · [SDK version selection](internals/tooling.md).
+
+!!! warning "Current generator limitations"
+    create:function without flags prints usage and exits1: no wizard exists.
+    Function and middleware generation overwrite existing target files without
+    duplicate checks. Use fresh names, preserve customizations, and import new
+    packages explicitly. Context dependencies are ordered application attachments,
+    not declarations discovered by the CLI. These gaps require separate implementation.
