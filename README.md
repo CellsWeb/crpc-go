@@ -53,6 +53,24 @@ use an explicit workspace when testing local SDK changes. The CLI display
 version alone does not identify its generated dependency. See
 [installation](docs/getting-started.md) and [migration](docs/migration.md).
 
+## Generate before customizing
+
+CellsWeb RPC does not provide built-in authentication, identity, sessions or RBAC.
+Middleware and auth/rate/storage starter examples are ordinary application code.
+
+```sh
+crpc-go create:middleware --name tenantResolver
+crpc-go create:function --ns catalog --name describe
+```
+
+Go v2 currently requires flags; it has no function wizard or duplicate-overwrite
+protection. Use fresh names, import new packages in main, then edit generated
+contracts.go, middlewares.go and run.go. Ordered middleware and context remain
+application-defined; typed retrieval does not prove dependencies at compile time.
+
+[CLI-first quickstart](docs/quickstart.md) · [Annotated files](docs/project-structure.md) ·
+[Middleware and context](docs/middlewares.md).
+
 ## Executable typed server
 
 In a fresh Go module, `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`, then save this

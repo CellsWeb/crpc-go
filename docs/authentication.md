@@ -1,4 +1,7 @@
-# Verify credentials before execution
+# Optional application recipe: service credentials
+
+This optional recipe is application code. CellsWeb RPC provides no built-in
+authentication, identity management, sessions or RBAC.
 
 Use middleware to authenticate a caller. This complete shared-service-key recipe
 uses application-owned APP_API_TOKEN; it is not a built-in rpc.Config field.

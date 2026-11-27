@@ -1,10 +1,15 @@
-# Recipes by task
+# Optional application recipes
+
+These recipes are ordinary application code. Auth, identity, rate limiting and
+storage policies are developer-defined; starter files are not privileged runtime
+features. Start with the [neutral middleware guide](middlewares.md).
 
 | I want to… | Starting point |
 |---|---|
 | Build my first endpoint | [Quickstart](quickstart.md) |
-| Verify a service key | [Authentication](authentication.md) |
-| Carry trusted actor state | [Context](context.md) |
+| Verify a service key | [Optional credential recipe](authentication.md) |
+| Choose a request-rate policy | [Optional rate-limit recipe](rate-limiting.md) |
+| Pass metadata between middleware | [Context](context.md) |
 | Reject unknown fields | [Schema rules](schemas.md) |
 | Handle text + files | [Uploads](uploads.md) |
 | Put a reverse proxy in front | [CORS and proxy trust](security-configuration.md) |

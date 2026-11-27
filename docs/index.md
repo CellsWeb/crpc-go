@@ -4,47 +4,46 @@
   </a>
 </p>
 
-# Build functions. Call one endpoint.
+# Generate first. Customize second.
 
-CellsWeb RPC validates inputs, runs server-owned middleware, invokes a registered
-function and returns a structured result. **2.0.0 is published.**
+CellsWeb RPC runs developer-defined functions and middleware through one RPC endpoint.
+**It does not provide built-in authentication, identity, RBAC or sessions.**
 
-```json
-{"namespace":"public","functionName":"hello","data":{"name":"Ada"}}
+**Use a fresh project and new names:** current Go generators can overwrite
+customized files. The commands below are creation steps, not update commands.
+
+```sh
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
+crpc-go init my-api
+cd my-api
+go mod tidy
+crpc-go create:middleware --name tenantResolver
+crpc-go create:function --ns catalog --name describe
+go run ./cmd/server
 ```
 
-<div class="grid cards" markdown>
+Go v2.0.0 has **no interactive function wizard or duplicate-overwrite protection**.
+Use fresh names: rerunning these generators can replace customized files. Import
+new packages in cmd/server/main.go before serving; see the quickstart.
 
-- **Start in five minutes**
+The CLI writes the contract, attachment list and handler. Edit those generated
+files; you do not need to assemble the directory boilerplate yourself.
 
-    [Install and run your first app](quickstart.md)
-
-- **Write a function**
-
-    [Function files and contracts](functions.md)
-
-- **Find an option**
-
-    [Complete public API](api-reference.md) · [Defaults and limits](reference/limits.md)
-
-- **Upgrade safely**
-
-    [Migrate v1 → v2](hardening-migration.md) · [Node site](https://cellsweb.github.io/crpc-node/)
-
-</div>
-
-| Build this | Start here |
+| Your next step | Guide |
 |---|---|
-| Validated JSON operations | [Inputs and outputs](schemas.md) |
-| Authenticated requests | [Authentication and authorization](authentication.md) |
-| File uploads | [Multipart and files](uploads.md) |
-| A web or mobile frontend | [Client SDK](https://cellsweb.github.io/crpc-node/client/) |
-| An existing HTTP application | [HTTP integration](http.md) |
-| Production configuration | [Configuration](configuration.md) · [Troubleshooting](troubleshooting.md) |
+| Create and call an operation | [CLI-first quickstart](quickstart.md) |
+| Edit generated input/output and business logic | [Customize a function](functions.md) |
+| Write ordinary middleware and chain context | [Create middleware](middlewares.md) |
+| Locate a generated file | [Annotated project tree](project-structure.md) |
+| Find every flag or public option | [CLI reference](cli.md) · [API reference](api-reference.md) |
+| Add an application policy | [Optional recipes](recipes.md) |
 
-HTTP application errors use **200 by default**; inspect `status` and `code`.
-Authentication belongs to middleware. Documentation visibility is a global setting;
-`isPublic` / `IsPublic` is ignored deprecated metadata.
+Middleware can read headers and server-configured options, return/store context,
+and pass values to the next attachment or handler. No middleware name is privileged
+by the RPC execution engine. Auth, rate-limit and storage code in starter projects
+is editable application code, not a mandatory framework policy.
 
-[Understand the lifecycle](architecture.md) or [browse contributor internals](internals/index.md)
-when you need the implementation details.
+[Install/prerequisites](getting-started.md) · [Migration](hardening-migration.md) ·
+[Other runtime](https://cellsweb.github.io/crpc-node/).
+**2.0.0 is published.** Existing error envelopes, HTTP 200 application errors and
+transport limits are unchanged.
