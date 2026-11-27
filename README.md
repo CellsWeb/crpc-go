@@ -34,7 +34,7 @@ uploads do not become live file objects over JSON IPC.
 parity, explicit HTTP null and standalone scaffold fixes. Use Go>=1.27.4:
 
 ```sh
-go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@latest
 crpc-go version
 crpc-go init my-api
 cd my-api
@@ -45,7 +45,7 @@ crpc-go dev
 ```
 
 Put GOBIN (or `$(go env GOPATH)/bin`) on PATH. The versioned CLI generates a
-matching SDK v2.0.0 dependency without a workspace or local replacement. For an
+matching tagged SDK dependency without a workspace or local replacement. For an
 existing module: `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`.
 
 Source/VCS-built CLIs also target SDK v2.0.0;
@@ -63,8 +63,9 @@ crpc-go create:middleware --name tenantResolver
 crpc-go create:function --ns catalog --name describe
 ```
 
-Go v2 currently requires flags; it has no function wizard or duplicate-overwrite
-protection. Use fresh names, import new packages in main, then edit generated
+Go requires flags and has no function wizard. Every generator refuses an existing
+final target, including an empty directory; it never replaces customizations.
+[Release availability](docs/cli.md#release-availability). Import new packages in main, then edit generated
 contracts.go, middlewares.go and run.go. Ordered middleware and context remain
 application-defined; typed retrieval does not prove dependencies at compile time.
 

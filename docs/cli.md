@@ -1,5 +1,16 @@
 # Go CLI commands and flags
 
+## Release availability
+
+These pages describe the integrated, independently verified scaffolder fix; it is
+**not included in the published v2.0.0 tools**. v2.0.0 itself is already published.
+Commands using `@latest` below are intended for use after fixed releases become
+available. This integration does not assign or publish a new version.
+
+**Deployment gate:** publish and publicly verify the fixed core/initializer and
+Go CLI before deploying these guides. Until then, use this candidate only in an
+explicit private test environment. [Historical behavior and migration](migration.md#scaffolder-safety-migration).
+
 ## Non-destructive generation
 
 `init`, `create:function` and `create:middleware` create **new targets only**. An
@@ -18,7 +29,7 @@ ownership is uncertain. Generation is not an update command.
 crpc-go init my-api
 crpc-go create:function --ns catalog --name get
 crpc-go create:function --ns media --name upload --multipart
-crpc-go create:middleware --name apiKey --desc 'Verify a service key'
+crpc-go create:middleware --name tenantResolver --desc 'Resolve application metadata'
 crpc-go build
 crpc-go version
 ```
@@ -46,7 +57,7 @@ No hidden interactive prompts or unsupported Go authentication flags are documen
 
 !!! warning "Current generator limitations"
     create:function without flags prints usage and exits1: no wizard exists.
-    Function and middleware generation overwrite existing target files without
-    duplicate checks. Use fresh names, preserve customizations, and import new
-    packages explicitly. Context dependencies are ordered application attachments,
-    not declarations discovered by the CLI. These gaps require separate implementation.
+    Existing final targets are refused, including empty folders; no replacement
+    prompt or override exists. Import new packages explicitly. Context dependencies
+    are ordered application attachments, not declarations discovered by the CLI.
+    The missing wizard and dependency inference remain separate capabilities.

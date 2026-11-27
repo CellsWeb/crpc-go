@@ -9,11 +9,12 @@
 CellsWeb RPC runs developer-defined functions and middleware through one RPC endpoint.
 **It does not provide built-in authentication, identity, RBAC or sessions.**
 
-**Use a fresh project and new names:** current Go generators can overwrite
-customized files. The commands below are creation steps, not update commands.
+**Generate into new final targets:** existing directories, even empty ones, files
+and symlinks cause refusal without modification. These are creation commands.
+[Release availability](cli.md#release-availability).
 
 ```sh
-go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@latest
 crpc-go init my-api
 cd my-api
 go mod tidy
@@ -22,9 +23,9 @@ crpc-go create:function --ns catalog --name describe
 go run ./cmd/server
 ```
 
-Go v2.0.0 has **no interactive function wizard or duplicate-overwrite protection**.
-Use fresh names: rerunning these generators can replace customized files. Import
-new packages in cmd/server/main.go before serving; see the quickstart.
+Go still has **no interactive function wizard**. Rerunning a generator against an
+existing target returns an error; review, remove or rename that target manually.
+Import new packages in cmd/server/main.go before serving; see the quickstart.
 
 The CLI writes the contract, attachment list and handler. Edit those generated
 files; you do not need to assemble the directory boilerplate yourself.

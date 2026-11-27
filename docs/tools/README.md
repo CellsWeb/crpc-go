@@ -34,8 +34,10 @@ availability. Prior-document mentions are an exact-text discovery signal, not
 proof of accurate historical coverage. A generated reference row is not an
 executable test of every API or third-party TypeBox constructor.
 
-The source census is pinned to the published v2 implementation commit and rejects
-tracked runtime changes. Updating that baseline requires a source/default review;
+The source census is pinned to the independently verified scaffolder safety commit
+and rejects tracked implementation changes. Public signatures remain v2-compatible;
+scaffolder refusal behavior is corrected. Source links name that review commit,
+which must be pushed before public documentation deployment. Updating that baseline requires a source/default review;
 do not label a new API inventory as the old published revision.
 
 Keep the handwritten task guides concise. Use snippets from docs/examples for

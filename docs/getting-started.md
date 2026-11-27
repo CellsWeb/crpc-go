@@ -1,9 +1,13 @@
 # Install Go v2
 
-Use Go>=1.27.4. The SDK and CLI share the published `/v2` module and v2.0.0 tag.
+[Scaffolder release availability](cli.md#release-availability): the integrated refusal
+behavior is not in historical v2.0.0. These guides must follow the fixed tools.
+
+Use Go>=1.27.4. The SDK and CLI share the `/v2` module. v2.0.0 is the published
+baseline; it predates the safety fix described by this integration.
 
 ```sh
-go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@latest
 crpc-go version
 crpc-go init my-api
 cd my-api
@@ -13,10 +17,11 @@ go test ./...
 go run ./cmd/server
 ```
 
-Expected CLI version: `crpc-go v2.0.0`. Put GOBIN (or GOPATH/bin) on PATH.
+Run `crpc-go version` to inspect the installed release. Put GOBIN (or GOPATH/bin) on PATH.
 For an existing module: `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`.
-Generated go.mod requires `/v2 v2.0.0`; no local replacement or parent checkout is
-needed. Source-built CLI targets the same released v2.0.0 fallback.
+Tagged CLIs select the matching SDK; no local replacement or parent checkout is
+needed. The unversioned source candidate still displays2.0.0 and falls back to SDK
+v2.0.0. Updating release metadata is a separate publication gate.
 
 The generated executable does **not** load .env automatically. Export required
 values or explicitly source a trusted shell-compatible file. Do not source

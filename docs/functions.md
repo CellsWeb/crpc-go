@@ -7,7 +7,7 @@ middlewares.go and run.go; imports activate their existing init registration.
 crpc-go create:function --batch '[{"namespace":"catalog","functionName":"describe","middlewares":["tenantResolver","requestMeta"]}]'
 ```
 
-Use a fresh target: current generators overwrite existing customizations. The
+Use a new final target: an existing directory, even empty, is refused unchanged. The
 [quickstart](quickstart.md) generates the middleware and shows the required imports.
 
 ## Edit run.go: business logic

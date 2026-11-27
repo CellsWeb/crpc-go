@@ -8,7 +8,7 @@ crpc-go create:middleware --name tenantResolver --desc 'Resolve application meta
 crpc-go create:middleware --name requestMeta --desc 'Build a request label'
 ```
 
-Use fresh names: Go v2 currently overwrites existing middleware files. Import these
+Use new final targets: existing middleware directories, even empty, are refused. Import these
 packages from the generated main as shown in the [quickstart](quickstart.md).
 
 ## 1. Customize tenantResolver

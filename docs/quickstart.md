@@ -1,17 +1,20 @@
 # CLI-first quickstart
 
+[Scaffolder release availability](cli.md#release-availability): the integrated refusal
+behavior is not in historical v2.0.0. These guides must follow the fixed tools.
+
 Generate the server and function files before editing contracts or business logic.
 Go v2.0.0 currently uses flags; the Node-style wizard is not implemented.
 
-!!! warning "Use new names"
-    Current Go function/middleware generators overwrite existing files without a
-    duplicate-name prompt. Run each creation once in a fresh target; preserve your
-    work before generating again. This is a confirmed CLI gap, not a safe-update mode.
+!!! note "New final targets only"
+    An existing project/function/middleware directory, even empty, is refused
+    without modification. Review, remove or rename it manually; there is no
+    replacement mode. [Release availability](cli.md#release-availability).
 
 ## 1. Generate the application
 
 ```sh
-go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@latest
 crpc-go init my-api
 cd my-api
 go mod tidy

@@ -2,7 +2,7 @@ from pathlib import Path
 import json,re,html,subprocess,collections
 root=Path(__file__).resolve().parents[2] if Path(__file__).parent.name=='tools' else None
 if root is None:raise SystemExit('Copy this script to docs/tools/render-reference.py before running')
-node=(root/'packages').exists();rt='node' if node else 'go';commit='069786381fba776dd4cc1c88d4fcf8d171270e2f' if node else '6b181b68ac93f106b25ecfb06f9fc8d15129c48b';p=root/'docs/reference/api-inventory.json';data=json.loads(p.read_text());rows=data['entries'];docs=root/'docs'
+node=(root/'packages').exists();rt='node' if node else 'go';p=root/'docs/reference/api-inventory.json';data=json.loads(p.read_text());commit=data['sourceCommit'];rows=data['entries'];docs=root/'docs'
 supp=json.loads((root/'docs/tools/supplement.json').read_text())
 for item in supp['entries']:
  if not any(r['id']==item['id'] for r in rows):rows.append(item)
@@ -92,7 +92,7 @@ by=collections.defaultdict(list)
 for row in rows:by[row['documentation'].split('#')[0]].append(row)
 for page,items in by.items():
  title={'reference/contracts.md':'Function module export inventory','reference/node-client.md':'Maintained Node IPC example client','reference/core.md':'Core runtime API','reference/client.md':'Client SDK API','reference/react.md':'React provider and hooks API','reference/schemas.md':'TypeBox schema option and constructor index','reference/rpc.md':'Go RPC API','reference/schema.md':'Native schema API','reference/nodebridge.md':'Node bridge API','reference/utilities.md':'Storage and image utilities API','reference/environment.md':'Environment key inventory','reference/cli.md':'CLI flag, prompt and scaffolding inventory'}[page]
- prologue='# '+title+'\n\nSource-generated identifiers, signatures and declaration defaults from published 2.0.0.\nApplied constructor defaults are explicitly annotated; read the linked task guide\nbefore treating a declaration-only option as an active runtime feature.\n\n[Task guides](../recipes.md) · [Configuration](../configuration.md) · [Download inventory](api-inventory.json)\n\n'
+ prologue='# '+title+'\n\nSource-generated identifiers, signatures and declaration defaults from the verified\nscaffolder-safety revision. Public API signatures remain compatible with v2.0.0.\nApplied constructor defaults are explicitly annotated; read the linked task guide\nbefore treating a declaration-only option as an active runtime feature.\n\n[Task guides](../recipes.md) · [Configuration](../configuration.md) · [Download inventory](api-inventory.json)\n\n'
  if 'schema' in page:prologue+='''Use JSON-compatible schemas for HTTP. TypeBox is imported from its own package,
 not from rpc-core; native-only constructors do not create JSON serialization support.
 Node's helper types File/Files/FormNum/FormBool appear in the core API reference.
@@ -114,5 +114,5 @@ Go Pattern/Default fields have the limitations described in the schema guide.
   out+='\n'
  dest=docs/page;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_text(out.rstrip()+chr(10))
 p.write_text(json.dumps(data,indent=2)+'\n')
-coverage={'sourceCommit':commit,'records':len(rows),'documented':len(rows),'justifiedExclusions':data.get('exclusions',[]),'missingReference':[],'baselineExactIdentifierMentions':sum(bool(r['documentationBefore']) for r in rows),'beforeMentionMethod':'Exact text search only; not a claim of semantic coverage','behaviorLimitations':[r['id'] for r in rows if r['identifier'] in ['CoreRpcOptions.onTelemetry','FunctionMetadata.worker','SchemaRule.Pattern','SchemaRule.Default']],'sourceAPIUnchanged':True}
+coverage={'sourceCommit':commit,'records':len(rows),'documented':len(rows),'justifiedExclusions':data.get('exclusions',[]),'missingReference':[],'baselineExactIdentifierMentions':sum(bool(r['documentationBefore']) for r in rows),'beforeMentionMethod':'Exact text search only; not a claim of semantic coverage','behaviorLimitations':[r['id'] for r in rows if r['identifier'] in ['CoreRpcOptions.onTelemetry','FunctionMetadata.worker','SchemaRule.Pattern','SchemaRule.Default']],'sourceAPIUnchanged':False,'publicSignaturesUnchangedFromV2':True,'scaffolderSafetyBehaviorChanged':True}
 (docs/'reference/coverage.json').write_text(json.dumps(coverage,indent=2)+'\n');print(coverage['records'],'references rendered; all records have traceable anchors.')

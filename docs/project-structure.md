@@ -33,8 +33,9 @@ my-api/
 ```
 
 ??? note "What the current generator does not do"
-    It does not provide the Node wizard, reject duplicate targets, add new package
-    imports to main, or generate a Go test file for each function. Use fresh names,
+    It refuses duplicate/existing targets, including empty directories. It does not
+    provide the Node wizard, add package imports to main, or generate a Go test file
+    for each function. Use new targets,
     add imports deliberately and write tests. These are documented DX gaps, not
     hidden framework initialization steps.
 

@@ -1,5 +1,5 @@
 {
-  "sourceCommit": "6b181b68ac93f106b25ecfb06f9fc8d15129c48b",
+  "sourceCommit": "e78529bfdd844a4ff41138ac122022302435cab6",
   "records": 329,
   "documented": 329,
   "justifiedExclusions": [
@@ -13,11 +13,13 @@
     }
   ],
   "missingReference": [],
-  "baselineExactIdentifierMentions": 84,
+  "baselineExactIdentifierMentions": 329,
   "beforeMentionMethod": "Exact text search only; not a claim of semantic coverage",
   "behaviorLimitations": [
     "pkg/schema:SchemaRule.Default",
     "pkg/schema:SchemaRule.Pattern"
   ],
-  "sourceAPIUnchanged": true
+  "sourceAPIUnchanged": false,
+  "publicSignaturesUnchangedFromV2": true,
+  "scaffolderSafetyBehaviorChanged": true
 }

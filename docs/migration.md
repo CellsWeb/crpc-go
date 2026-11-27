@@ -4,6 +4,28 @@ Use the [v1-to-v2 checklist](hardening-migration.md) for the current published
 release. The notes below are historical v1 behavior, not current installation
 instructions or current source-build SDK selection.
 
+## Scaffolder safety migration
+
+The integrated safety fix treats generation as creation, not updating. The final
+project, function or middleware target must not exist, even as an empty directory.
+Existing namespace parents are allowed. Review and remove or rename conflicts
+manually before retrying; there is no `--force`, `--overwrite`, replacement prompt
+or automatic backup. Edit the generated contract, attachments and handler directly.
+
+Scripts that pre-create the final folder must stop doing so. Batch/file generation
+validates all ordinary inputs before writing; rollback removes only unchanged
+artifacts owned by that invocation and preserves injected/edited files.
+
+### Historical v2.0.0 behavior
+
+Published v2.0.0 predates these safeguards: flag/programmatic function and middleware
+generators, and project initializers, could merge into existing directories or
+overwrite customized output. That is historical behavior, not the integrated
+contract. The Node wizard's old name-retry check did not protect every writer.
+The Go wizard and typed dependency inference are still not implemented.
+
+[Release availability](cli.md#release-availability) explains the publication gate.
+
 ## Historical v1 notes
 
 Version **v1.0.2** adds the stdio frame-limit correction to the earlier hardening/documentation fixes.
