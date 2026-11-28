@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.1 — release candidate, not yet published
+## 2.0.1 — non-destructive scaffolding
 
 - Refuse existing project, function and middleware destinations, including empty
   directories, files and symlinks. No force/overwrite, replacement prompt or
@@ -14,8 +14,8 @@
   code must change. Manually review, preserve important work, then rename or remove
   a conflicting target before rerunning. This is not backward-compatible with
   destructive regeneration workflows.
-- Prepare /v2 module and CLIv2.0.1. CLI display and source fallback selectv2.0.1;
-  a versioned installation selects its own module version. No tag is created here.
+- The /v2 CLI display and source SDK fallback target v2.0.1; a versioned
+  installation selects its own module version.
 - No RPC protocol/runtime, middleware execution, schema, HTTP status or IPC change.
 - Publication and documentation deployment require independent review, explicit
   maintainer approval and fresh public-install verification. See

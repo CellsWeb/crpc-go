@@ -28,21 +28,23 @@ multipart intake, Unix IPC and server-rendered documentation.
 uses HTTP, while a local Node daemon client can use Unix IPC. HTTP File/Blob
 uploads do not become live file objects over JSON IPC.
 
-## v2.0.1 candidate availability
+## v2.0.1 scaffolder safety
 
-This branch prepares v2.0.1; **it is not yet published**. Public v2.0.0 tools
-predate strict target refusal. Use private candidate artifacts during review,
-and do not deploy these guides before the fixed tools are publicly verified.
-[Release availability](docs/cli.md#release-availability) ·
+Version v2.0.1 adds non-destructive project, function and middleware generation.
+An existing final target is refused, even when empty. Public v2.0.0 tools predate
+these safeguards. Check official module availability before using the versioned
+installation commands below; during prepublication review, use approved private
+candidate resolution.
 [Scaffolder migration](docs/migration.md#scaffolder-safety-migration).
 
 ## Install the versioned SDK and CLI
 
-**github.com/CellsWeb/crpc-go/v2@v2.0.0** includes the hardening, documentation
-parity, explicit HTTP null and standalone scaffold fixes. Use Go>=1.27.4:
+**github.com/CellsWeb/crpc-go/v2@v2.0.1** retains the hardening, documentation
+parity, explicit HTTP null and standalone scaffold fixes, and adds strict
+non-destructive generation. Use Go>=1.27.4:
 
 ```sh
-go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@latest
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.1
 crpc-go version
 crpc-go init my-api
 cd my-api
@@ -54,9 +56,9 @@ crpc-go dev
 
 Put GOBIN (or `$(go env GOPATH)/bin`) on PATH. The versioned CLI generates a
 matching tagged SDK dependency without a workspace or local replacement. For an
-existing module: `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`.
+existing module: `go get github.com/CellsWeb/crpc-go/v2@v2.0.1`.
 
-Source/VCS-built candidate CLIs now target SDK v2.0.1 (not yet public);
+Source/VCS-built CLIs target SDK v2.0.1; before public availability,
 use an explicit workspace when testing local SDK changes. The CLI display
 version alone does not identify its generated dependency. See
 [installation](docs/getting-started.md) and [migration](docs/migration.md).
@@ -82,7 +84,7 @@ application-defined; typed retrieval does not prove dependencies at compile time
 
 ## Executable typed server
 
-In a fresh Go module, `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`, then save this
+In a fresh Go module, `go get github.com/CellsWeb/crpc-go/v2@v2.0.1`, then save this
 as `main.go`. The example registers before serving and uses explicit CORS/config.
 The documentation decision below is application configuration, not an implicit
 Go core environment parser.
