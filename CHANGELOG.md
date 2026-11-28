@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.1 — non-destructive scaffolding
+## 2.0.1 — published 2026-11-28
 
 - Refuse existing project, function and middleware destinations, including empty
   directories, files and symlinks. No force/overwrite, replacement prompt or

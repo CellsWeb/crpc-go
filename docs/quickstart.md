@@ -1,10 +1,10 @@
 # CLI-first quickstart
 
 [Scaffolder release availability](cli.md#release-availability): the integrated refusal
-behavior is not in historical v2.0.0. These guides must follow the fixed tools.
+behavior requires v2.0.1 or newer; historical v2.0.0 predates the safeguards.
 
 Generate the server and function files before editing contracts or business logic.
-Go v2.0.0 currently uses flags; the Node-style wizard is not implemented.
+Go v2.0.1 uses flags; the Node-style wizard is not implemented.
 
 !!! note "New final targets only"
     An existing project/function/middleware directory, even empty, is refused

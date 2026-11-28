@@ -1,14 +1,14 @@
 # Release engineering
 
-Node core/client/initializer 2.0.0 and Go /v2@v2.0.0 are published. Main source and
+Node core/initializer 2.0.1, client 2.0.0 and Go /v2@v2.0.1 are published. Main source and
 public package/module installations were independently verified. Future releases
 still require explicit author approval and immutable version/tag handling.
 
-## v2.0.1 candidate scope
+## v2.0.1 release scope
 
-Only core and initializer2.0.1 and Go /v2@v2.0.1 are prepared; none is published.
-Client2.0.0 is unchanged and must not be republished. Generated Node applications
-require core^2.0.1. Keep main unchanged until fixed tools pass public installation
+Core and initializer 2.0.1 and Go /v2@v2.0.1 contain the non-destructive safeguards.
+Client 2.0.0 is unchanged and must not be republished. Generated Node applications
+require core ^2.0.1. For future releases, keep main unchanged until fixed tools pass public installation
 checks, because main pushes trigger documentation deployment.
 
 ## Review and integration gates

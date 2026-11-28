@@ -23,15 +23,14 @@ imported/registered deliberately; adding files is not function discovery.
 
 scaffoldSDKVersion reads runtime/debug build information. A proper versioned module
 installation selects its installed module version. Missing/wrong/replaced/devel or
-VCS-stamped source builds in this candidate targetv2.0.1, which is not yet public.
-Use private candidate resolution during review. The published baseline remains
-v2.0.0. Install its versioned
-CLI with `go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0`; it selects
-SDK v2.0.0. Check both `crpc-go version` and `go list -m` in the generated application.
+VCS-stamped source builds target the published SDK v2.0.1.
+Install the versioned CLI with
+`go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.1`; it selects SDK v2.0.1.
+Check both `crpc-go version` and `go list -m` in the generated application.
 
 For local SDK development, create a disposable app and explicitly use go.work to
 select the checkout. Its generated go.mod stays portable without parent-relative
-replace paths. A candidate CLI printing2.0.1 does not prove SDKv2.0.1 resolution;
+replace paths. A CLI printing 2.0.1 does not prove SDK v2.0.1 resolution;
 inspect go.mod and go list -m output. See [development](../development.md).
 
 ## Environment and dev process

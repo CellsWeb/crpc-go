@@ -3,7 +3,7 @@
 | Surface | Node/Bun | Go |
 |---|---|---|
 | Published-release tested toolchains | Node 24.15; Bun 1.3.11-canary.1 | Go 1.27.4, macOS arm64 |
-| Public distribution | npm 2.0.0 | /v2 module v2.0.0 |
+| Public distribution | core/initializer 2.0.1; client 2.0.0 | /v2 module v2.0.1 |
 | Dispatch | filesystem registry | explicit registration/imports |
 | Middleware schemas | runtime validation and docs | documentation; middleware enforces policy |
 | Input schemas | TypeBox + physical file helpers | native schema builders |

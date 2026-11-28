@@ -32,9 +32,8 @@ uploads do not become live file objects over JSON IPC.
 
 Version v2.0.1 adds non-destructive project, function and middleware generation.
 An existing final target is refused, even when empty. Public v2.0.0 tools predate
-these safeguards. Check official module availability before using the versioned
-installation commands below; during prepublication review, use approved private
-candidate resolution.
+these safeguards. The versioned CLI and matching SDK are available from the
+public Go module proxy.
 [Scaffolder migration](docs/migration.md#scaffolder-safety-migration).
 
 ## Install the versioned SDK and CLI
@@ -58,8 +57,8 @@ Put GOBIN (or `$(go env GOPATH)/bin`) on PATH. The versioned CLI generates a
 matching tagged SDK dependency without a workspace or local replacement. For an
 existing module: `go get github.com/CellsWeb/crpc-go/v2@v2.0.1`.
 
-Source/VCS-built CLIs target SDK v2.0.1; before public availability,
-use an explicit workspace when testing local SDK changes. The CLI display
+Source/VCS-built CLIs target SDK v2.0.1. Use an explicit workspace only
+when intentionally testing local SDK changes. The CLI display
 version alone does not identify its generated dependency. See
 [installation](docs/getting-started.md) and [migration](docs/migration.md).
 

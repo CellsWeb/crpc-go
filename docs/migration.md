@@ -6,8 +6,8 @@ instructions or current source-build SDK selection.
 
 ## Scaffolder safety migration
 
-The v2.0.1 candidate safety fix treats generation as creation, not updating.
-It is not yet published; see the release-availability gate below. The final
+The published v2.0.1 safety fix treats generation as creation, not updating.
+See the minimum tool versions linked below. The final
 project, function or middleware target must not exist, even as an empty directory.
 Existing namespace parents are allowed. Review and remove or rename conflicts
 manually before retrying; there is no `--force`, `--overwrite`, replacement prompt
@@ -29,7 +29,7 @@ overwrite customized output. That is historical behavior, not the integrated
 contract. The Node wizard's old name-retry check did not protect every writer.
 The Go wizard and typed dependency inference are still not implemented.
 
-[Release availability](cli.md#release-availability) explains the publication gate.
+[Release availability](cli.md#release-availability) lists the minimum safe tool versions.
 
 ## Historical v1 notes
 

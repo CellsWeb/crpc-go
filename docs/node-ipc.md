@@ -13,7 +13,7 @@ In that same application root, copy the actual maintained client:
 
 ```sh
 mkdir -p src
-curl -fsSLo src/client.ts https://raw.githubusercontent.com/CellsWeb/crpc-go/v2.0.0/example-node/src/client.ts
+curl -fsSLo src/client.ts https://raw.githubusercontent.com/CellsWeb/crpc-go/v2.0.1/example-node/src/client.ts
 npm install --save-dev tsx typescript @types/node
 ```
 

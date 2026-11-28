@@ -1,6 +1,6 @@
 # Migrate from v1 to v2
 
-Install the published 2.0.0 packages/module, then review the intentional compatibility
+Install published core/initializer 2.0.1, client 2.0.0 and Go /v2@v2.0.1, then review the intentional compatibility
 changes below before deploying. Wire envelopes and default application HTTP 200 are
 preserved; old insecure configuration is not silently accepted.
 
@@ -110,15 +110,14 @@ func config() rpc.Config {
 ## Install the /v2 module
 
 ```sh
-go get github.com/CellsWeb/crpc-go/v2@v2.0.0
-go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.0
+go get github.com/CellsWeb/crpc-go/v2@v2.0.1
+go install github.com/CellsWeb/crpc-go/v2/cmd/crpc-go@v2.0.1
 ```
 
 Update imports and requirements together. The real v2.0.0 tag points to a /v2
 module; v1 tags are unchanged. Installed CLI generates the matching /v2 SDK.
-The historical v2.0.0 source/VCS CLI used SDKv2.0.0. The v2.0.1 candidate
-now targets SDKv2.0.1, which is not yet public; use a private candidate workspace
-or proxy during review. Newly generated
+The historical v2.0.0 source/VCS CLI used SDKv2.0.0. The published v2.0.1 CLI and source fallback
+now target SDK v2.0.1. Newly generated
 projects require no replacement or parent checkout. An explicit go.work remains
 available for deliberate local SDK development.
 
