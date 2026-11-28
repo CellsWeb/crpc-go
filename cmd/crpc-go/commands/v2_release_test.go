@@ -23,10 +23,10 @@ func TestV2GeneratedModuleAndVersion(t *testing.T) {
 		}
 	}
 	data, _ := os.ReadFile(filepath.Join(dir, "go.mod"))
-	if !strings.Contains(string(data), "v2.0.0") || strings.Contains(string(data), "replace ") {
+	if !strings.Contains(string(data), "v2.0.1") || strings.Contains(string(data), "replace ") {
 		t.Errorf("wrong SDK dependency: %s", data)
 	}
-	for _, v := range []string{"v2.0.0", "v2.1.0-rc.1"} {
+	for _, v := range []string{"v2.0.1", "v2.1.0-rc.1"} {
 		info := &debug.BuildInfo{Main: debug.Module{Path: "github.com/CellsWeb/crpc-go/v2", Version: v}}
 		if got := scaffoldSDKVersion(info); got != v {
 			t.Errorf("version %s selected %s", v, got)

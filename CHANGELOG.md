@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.0.1 — release candidate, not yet published
+
+- Refuse existing project, function and middleware destinations, including empty
+  directories, files and symlinks. No force/overwrite, replacement prompt or
+  automatic backup is supported. Existing namespace parents remain allowed.
+- Share exclusive directory/file creation, batch preflight and ownership-aware
+  rollback across shipped CLI and programmatic entrypoints. Preserve externally
+  edited/injected files; never recursively remove uncertain developer trees.
+- Restore CLI-first onboarding, annotated generated files and neutral ordered
+  application middleware examples. Auth/rate-limit starters remain application code.
+- **Migration:** scripts that precreate final targets or regenerate into customized
+  code must change. Manually review, preserve important work, then rename or remove
+  a conflicting target before rerunning. This is not backward-compatible with
+  destructive regeneration workflows.
+- Prepare /v2 module and CLIv2.0.1. CLI display and source fallback selectv2.0.1;
+  a versioned installation selects its own module version. No tag is created here.
+- No RPC protocol/runtime, middleware execution, schema, HTTP status or IPC change.
+- Publication and documentation deployment require independent review, explicit
+  maintainer approval and fresh public-install verification. See
+  [scaffolder migration](docs/migration.md#scaffolder-safety-migration).
+
 ## 2.0.0 — published
 
 - Coordinated major release for fail-closed registry integrity, explicit trusted

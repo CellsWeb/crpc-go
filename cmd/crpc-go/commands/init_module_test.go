@@ -48,6 +48,7 @@ func TestScaffoldSDKVersion(t *testing.T) {
 		{"source", "github.com/CellsWeb/crpc-go/v2", "(devel)", false, releasedSDKVersion},
 		{"missing_version", "github.com/CellsWeb/crpc-go/v2", "", false, releasedSDKVersion},
 		{"released", "github.com/CellsWeb/crpc-go/v2", "v2.0.0", false, "v2.0.0"},
+		{"released_patch", "github.com/CellsWeb/crpc-go/v2", "v2.0.1", false, "v2.0.1"},
 		{"versioned_prerelease", "github.com/CellsWeb/crpc-go/v2", "v2.2.3-rc.1", false, "v2.2.3-rc.1"},
 		{"versioned_pseudo", "github.com/CellsWeb/crpc-go/v2", "v2.0.1-0.20261117000000-abcdef123456", false, "v2.0.1-0.20261117000000-abcdef123456"},
 		{"legacy_module", "github.com/CellsWeb/crpc-go", "v1.0.2", false, releasedSDKVersion},

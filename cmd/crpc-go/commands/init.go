@@ -8,9 +8,9 @@ import (
 	"strings"
 )
 
-// Source builds target this major release. Before v2.0.0 publication, use an
+// Source builds target this patch release. Until v2.0.1 is published, use an
 // explicit candidate workspace or private candidate module proxy for development.
-const releasedSDKVersion = "v2.0.0"
+const releasedSDKVersion = "v2.0.1"
 
 func scaffoldSDKVersion(info *debug.BuildInfo) string {
 	if info == nil || info.Main.Path != "github.com/CellsWeb/crpc-go/v2" || info.Main.Version == "" || info.Main.Version == "(devel)" || info.Main.Replace != nil {
