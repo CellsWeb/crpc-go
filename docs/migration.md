@@ -6,11 +6,16 @@ instructions or current source-build SDK selection.
 
 ## Scaffolder safety migration
 
-The integrated safety fix treats generation as creation, not updating. The final
+The v2.0.1 candidate safety fix treats generation as creation, not updating.
+It is not yet published; see the release-availability gate below. The final
 project, function or middleware target must not exist, even as an empty directory.
 Existing namespace parents are allowed. Review and remove or rename conflicts
 manually before retrying; there is no `--force`, `--overwrite`, replacement prompt
 or automatic backup. Edit the generated contract, attachments and handler directly.
+
+This behavior is **not backward-compatible with scripts that depended on merging
+or destructive regeneration**. Preserve important work and inspect the exact path
+before manually renaming or removing a target. No automatic deletion is recommended.
 
 Scripts that pre-create the final folder must stop doing so. Batch/file generation
 validates all ordinary inputs before writing; rollback removes only unchanged

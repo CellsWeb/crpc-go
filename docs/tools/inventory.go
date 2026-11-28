@@ -38,7 +38,7 @@ type Row struct {
 
 func main() {
 	root, _ := os.Getwd()
-	if result, err := exec.Command("git", "diff", "--exit-code", "e78529bfdd844a4ff41138ac122022302435cab6", "--", "pkg", "cmd").CombinedOutput(); err != nil {
+	if result, err := exec.Command("git", "diff", "--exit-code", "8f1bcd701ac01bfef082c08e35f05407a5979310", "--", "pkg", "cmd").CombinedOutput(); err != nil {
 		panic("Inventory source differs from the recorded verified safety commit: " + string(result))
 	}
 	fset := token.NewFileSet()
@@ -154,7 +154,7 @@ func main() {
 		return nil
 	})
 	sort.Slice(rows, func(i, j int) bool { return rows[i].ID < rows[j].ID })
-	out := map[string]any{"schemaVersion": 1, "sourceCommit": "e78529bfdd844a4ff41138ac122022302435cab6", "generation": "Go AST exported pkg declarations, methods, fields; runtime defaults supplemented in reference tables", "entries": rows}
+	out := map[string]any{"schemaVersion": 1, "sourceCommit": "8f1bcd701ac01bfef082c08e35f05407a5979310", "generation": "Go AST exported pkg declarations, methods, fields; runtime defaults supplemented in reference tables", "entries": rows}
 	b, _ := json.MarshalIndent(out, "", "  ")
 	_ = os.MkdirAll("docs/reference", 0755)
 	_ = os.WriteFile("docs/reference/api-inventory.json", append(b, '\n'), 0644)

@@ -936,7 +936,6 @@
       "exampleTestReference": "pkg/rpc/p2b_serialization_test.go",
       "coverage": "reference",
       "documentationBefore": [
-        "docs/context.md",
         "docs/headers.md",
         "docs/reference/node-client.md",
         "docs/reference/rpc.md",
@@ -1493,11 +1492,11 @@
       "exampleTestReference": "pkg/rpc/p2b_serialization_test.go",
       "coverage": "reference",
       "documentationBefore": [
+        "docs/cli.md",
         "docs/context.md",
         "docs/custom-routes.md",
-        "docs/hardening-migration.md",
-        "docs/headers.md",
-        "docs/http.md"
+        "docs/functions.md",
+        "docs/hardening-migration.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "Context",
@@ -2437,7 +2436,6 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/internals/registration.md",
-        "docs/middlewares.md",
         "docs/rate-limiting.md",
         "docs/reference/rpc.md"
       ],
@@ -2578,6 +2576,7 @@
       "exampleTestReference": "pkg/rpc/p2b_serialization_test.go",
       "coverage": "reference",
       "documentationBefore": [
+        "docs/context.md",
         "docs/reference/errors.md",
         "docs/reference/rpc.md"
       ],
@@ -2774,7 +2773,6 @@
       "exampleTestReference": "pkg/rpc/p2b_serialization_test.go",
       "coverage": "reference",
       "documentationBefore": [
-        "docs/context.md",
         "docs/reference/errors.md",
         "docs/reference/rpc.md"
       ],
@@ -2863,7 +2861,6 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/function-options.md",
-        "docs/functions.md",
         "docs/internals/index.md",
         "docs/internals/registration.md",
         "docs/reference/rpc.md"
@@ -3112,10 +3109,10 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/function-options.md",
-        "docs/functions.md",
         "docs/headers.md",
         "docs/internals/index.md",
-        "docs/internals/registration.md"
+        "docs/internals/registration.md",
+        "docs/rate-limiting.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "FunctionDefinition",
@@ -3561,10 +3558,10 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/context.md",
+        "docs/functions.md",
         "docs/internals/index.md",
         "docs/internals/registration.md",
-        "docs/middlewares.md",
-        "docs/reference/rpc.md"
+        "docs/middlewares.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "GetContext",
@@ -4114,7 +4111,6 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/headers.md",
-        "docs/middlewares.md",
         "docs/rate-limiting.md",
         "docs/reference/rpc.md"
       ],
@@ -4737,7 +4733,6 @@
       "documentationBefore": [
         "docs/functions.md",
         "docs/internals/registration.md",
-        "docs/middlewares.md",
         "docs/reference/rpc.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
@@ -4765,11 +4760,10 @@
       "exampleTestReference": "pkg/rpc/p2b_serialization_test.go",
       "coverage": "reference",
       "documentationBefore": [
-        "docs/functions.md",
         "docs/headers.md",
         "docs/internals/registration.md",
-        "docs/middlewares.md",
-        "docs/rate-limiting.md"
+        "docs/rate-limiting.md",
+        "docs/reference/rpc.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "RegisterMiddleware",
@@ -4798,6 +4792,7 @@
       "documentationBefore": [
         "docs/internals/index.md",
         "docs/internals/registration.md",
+        "docs/middlewares.md",
         "docs/reference/rpc.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
@@ -6244,9 +6239,9 @@
       "documentationBefore": [
         "docs/configuration.md",
         "docs/context.md",
-        "docs/index.md",
         "docs/internals/index.md",
-        "docs/internals/ipc.md"
+        "docs/internals/ipc.md",
+        "docs/internals/lifecycle.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "File",
@@ -6783,11 +6778,11 @@
       "exampleTestReference": "pkg/schema/schema_test.go",
       "coverage": "reference",
       "documentationBefore": [
+        "docs/authentication.md",
         "docs/coercion.md",
-        "docs/internals/lifecycle.md",
-        "docs/internals/protocol.md",
-        "docs/internals/validation.md",
-        "docs/reference/compatibility.md"
+        "docs/context.md",
+        "docs/index.md",
+        "docs/internals/lifecycle.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "Optional",
@@ -7879,8 +7874,8 @@
         "docs/architecture.md",
         "docs/configuration.md",
         "docs/development.md",
-        "docs/functions.md",
-        "docs/http.md"
+        "docs/http.md",
+        "docs/internals/index.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "Validate",
@@ -8604,7 +8599,9 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/cli.md",
+        "docs/index.md",
         "docs/project-structure.md",
+        "docs/quickstart.md",
         "docs/reference/cli.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
@@ -8633,8 +8630,10 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/cli.md",
+        "docs/index.md",
+        "docs/middlewares.md",
         "docs/project-structure.md",
-        "docs/reference/cli.md"
+        "docs/quickstart.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "--name",
@@ -8664,6 +8663,7 @@
       "documentationBefore": [
         "docs/cli.md",
         "docs/internals/tooling.md",
+        "docs/quickstart.md",
         "docs/reference/cli.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
@@ -8692,6 +8692,8 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/cli.md",
+        "docs/functions.md",
+        "docs/quickstart.md",
         "docs/reference/cli.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
@@ -8748,8 +8750,10 @@
       "coverage": "reference",
       "documentationBefore": [
         "docs/cli.md",
+        "docs/index.md",
+        "docs/middlewares.md",
         "docs/project-structure.md",
-        "docs/reference/cli.md"
+        "docs/quickstart.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
       "sourceSymbol": "--name",
@@ -8778,6 +8782,8 @@
       "documentationBefore": [
         "docs/cli.md",
         "docs/internals/tooling.md",
+        "docs/middlewares.md",
+        "docs/quickstart.md",
         "docs/reference/cli.md"
       ],
       "missingOrIncorrectDocumentation": "Prior identifier mentioned; generated reference and task guide now provide location; not a semantic-coverage claim",
@@ -9233,7 +9239,7 @@
   ],
   "generation": "Go AST exported pkg declarations, methods, fields; runtime defaults supplemented in reference tables",
   "schemaVersion": 1,
-  "sourceCommit": "e78529bfdd844a4ff41138ac122022302435cab6",
+  "sourceCommit": "8f1bcd701ac01bfef082c08e35f05407a5979310",
   "exclusions": [
     {
       "identifier": "unexported lower-case Go symbols and test fixtures",

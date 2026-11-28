@@ -28,6 +28,14 @@ multipart intake, Unix IPC and server-rendered documentation.
 uses HTTP, while a local Node daemon client can use Unix IPC. HTTP File/Blob
 uploads do not become live file objects over JSON IPC.
 
+## v2.0.1 candidate availability
+
+This branch prepares v2.0.1; **it is not yet published**. Public v2.0.0 tools
+predate strict target refusal. Use private candidate artifacts during review,
+and do not deploy these guides before the fixed tools are publicly verified.
+[Release availability](docs/cli.md#release-availability) ·
+[Scaffolder migration](docs/migration.md#scaffolder-safety-migration).
+
 ## Install the versioned SDK and CLI
 
 **github.com/CellsWeb/crpc-go/v2@v2.0.0** includes the hardening, documentation
@@ -48,7 +56,7 @@ Put GOBIN (or `$(go env GOPATH)/bin`) on PATH. The versioned CLI generates a
 matching tagged SDK dependency without a workspace or local replacement. For an
 existing module: `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`.
 
-Source/VCS-built CLIs also target SDK v2.0.0;
+Source/VCS-built candidate CLIs now target SDK v2.0.1 (not yet public);
 use an explicit workspace when testing local SDK changes. The CLI display
 version alone does not identify its generated dependency. See
 [installation](docs/getting-started.md) and [migration](docs/migration.md).

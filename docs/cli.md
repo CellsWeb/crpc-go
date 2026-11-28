@@ -2,14 +2,15 @@
 
 ## Release availability
 
-These pages describe the integrated, independently verified scaffolder fix; it is
-**not included in the published v2.0.0 tools**. v2.0.0 itself is already published.
-Commands using `@latest` below are intended for use after fixed releases become
-available. This integration does not assign or publish a new version.
+This branch prepares **v2.0.1; it has not been published**. Published v2.0.0
+predates the non-destructive safeguards described below. @latest commands
+still select v2.0.0 until the release is publicly verified.
 
-**Deployment gate:** publish and publicly verify the fixed core/initializer and
-Go CLI before deploying these guides. Until then, use this candidate only in an
-explicit private test environment. [Historical behavior and migration](migration.md#scaffolder-safety-migration).
+**Deployment gate:** do not deploy these candidate guides before fixed core and
+initializer2.0.1 and the Go CLIv2.0.1 are available and tested from public registries.
+Use approved private artifacts while reviewing the candidate. No package, tag or
+deployment is authorized by these pages.
+[Migration](migration.md#scaffolder-safety-migration) explains the intentional change.
 
 ## Non-destructive generation
 

@@ -34,7 +34,7 @@ availability. Prior-document mentions are an exact-text discovery signal, not
 proof of accurate historical coverage. A generated reference row is not an
 executable test of every API or third-party TypeBox constructor.
 
-The source census is pinned to the independently verified scaffolder safety commit
+The source census is pinned to the release-candidate metadata commit (containing the independently verified scaffolder safety fix)
 and rejects tracked implementation changes. Public signatures remain v2-compatible;
 scaffolder refusal behavior is corrected. Source links name that review commit,
 which must be pushed before public documentation deployment. Updating that baseline requires a source/default review;

@@ -20,8 +20,9 @@ go run ./cmd/server
 Run `crpc-go version` to inspect the installed release. Put GOBIN (or GOPATH/bin) on PATH.
 For an existing module: `go get github.com/CellsWeb/crpc-go/v2@v2.0.0`.
 Tagged CLIs select the matching SDK; no local replacement or parent checkout is
-needed. The unversioned source candidate still displays2.0.0 and falls back to SDK
-v2.0.0. Updating release metadata is a separate publication gate.
+needed. The unversioned source candidate displays2.0.1 and falls back to SDKv2.0.1.
+That version is not yet public; reviewing it requires the explicit private
+candidate workspace or proxy. Tagged releases select their own SDK version.
 
 The generated executable does **not** load .env automatically. Export required
 values or explicitly source a trusted shell-compatible file. Do not source
