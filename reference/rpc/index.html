@@ -1,0 +1,5860 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="High-Performance RPC API Framework for Go, fasthttp, and TypeScript/Node.js">
+      
+      
+        <meta name="author" content="CellsWeb">
+      
+      
+        <link rel="canonical" href="https://cellsweb.github.io/crpc-go/reference/rpc/">
+      
+      
+        <link rel="prev" href="../coverage/">
+      
+      
+        <link rel="next" href="../schema/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>RPC API - CellsWeb RPC Go</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/learning.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="cyan">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#go-rpc-api" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="CellsWeb RPC Go" class="md-header__button md-logo" aria-label="CellsWeb RPC Go" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CellsWeb RPC Go
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              RPC API
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="cyan" data-md-color-accent="cyan"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="cyan" data-md-color-accent="cyan"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/CellsWeb/crpc-go" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CellsWeb/crpc-go
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+    
+  
+  Start
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../middlewares/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Build
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../schemas/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Schemas and uploads
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../http/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  HTTP and IPC
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../api-reference/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../recipes/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Recipes
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../architecture/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Advanced
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../contributing/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Contribute
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CellsWeb RPC Go" class="md-nav__button md-logo" aria-label="CellsWeb RPC Go" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CellsWeb RPC Go
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/CellsWeb/crpc-go" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    CellsWeb/crpc-go
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../.." class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Start
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Five-minute quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../project-structure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project structure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First function
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../function-options/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Function options
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../middlewares/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create/attach middleware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../headers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Header validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Context and typing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security-configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CORS and trusted proxies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deploy a server
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request limits and cleanup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error handling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../interactive-docs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API docs controls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    In-process tests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schemas and uploads
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Schemas and uploads
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../schemas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inputs and outputs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coercion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multipart coercion
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../uploads/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Files and file arrays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP and IPC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    HTTP and IPC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../http/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP integration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../custom-routes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Custom routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../node-ipc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Node IPC quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ipc-lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPC lifecycle
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://cellsweb.github.io/crpc-node/client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Browser/React client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../api-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coverage and exclusions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RPC API
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RPC API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#apperror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calloptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CallOptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#corerpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CoreRPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#corsconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CorsConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#definemiddlewares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DefineMiddlewares
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errconflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrConflict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errforbidden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrForbidden
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errfunctionnotfound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrFunctionNotFound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errinternal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrInternal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errinvalidbody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrInvalidBody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errinvalidcontenttype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrInvalidContentType
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errnotfound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrNotFound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errpayloadtoolarge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrPayloadTooLarge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errratelimited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrRateLimited
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errschemamismatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrSchemaMismatch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errtimeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrTimeout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errunauthorized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrUnauthorized
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errvalidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrValidation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formatfunctionkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FormatFunctionKey
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functionconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FunctionConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functiondefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FunctionDefinition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functionmetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FunctionMetadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getcontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GetContext
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#httpcontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPContext
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#httphandlerfunc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPHandlerFunc
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#injectfilesfortest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InjectFilesForTest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#middlewareattachment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MiddlewareAttachment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#middlewarefn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MiddlewareFn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#middlewaremetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MiddlewareMetadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newcontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewContext
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newhttpcontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewHTTPContext
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newtestcaller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewTestCaller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newuploadedfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewUploadedFile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newuploadedfiledetailed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewUploadedFileDetailed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newvalidationerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewValidationError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parsemultipartphase1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParseMultipartPhase1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parsemultipartphase2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParseMultipartPhase2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parsedmultipartdata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParsedMultipartData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registerfunction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RegisterFunction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registermiddleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RegisterMiddleware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registeredmiddleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RegisteredMiddleware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responseenvelope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResponseEnvelope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responsemeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResponseMeta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sanitizefilename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SanitizeFilename
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#splitfunctionkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SplitFunctionKey
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telemetryevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TelemetryEvent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telemetryhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TelemetryHook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testcaller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TestCaller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testoptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TestOptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uploadedfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UploadedFile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validationerrordetail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ValidationErrorDetail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bodysizecounter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bodySizeCounter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#panicfailure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        panicFailure
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../schema/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Native schema API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../nodebridge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Nodebridge API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../node-client/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPC example client
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../utilities/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Storage/image utilities
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI commands and prompts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI source inventory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../environment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Every environment key
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../limits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Defaults and limits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../errors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Error codes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../compatibility/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compatibility matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardening-migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    v1 to v2 migration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../migration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historical migrations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recipes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Recipes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optional application policies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service-credential example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rate-limiting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate-limit example
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../internals/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Request lifecycle diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Performance and boundaries
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol details
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/lifecycle/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipeline internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/registration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Registration internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Schema/error internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/transports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transport internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/ipc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IPC internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/renderer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Renderer internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/tooling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Testing internals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../internals/releasing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Release engineering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contribute
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Contribute
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Development setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../code-of-conduct/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code of conduct
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://cellsweb.github.io/crpc-node/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Other runtime
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#apperror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AppError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#calloptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CallOptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#context" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Context
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#corerpc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CoreRPC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#corsconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CorsConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#definemiddlewares" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        DefineMiddlewares
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errconflict" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrConflict
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errforbidden" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrForbidden
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errfunctionnotfound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrFunctionNotFound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errinternal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrInternal
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errinvalidbody" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrInvalidBody
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errinvalidcontenttype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrInvalidContentType
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errnotfound" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrNotFound
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errpayloadtoolarge" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrPayloadTooLarge
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errratelimited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrRateLimited
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errschemamismatch" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrSchemaMismatch
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errtimeout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrTimeout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errunauthorized" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrUnauthorized
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#errvalidation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ErrValidation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formatfunctionkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FormatFunctionKey
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functionconfig" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FunctionConfig
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functiondefinition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FunctionDefinition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#functionmetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FunctionMetadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#getcontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        GetContext
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#httpcontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPContext
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#httphandlerfunc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTPHandlerFunc
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#injectfilesfortest" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        InjectFilesForTest
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#m" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        M
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#middlewareattachment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MiddlewareAttachment
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#middlewarefn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MiddlewareFn
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#middlewaremetadata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MiddlewareMetadata
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#new" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        New
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newcontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewContext
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newhttpcontext" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewHTTPContext
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newtestcaller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewTestCaller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newuploadedfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewUploadedFile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newuploadedfiledetailed" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewUploadedFileDetailed
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#newvalidationerror" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NewValidationError
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parsemultipartphase1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParseMultipartPhase1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parsemultipartphase2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParseMultipartPhase2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parsedmultipartdata" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ParsedMultipartData
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#register" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Register
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registerfunction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RegisterFunction
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registermiddleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RegisterMiddleware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#registeredmiddleware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        RegisteredMiddleware
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responseenvelope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResponseEnvelope
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#responsemeta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ResponseMeta
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sanitizefilename" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SanitizeFilename
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#splitfunctionkey" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        SplitFunctionKey
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telemetryevent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TelemetryEvent
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#telemetryhook" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TelemetryHook
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testcaller" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TestCaller
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#testoptions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TestOptions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uploadedfile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        UploadedFile
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#validationerrordetail" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ValidationErrorDetail
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bodysizecounter" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        bodySizeCounter
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#panicfailure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        panicFailure
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="go-rpc-api">Go RPC API</h1>
+<p>Source-generated identifiers, signatures and declaration defaults from the v2.0.1
+release-candidate revision. Public API signatures remain compatible with v2.0.0.
+Applied constructor defaults are explicitly annotated; read the linked task guide
+before treating a declaration-only option as an active runtime feature.</p>
+<p><a href="../../recipes/">Task guides</a> · <a href="../../configuration/">Configuration</a> · <a href="../api-inventory.json">Download inventory</a></p>
+<h2 id="apperror">AppError</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-apperror"></a><code>AppError</code><br><code>AppError struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>AppError represents a uniform business, validation, or operational RPC error <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L34">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-apperror-code"></a><code>AppError.Code</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L35">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-apperror-details"></a><code>AppError.Details</code><br><code>&#91;&#93;ValidationErrorDetail</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L37">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-apperror-error"></a><code>AppError.Error</code><br><code>func (e *AppError) Error() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L40">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-apperror-message"></a><code>AppError.Message</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L36">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="calloptions">CallOptions</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-calloptions"></a><code>CallOptions</code><br><code>CallOptions struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>CallOptions configures in-memory RPC execution parameters <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/caller.go#L11">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-calloptions-clientip"></a><code>CallOptions.ClientIP</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/caller.go#L13">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-calloptions-headers"></a><code>CallOptions.Headers</code><br><code>map&#91;string&#93;string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/caller.go#L12">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="config">Config</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-config"></a><code>Config</code><br><code>Config struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>Config defines the strict configuration for CoreRPC <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L34">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-cors"></a><code>Config.CORS</code><br><code>*CorsConfig</code></td>
+<td>required non-nil policy<br>required for this configuration/registration</td>
+<td>CORS is the required CORS policy. Must be explicitly provided. No silent fallback. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L45">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-docsenabled"></a><code>Config.DocsEnabled</code><br><code>bool</code></td>
+<td>false<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>DocsEnabled controls whether the interactive documentation UI (/docs) is active <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L48">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-docspath"></a><code>Config.DocsPath</code><br><code>string</code></td>
+<td>/docs when docs enabled and path empty<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>DocsPath is the custom path for docs (e.g. &quot;/docs&quot;). Defaults to &quot;/docs&quot; if DocsEnabled is true. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L51">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-host"></a><code>Config.Host</code><br><code>string</code></td>
+<td>empty →0.0.0.0<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Host to bind to (e.g. &quot;0.0.0.0&quot; or &quot;127.0.0.1&quot;) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L42">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-idletimeout"></a><code>Config.IdleTimeout</code><br><code>time.Duration</code></td>
+<td>&lt;=0 →60s<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>IdleTimeout is the maximum amount of time to wait for the next request when keep-alives are enabled (default: 60s) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L80">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-maxmultipartfiles"></a><code>Config.MaxMultipartFiles</code><br><code>int</code></td>
+<td>&lt;=0 →20<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>MaxMultipartFiles is the maximum total number of files allowed in a single multipart request (default: 20). <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L57">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-maxrequestbodysize"></a><code>Config.MaxRequestBodySize</code><br><code>int</code></td>
+<td>&lt;=0 →10485760 bytes<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>MaxRequestBodySize in bytes (e.g. 10 * 1024 * 1024 for 10MB). <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L54">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-port"></a><code>Config.Port</code><br><code>int</code></td>
+<td>&lt;=0 →4000<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Port is the listening port (e.g. 4000) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L39">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-readtimeout"></a><code>Config.ReadTimeout</code><br><code>time.Duration</code></td>
+<td>&lt;=0 →30s<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>ReadTimeout is the maximum duration for reading the entire request (default: 30s) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L74">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-rpcpath"></a><code>Config.RpcPath</code><br><code>string</code></td>
+<td>required nonempty leading-slash path<br>required for this configuration/registration</td>
+<td>RpcPath is the required endpoint path (e.g. &quot;/rpc&quot;). Must be non-empty. No silent fallback. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L36">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-telemetryhooks"></a><code>Config.TelemetryHooks</code><br><code>&#91;&#93;TelemetryHook</code></td>
+<td>nil<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>TelemetryHooks are optional callbacks for external metrics, Sentry, or batch loggers <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L65">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-trustproxy"></a><code>Config.TrustProxy</code><br><code>bool</code></td>
+<td>false<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>TrustProxy enables forwarded client IP extraction only through TrustedProxies. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L68">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-trustedproxies"></a><code>Config.TrustedProxies</code><br><code>&#91;&#93;string</code></td>
+<td>nil<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>TrustedProxies is a list of trusted upstream proxy IP addresses or CIDRs <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L71">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-usehttpstatuscodes"></a><code>Config.UseHttpStatusCodes</code><br><code>bool</code></td>
+<td>false<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>UseHttpStatusCodes maps RPC error codes to standard HTTP status codes (e.g. 400, 401, 404, 429, 500) for enhanced integration with cloud monitoring, load balancers, and APM tools. Defaults to false (standard uniform HTTP 200 RPC protocol). <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L62">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-validate"></a><code>Config.Validate</code><br><code>func (c *Config) Validate() error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Validate ensures all mandatory configuration settings are present without ambiguous defaults <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L84">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-config-writetimeout"></a><code>Config.WriteTimeout</code><br><code>time.Duration</code></td>
+<td>&lt;=0 →30s<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>WriteTimeout is the maximum duration for writing the response (default: 30s) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L77">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="context">Context</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-context"></a><code>Context</code><br><code>Context struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>Context represents the request lifecycle context and dependency injection container <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L12">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-cleanup"></a><code>Context.Cleanup</code><br><code>func (c *Context) Cleanup()</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Cleanup releases all temporary files associated with this context <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L127">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-clientip"></a><code>Context.ClientIP</code><br><code>func (c *Context) ClientIP() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>ClientIP returns the client IP address <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L58">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-get"></a><code>Context.Get</code><br><code>func (c *Context) Get(key string) (any, bool)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Get retrieves a value from the request context <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L88">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-header"></a><code>Context.Header</code><br><code>func (c *Context) Header(name string) string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Header returns a request header by case-insensitive name <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L63">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-headers"></a><code>Context.Headers</code><br><code>func (c *Context) Headers() map&#91;string&#93;string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Headers returns a copy of all request headers <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L70">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-mustget"></a><code>Context.MustGet</code><br><code>func (c *Context) MustGet(key string) any</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>MustGet retrieves a value or panics if it does not exist <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L96">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-raw"></a><code>Context.Raw</code><br><code>func (c *Context) Raw() *fasthttp.RequestCtx</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Raw returns the underlying fasthttp RequestCtx (or nil for in-process tests) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L137">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-requestid"></a><code>Context.RequestID</code><br><code>func (c *Context) RequestID() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>RequestID returns the unique correlation ID for this request <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L53">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-set"></a><code>Context.Set</code><br><code>func (c *Context) Set(key string, value any)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Set stores a value in the request context (dependency injection) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L81">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-context-trackfile"></a><code>Context.TrackFile</code><br><code>func (c *Context) TrackFile(f *UploadedFile)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>TrackFile registers an uploaded file for automatic cleanup when the request completes <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L120">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="corerpc">CoreRPC</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-corerpc"></a><code>CoreRPC</code><br><code>CoreRPC struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>CoreRPC is the high-performance RPC server engine built on fasthttp <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L32">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-callinmemory"></a><code>CoreRPC.CallInMemory</code><br><code>func (app *CoreRPC) CallInMemory(functionKey string, input any, outputTarget any, opts ...CallOptions) (callErr error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>CallInMemory executes an RPC function in-process without network overhead <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/caller.go#L17">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-delete"></a><code>CoreRPC.DELETE</code><br><code>func (app *CoreRPC) DELETE(path string, handler HTTPHandlerFunc) *CoreRPC</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L185">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-functions"></a><code>CoreRPC.Functions</code><br><code>func (app <em>CoreRPC) Functions() map&#91;string&#93;</em>FunctionDefinition</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Functions returns a copy of all registered functions (used by docs engine) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L191">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-get"></a><code>CoreRPC.GET</code><br><code>func (app *CoreRPC) GET(path string, handler HTTPHandlerFunc) *CoreRPC</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L170">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-handler"></a><code>CoreRPC.Handler</code><br><code>func (app *CoreRPC) Handler() fasthttp.RequestHandler</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Handler returns the primary fasthttp RequestHandler <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L213">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-listenandserve"></a><code>CoreRPC.ListenAndServe</code><br><code>func (app *CoreRPC) ListenAndServe() error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>ListenAndServe starts the server with graceful shutdown handling <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L749">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-middlewares"></a><code>CoreRPC.Middlewares</code><br><code>func (app <em>CoreRPC) Middlewares() map&#91;string&#93;</em>RegisteredMiddleware</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Middlewares returns a copy of all registered middlewares (used by docs engine) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L202">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-nethttphandler"></a><code>CoreRPC.NetHTTPHandler</code><br><code>func (app *CoreRPC) NetHTTPHandler() http.Handler</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>NetHTTPHandler provides standard net/http.Handler compatibility <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L277">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-post"></a><code>CoreRPC.POST</code><br><code>func (app *CoreRPC) POST(path string, handler HTTPHandlerFunc) *CoreRPC</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L175">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-put"></a><code>CoreRPC.PUT</code><br><code>func (app *CoreRPC) PUT(path string, handler HTTPHandlerFunc) *CoreRPC</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L180">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-registerfunction"></a><code>CoreRPC.RegisterFunction</code><br><code>func (app *CoreRPC) RegisterFunction(fn *FunctionDefinition) *CoreRPC</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>RegisterFunction registers a function directly on the server instance <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L97">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-registermiddleware"></a><code>CoreRPC.RegisterMiddleware</code><br><code>func (app *CoreRPC) RegisterMiddleware(name, description string, fn MiddlewareFn, optionsSchema *schema.SchemaRule, headersSchema *schema.SchemaRule) *CoreRPC</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>RegisterMiddleware registers a reusable middleware on the server instance <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L114">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-serve"></a><code>CoreRPC.Serve</code><br><code>func (app *CoreRPC) Serve(ln net.Listener) error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Serve starts the server on the provided listener without installing OS signal handlers <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L731">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-shutdown"></a><code>CoreRPC.Shutdown</code><br><code>func (app *CoreRPC) Shutdown() error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Shutdown gracefully terminates the server <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L793">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-useglobalregistry"></a><code>CoreRPC.UseGlobalRegistry</code><br><code>func (app *CoreRPC) UseGlobalRegistry() *CoreRPC</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>UseGlobalRegistry imports all functions and middlewares registered via package init() <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L63">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corerpc-validateintegrity"></a><code>CoreRPC.ValidateIntegrity</code><br><code>func (app *CoreRPC) ValidateIntegrity() error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>ValidateIntegrity resolves the startup registry before readiness. All serving and invocation entrypoints call it automatically; applications need no new init. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L138">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="corsconfig">CorsConfig</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-corsconfig"></a><code>CorsConfig</code><br><code>CorsConfig struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>CorsConfig defines explicit CORS access control policies <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L10">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corsconfig-allowcredentials"></a><code>CorsConfig.AllowCredentials</code><br><code>bool</code></td>
+<td>false<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Access-Control-Allow-Credentials <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L14">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corsconfig-allowheaders"></a><code>CorsConfig.AllowHeaders</code><br><code>&#91;&#93;string</code></td>
+<td>nil<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Allowed headers, e.g. &#91;&quot;Content-Type&quot;, &quot;Authorization&quot;&#93; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L13">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corsconfig-allowmethods"></a><code>CorsConfig.AllowMethods</code><br><code>&#91;&#93;string</code></td>
+<td>nil; see preflight implementation<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Allowed methods, e.g. &#91;&quot;POST&quot;, &quot;OPTIONS&quot;&#93; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L12">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corsconfig-alloworigins"></a><code>CorsConfig.AllowOrigins</code><br><code>&#91;&#93;string</code></td>
+<td>nil; explicit origin policy<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Allowed origins, e.g. &#91;&quot;http://localhost:3000&quot;&#93; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L11">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-corsconfig-maxage"></a><code>CorsConfig.MaxAge</code><br><code>time.Duration</code></td>
+<td>0 seconds<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Preflight cache duration <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L15">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="definemiddlewares">DefineMiddlewares</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-definemiddlewares"></a><code>DefineMiddlewares</code><br><code>func DefineMiddlewares(items ...MiddlewareAttachment) &#91;&#93;MiddlewareAttachment</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>DefineMiddlewares creates a slice of MiddlewareAttachments <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L30">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errconflict">ErrConflict</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errconflict"></a><code>ErrConflict</code><br><code>untyped string constant</code></td>
+<td>&quot;conflict&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L23">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errforbidden">ErrForbidden</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errforbidden"></a><code>ErrForbidden</code><br><code>untyped string constant</code></td>
+<td>&quot;forbidden&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L17">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errfunctionnotfound">ErrFunctionNotFound</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errfunctionnotfound"></a><code>ErrFunctionNotFound</code><br><code>untyped string constant</code></td>
+<td>&quot;function_not_found&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L19">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errinternal">ErrInternal</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errinternal"></a><code>ErrInternal</code><br><code>untyped string constant</code></td>
+<td>&quot;internal_error&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L26">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errinvalidbody">ErrInvalidBody</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errinvalidbody"></a><code>ErrInvalidBody</code><br><code>untyped string constant</code></td>
+<td>&quot;invalid_body&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L20">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errinvalidcontenttype">ErrInvalidContentType</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errinvalidcontenttype"></a><code>ErrInvalidContentType</code><br><code>untyped string constant</code></td>
+<td>&quot;invalid_content_type&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L21">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errnotfound">ErrNotFound</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errnotfound"></a><code>ErrNotFound</code><br><code>untyped string constant</code></td>
+<td>&quot;not_found&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L18">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errpayloadtoolarge">ErrPayloadTooLarge</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errpayloadtoolarge"></a><code>ErrPayloadTooLarge</code><br><code>untyped string constant</code></td>
+<td>&quot;payload_too_large&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L22">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errratelimited">ErrRateLimited</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errratelimited"></a><code>ErrRateLimited</code><br><code>untyped string constant</code></td>
+<td>&quot;rate_limited&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L24">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errschemamismatch">ErrSchemaMismatch</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errschemamismatch"></a><code>ErrSchemaMismatch</code><br><code>untyped string constant</code></td>
+<td>&quot;schema_mismatch&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L27">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errtimeout">ErrTimeout</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errtimeout"></a><code>ErrTimeout</code><br><code>untyped string constant</code></td>
+<td>&quot;timeout&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L25">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errunauthorized">ErrUnauthorized</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errunauthorized"></a><code>ErrUnauthorized</code><br><code>untyped string constant</code></td>
+<td>&quot;unauthorized&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L16">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="errvalidation">ErrValidation</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-errvalidation"></a><code>ErrValidation</code><br><code>untyped string constant</code></td>
+<td>&quot;validation_error&quot;<br>Export; see signature and configuration requirements</td>
+<td>Standard Error Codes matching the CellsWeb RPC protocol <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L15">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="formatfunctionkey">FormatFunctionKey</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-formatfunctionkey"></a><code>FormatFunctionKey</code><br><code>func FormatFunctionKey(namespace, functionName string) string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>FormatFunctionKey computes the unique lookup key supporting both standard and nested dot-names <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L120">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="functionconfig">FunctionConfig</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-functionconfig"></a><code>FunctionConfig</code><br><code>FunctionConfig&#91;TInput any, TOutput any&#93; struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>FunctionConfig provides type-safe configuration for registering an RPC function <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L12">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionconfig-contenttype"></a><code>FunctionConfig.ContentType</code><br><code>string</code></td>
+<td>application/json<br>optional</td>
+<td>&quot;application/json&quot; (default) or &quot;multipart/form-data&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L15">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionconfig-functionname"></a><code>FunctionConfig.FunctionName</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>nonempty valid identifier for HTTP; key formatting itself is permissive</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L14">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionconfig-handler"></a><code>FunctionConfig.Handler</code><br><code>func(ctx <em>Context, input TInput) (</em>TOutput, error)</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>required for a callable function</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L20">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionconfig-inputschema"></a><code>FunctionConfig.InputSchema</code><br><code>*schema.SchemaRule</code></td>
+<td>schema.FromStruct of the generic type<br>optional; inferred from struct type when omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L17">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionconfig-metadata"></a><code>FunctionConfig.Metadata</code><br><code>FunctionMetadata</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L16">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionconfig-middlewares"></a><code>FunctionConfig.Middlewares</code><br><code>&#91;&#93;MiddlewareAttachment</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L19">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionconfig-namespace"></a><code>FunctionConfig.Namespace</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>nonempty valid identifier for HTTP; key formatting itself is permissive</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L13">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionconfig-outputschema"></a><code>FunctionConfig.OutputSchema</code><br><code>*schema.SchemaRule</code></td>
+<td>schema.FromStruct of the generic type<br>optional; inferred from struct type when omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L18">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="functiondefinition">FunctionDefinition</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-functiondefinition"></a><code>FunctionDefinition</code><br><code>FunctionDefinition struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>FunctionDefinition holds metadata, schemas, and execution handlers <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L62">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-contenttype"></a><code>FunctionDefinition.ContentType</code><br><code>string</code></td>
+<td>empty; set explicitly for raw definitions<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>&quot;application/json&quot; or &quot;multipart/form-data&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L66">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-functionname"></a><code>FunctionDefinition.FunctionName</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>nonempty valid identifier for HTTP; key formatting itself is permissive</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L64">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-handler"></a><code>FunctionDefinition.Handler</code><br><code>func(ctx *Context, rawInput any) (any, error)</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>required for a callable function</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L71">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-inputschema"></a><code>FunctionDefinition.InputSchema</code><br><code>*schema.SchemaRule</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L68">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-inputtype"></a><code>FunctionDefinition.InputType</code><br><code>reflect.Type</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L72">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-key"></a><code>FunctionDefinition.Key</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>e.g. &quot;user.getProfile&quot; or &quot;admin.catalog.products.create&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L65">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-metadata"></a><code>FunctionDefinition.Metadata</code><br><code>FunctionMetadata</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L67">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-middlewares"></a><code>FunctionDefinition.Middlewares</code><br><code>&#91;&#93;MiddlewareAttachment</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L70">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-namespace"></a><code>FunctionDefinition.Namespace</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>nonempty valid identifier for HTTP; key formatting itself is permissive</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L63">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functiondefinition-outputschema"></a><code>FunctionDefinition.OutputSchema</code><br><code>*schema.SchemaRule</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L69">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="functionmetadata">FunctionMetadata</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-functionmetadata"></a><code>FunctionMetadata</code><br><code>FunctionMetadata struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>FunctionMetadata contains documentation and legacy compatibility fields. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L52">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionmetadata-deprecated"></a><code>FunctionMetadata.Deprecated</code><br><code>bool</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L57">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionmetadata-description"></a><code>FunctionMetadata.Description</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L53">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionmetadata-ispublic"></a><code>FunctionMetadata.IsPublic</code><br><code>bool</code></td>
+<td>false; ignored/deprecated<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Deprecated: Ignored. Has no documentation visibility, authentication or authorization meaning. Retained for source compatibility until a future major release. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L56">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-functionmetadata-tags"></a><code>FunctionMetadata.Tags</code><br><code>&#91;&#93;string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L58">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="getcontext">GetContext</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-getcontext"></a><code>GetContext</code><br><code>func GetContext&#91;T any&#93;(c *Context, key string) (T, bool)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>GetContext is a generic helper to retrieve a strictly-typed context value <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L105">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="httpcontext">HTTPContext</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-httpcontext"></a><code>HTTPContext</code><br><code>HTTPContext struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>HTTPContext wraps fasthttp.RequestCtx with Express/Fiber-like helper methods <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L14">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-body"></a><code>HTTPContext.Body</code><br><code>func (c *HTTPContext) Body() &#91;&#93;byte</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Body returns the raw request body bytes <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L48">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-call"></a><code>HTTPContext.Call</code><br><code>func (c *HTTPContext) Call(functionKey string, input any, outputTarget any, opts ...CallOptions) error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Call executes an RPC function directly in-memory from within a custom HTTP route handler <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L88">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-header"></a><code>HTTPContext.Header</code><br><code>func (c *HTTPContext) Header(key string) string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Header returns a request header by key <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L43">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-json"></a><code>HTTPContext.JSON</code><br><code>func (c *HTTPContext) JSON(data any) error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>JSON sends a JSON response <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L71">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-method"></a><code>HTTPContext.Method</code><br><code>func (c *HTTPContext) Method() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Method returns the HTTP method <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L28">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-path"></a><code>HTTPContext.Path</code><br><code>func (c *HTTPContext) Path() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Path returns the requested URL path <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L33">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-query"></a><code>HTTPContext.Query</code><br><code>func (c *HTTPContext) Query(key string) string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Query returns a query string parameter by key <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L38">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-raw"></a><code>HTTPContext.Raw</code><br><code>func (c *HTTPContext) Raw() *fasthttp.RequestCtx</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Raw returns the underlying fasthttp RequestCtx <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L83">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-redirect"></a><code>HTTPContext.Redirect</code><br><code>func (c *HTTPContext) Redirect(location string, statusCode int) error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Redirect sends an HTTP redirect <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L77">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-sendstring"></a><code>HTTPContext.SendString</code><br><code>func (c *HTTPContext) SendString(str string) error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>SendString sends a plain text response <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L64">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-setheader"></a><code>HTTPContext.SetHeader</code><br><code>func (c *HTTPContext) SetHeader(key, value string)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>SetHeader sets an HTTP response header <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L53">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-httpcontext-status"></a><code>HTTPContext.Status</code><br><code>func (c *HTTPContext) Status(code int) *HTTPContext</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Status sets the HTTP response status code <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L58">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="httphandlerfunc">HTTPHandlerFunc</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-httphandlerfunc"></a><code>HTTPHandlerFunc</code><br><code>HTTPHandlerFunc func(c *HTTPContext) error</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>HTTPHandlerFunc represents a standard custom route handler (Express/Fiber style) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L11">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="injectfilesfortest">InjectFilesForTest</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-injectfilesfortest"></a><code>InjectFilesForTest</code><br><code>func InjectFilesForTest(target any, raw map&#91;string&#93;any)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>InjectFilesForTest exposes injectFilesIntoStruct for test suites <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/testing.go#L24">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="m">M</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-m"></a><code>M</code><br><code>func M(name string, options map&#91;string&#93;any) MiddlewareAttachment</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>M is a clean helper to define a middleware attachment with zero boilerplate <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L19">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="middlewareattachment">MiddlewareAttachment</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-middlewareattachment"></a><code>MiddlewareAttachment</code><br><code>MiddlewareAttachment struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>MiddlewareAttachment defines a named middleware with options attached to a function <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L13">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-middlewareattachment-name"></a><code>MiddlewareAttachment.Name</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>required for this configuration/registration</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L14">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-middlewareattachment-options"></a><code>MiddlewareAttachment.Options</code><br><code>map&#91;string&#93;any</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L15">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="middlewarefn">MiddlewareFn</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-middlewarefn"></a><code>MiddlewareFn</code><br><code>MiddlewareFn func(ctx *Context, headers map&#91;string&#93;string, options map&#91;string&#93;any) error</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>MiddlewareFn is the executable middleware handler function <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L35">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="middlewaremetadata">MiddlewareMetadata</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-middlewaremetadata"></a><code>MiddlewareMetadata</code><br><code>MiddlewareMetadata struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>MiddlewareMetadata contains descriptive documentation for the /docs UI <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L38">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-middlewaremetadata-description"></a><code>MiddlewareMetadata.Description</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L40">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-middlewaremetadata-headers"></a><code>MiddlewareMetadata.Headers</code><br><code>*schema.SchemaRule</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L42">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-middlewaremetadata-name"></a><code>MiddlewareMetadata.Name</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L39">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-middlewaremetadata-options"></a><code>MiddlewareMetadata.Options</code><br><code>*schema.SchemaRule</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L41">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="new">New</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-new"></a><code>New</code><br><code>func New(config Config) (*CoreRPC, error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>New creates and strictly validates a new CoreRPC server instance <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/engine.go#L46">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="newcontext">NewContext</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-newcontext"></a><code>NewContext</code><br><code>func NewContext(reqCtx *fasthttp.RequestCtx, requestID string, trustProxy bool) *Context</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>NewContext creates a new Context for an incoming fasthttp request <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/context.go#L25">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="newerror">NewError</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-newerror"></a><code>NewError</code><br><code>func NewError(code, message string) *AppError</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>NewError creates a new AppError with code and message <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L48">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="newhttpcontext">NewHTTPContext</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-newhttpcontext"></a><code>NewHTTPContext</code><br><code>func NewHTTPContext(reqCtx *fasthttp.RequestCtx, app *CoreRPC) *HTTPContext</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>NewHTTPContext creates an HTTPContext wrapper <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/http_routes.go#L20">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="newtestcaller">NewTestCaller</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-newtestcaller"></a><code>NewTestCaller</code><br><code>func NewTestCaller(app *CoreRPC, defaultOptions ...TestOptions) *TestCaller</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>NewTestCaller initializes a TestCaller <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/testing.go#L29">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="newuploadedfile">NewUploadedFile</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-newuploadedfile"></a><code>NewUploadedFile</code><br><code>func NewUploadedFile(rawFilename string, mimeType string, data &#91;&#93;byte, tempPath string) *UploadedFile</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>NewUploadedFile creates an UploadedFile from in-memory bytes or temp path <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L24">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="newuploadedfiledetailed">NewUploadedFileDetailed</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-newuploadedfiledetailed"></a><code>NewUploadedFileDetailed</code><br><code>func NewUploadedFileDetailed(rawFilename string, declaredMime string, detectedMime string, size int64, data &#91;&#93;byte, tempPath string) *UploadedFile</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>NewUploadedFileDetailed creates an UploadedFile with explicit declared vs detected MIME types <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L38">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="newvalidationerror">NewValidationError</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-newvalidationerror"></a><code>NewValidationError</code><br><code>func NewValidationError(message string, details &#91;&#93;ValidationErrorDetail) *AppError</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>NewValidationError creates an AppError with field-level schema validation details <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L56">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="parsemultipartphase1">ParseMultipartPhase1</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-parsemultipartphase1"></a><code>ParseMultipartPhase1</code><br><code>func ParseMultipartPhase1(reqCtx *fasthttp.RequestCtx) (namespace, functionName string, err error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>ParseMultipartPhase1 parses only the routing keys (namespace, functionName) from multipart stream without reading any files <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/multipart.go#L26">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="parsemultipartphase2">ParseMultipartPhase2</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-parsemultipartphase2"></a><code>ParseMultipartPhase2</code><br><code>func ParseMultipartPhase2(reqCtx <em>fasthttp.RequestCtx, maxSizeBytes int64, maxFiles ...int) (</em>ParsedMultipartData, error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>ParseMultipartPhase2 extracts all remaining fields and streams binary files directly to disk temp storage <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/multipart.go#L90">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="parsedmultipartdata">ParsedMultipartData</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-parsedmultipartdata"></a><code>ParsedMultipartData</code><br><code>ParsedMultipartData struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>ParsedMultipartData holds the extracted routing parameters, fields, and file references <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/multipart.go#L18">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-parsedmultipartdata-data"></a><code>ParsedMultipartData.Data</code><br><code>map&#91;string&#93;any</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/multipart.go#L21">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-parsedmultipartdata-files"></a><code>ParsedMultipartData.Files</code><br><code>&#91;&#93;*UploadedFile</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/multipart.go#L22">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-parsedmultipartdata-functionname"></a><code>ParsedMultipartData.FunctionName</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/multipart.go#L20">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-parsedmultipartdata-namespace"></a><code>ParsedMultipartData.Namespace</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/multipart.go#L19">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="register">Register</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-register"></a><code>Register</code><br><code>func Register&#91;TInput any, TOutput any&#93;(cfg FunctionConfig&#91;TInput, TOutput&#93;) *FunctionDefinition</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Register registers a type-safe RPC function into the global or local registry <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/handler.go#L24">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="registerfunction">RegisterFunction</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-registerfunction"></a><code>RegisterFunction</code><br><code>func RegisterFunction(fn *FunctionDefinition)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>RegisterFunction adds a function to the global registry (usable in package init()) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L84">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="registermiddleware">RegisterMiddleware</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-registermiddleware"></a><code>RegisterMiddleware</code><br><code>func RegisterMiddleware(name, description string, fn MiddlewareFn, optionsSchema *schema.SchemaRule, headersSchema *schema.SchemaRule)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>RegisterMiddleware registers a reusable middleware in the global registry <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L99">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="registeredmiddleware">RegisteredMiddleware</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-registeredmiddleware"></a><code>RegisteredMiddleware</code><br><code>RegisteredMiddleware struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>RegisteredMiddleware holds the execution handler and metadata <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L46">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-registeredmiddleware-handler"></a><code>RegisteredMiddleware.Handler</code><br><code>MiddlewareFn</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L48">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-registeredmiddleware-metadata"></a><code>RegisteredMiddleware.Metadata</code><br><code>MiddlewareMetadata</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L47">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="responseenvelope">ResponseEnvelope</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-responseenvelope"></a><code>ResponseEnvelope</code><br><code>ResponseEnvelope struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>ResponseEnvelope represents the uniform HTTP 200 JSON envelope <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L94">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responseenvelope-code"></a><code>ResponseEnvelope.Code</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Present on status == &quot;error&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L97">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responseenvelope-data"></a><code>ResponseEnvelope.Data</code><br><code>any</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Present on status == &quot;ok&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L96">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responseenvelope-details"></a><code>ResponseEnvelope.Details</code><br><code>&#91;&#93;ValidationErrorDetail</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Present on status == &quot;error&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L99">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responseenvelope-message"></a><code>ResponseEnvelope.Message</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>Present on status == &quot;error&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L98">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responseenvelope-meta"></a><code>ResponseEnvelope.Meta</code><br><code>ResponseMeta</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L100">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responseenvelope-status"></a><code>ResponseEnvelope.Status</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>&quot;ok&quot; or &quot;error&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L95">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responseenvelope-tojson"></a><code>ResponseEnvelope.ToJSON</code><br><code>func (r *ResponseEnvelope) ToJSON() (&#91;&#93;byte, error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>ToJSON serializes the envelope into bytes <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L104">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="responsemeta">ResponseMeta</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-responsemeta"></a><code>ResponseMeta</code><br><code>ResponseMeta struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>ResponseMeta contains request lifecycle tracing metadata <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L88">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responsemeta-durationms"></a><code>ResponseMeta.DurationMs</code><br><code>float64</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L90">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-responsemeta-requestid"></a><code>ResponseMeta.RequestID</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L89">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="sanitizefilename">SanitizeFilename</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-sanitizefilename"></a><code>SanitizeFilename</code><br><code>func SanitizeFilename(name string) string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>SanitizeFilename strips directory traversal sequences (../, ..), null bytes, and path delimiters <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L157">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="splitfunctionkey">SplitFunctionKey</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-splitfunctionkey"></a><code>SplitFunctionKey</code><br><code>func SplitFunctionKey(key string) (string, string)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>SplitFunctionKey parses a combined key &quot;admin.products.create&quot; into namespace and functionName <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/registry.go#L130">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="telemetryevent">TelemetryEvent</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-telemetryevent"></a><code>TelemetryEvent</code><br><code>TelemetryEvent struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>TelemetryHandler is invoked for request metrics, logging, or crash reporting <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L19">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-clientip"></a><code>TelemetryEvent.ClientIP</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L26">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-durationms"></a><code>TelemetryEvent.DurationMs</code><br><code>float64</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L23">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-error"></a><code>TelemetryEvent.Error</code><br><code>error</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L28">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-errorcode"></a><code>TelemetryEvent.ErrorCode</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L25">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-function"></a><code>TelemetryEvent.Function</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L22">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-namespace"></a><code>TelemetryEvent.Namespace</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L21">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-requestid"></a><code>TelemetryEvent.RequestID</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L20">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-status"></a><code>TelemetryEvent.Status</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>&quot;ok&quot; or &quot;error&quot; <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L24">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-telemetryevent-useragent"></a><code>TelemetryEvent.UserAgent</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L27">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="telemetryhook">TelemetryHook</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-telemetryhook"></a><code>TelemetryHook</code><br><code>TelemetryHook func(event TelemetryEvent)</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/config.go#L31">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="testcaller">TestCaller</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-testcaller"></a><code>TestCaller</code><br><code>TestCaller struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>TestCaller provides direct in-process RPC test execution with zero network socket binding <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/testing.go#L18">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-testcaller-call"></a><code>TestCaller.Call</code><br><code>func (tc *TestCaller) Call(functionKey string, input any, outputTarget any) error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Call executes the RPC function in-process, unwraps data into outputTarget or returns an AppError <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/testing.go#L41">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-testcaller-callraw"></a><code>TestCaller.CallRaw</code><br><code>func (tc *TestCaller) CallRaw(functionKey string, input any, customOpts ...TestOptions) (response *ResponseEnvelope, callErr error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>CallRaw executes the RPC function in-process and returns the full ResponseEnvelope (status, code, details, meta) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/testing.go#L49">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="testoptions">TestOptions</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-testoptions"></a><code>TestOptions</code><br><code>TestOptions struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>TestOptions configures test execution parameters <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/testing.go#L12">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-testoptions-clientip"></a><code>TestOptions.ClientIP</code><br><code>string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/testing.go#L14">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-testoptions-headers"></a><code>TestOptions.Headers</code><br><code>map&#91;string&#93;string</code></td>
+<td>Go zero value; runtime defaults in config/schema tables<br>Exported field has Go zero value; Config.Validate and task guide define required fields</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/testing.go#L13">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="uploadedfile">UploadedFile</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-uploadedfile"></a><code>UploadedFile</code><br><code>UploadedFile struct { }</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>UploadedFile represents a validated binary file uploaded via multipart/form-data <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L13">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-bytes"></a><code>UploadedFile.Bytes</code><br><code>func (f *UploadedFile) Bytes() (&#91;&#93;byte, error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Bytes returns the raw bytes of the file <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L89">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-cleanup"></a><code>UploadedFile.Cleanup</code><br><code>func (f *UploadedFile) Cleanup()</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Cleanup removes any temporary on-disk files associated with this upload <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L150">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-declaredmimetype"></a><code>UploadedFile.DeclaredMimeType</code><br><code>func (f *UploadedFile) DeclaredMimeType() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>DeclaredMimeType returns the content-type header declared by the client <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L56">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-detectedmimetype"></a><code>UploadedFile.DetectedMimeType</code><br><code>func (f *UploadedFile) DetectedMimeType() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>DetectedMimeType returns the content-type detected via magic bytes sniffing <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L61">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-filename"></a><code>UploadedFile.Filename</code><br><code>func (f *UploadedFile) Filename() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Filename returns the safe, sanitized base filename (free of directory traversal) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L66">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-mimetype"></a><code>UploadedFile.MimeType</code><br><code>func (f *UploadedFile) MimeType() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>MimeType returns the detected content-type MIME string (falling back to declared) <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L81">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-originalfilename"></a><code>UploadedFile.OriginalFilename</code><br><code>func (f *UploadedFile) OriginalFilename() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>OriginalFilename returns the raw unescaped filename provided by the client <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L51">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-reader"></a><code>UploadedFile.Reader</code><br><code>func (f *UploadedFile) Reader() (io.ReadCloser, error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Reader returns an io.ReadCloser for streaming the file contents <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L100">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-saveto"></a><code>UploadedFile.SaveTo</code><br><code>func (f *UploadedFile) SaveTo(destPath string) error</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>SaveTo writes the uploaded file to the specified destination path safely with atomic creation and 0600 permissions <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L111">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-size"></a><code>UploadedFile.Size</code><br><code>func (f *UploadedFile) Size() int64</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>Size returns the file size in bytes <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L71">source</a></td>
+</tr>
+<tr>
+<td><a id="pkg-rpc-uploadedfile-temppath"></a><code>UploadedFile.TempPath</code><br><code>func (f *UploadedFile) TempPath() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>TempPath returns the underlying temporary file path on disk, if any <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/file.go#L76">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="validationerrordetail">ValidationErrorDetail</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-validationerrordetail"></a><code>ValidationErrorDetail</code><br><code>ValidationErrorDetail = schema.ValidationErrorDetail</code></td>
+<td>See constructor and exported field entries; zero value may require configuration<br>Export; see signature and configuration requirements</td>
+<td>ValidationErrorDetail alias to schema.ValidationErrorDetail <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L31">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="bodysizecounter">bodySizeCounter</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-bodysizecounter-write"></a><code>bodySizeCounter.Write</code><br><code>func (c *bodySizeCounter) Write(p &#91;&#93;byte) (int, error)</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/body.go#L67">source</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="panicfailure">panicFailure</h2>
+<table>
+<thead>
+<tr>
+<th>Identifier / signature</th>
+<th>Default / requirement</th>
+<th>Behavior / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a id="pkg-rpc-panicfailure-error"></a><code>panicFailure.Error</code><br><code>func (e *panicFailure) Error() string</code></td>
+<td>No argument defaults; see signature<br>Arguments required as shown; trailing variadic arguments may be omitted</td>
+<td>See type and linked source; application/native-only semantics are not inferred from a name. <a href="https://github.com/CellsWeb/crpc-go/blob/8f1bcd701ac01bfef082c08e35f05407a5979310/pkg/rpc/errors.go#L71">source</a></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.tabs", "navigation.indexes", "toc.follow", "navigation.top", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

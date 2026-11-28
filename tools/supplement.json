@@ -1,0 +1,497 @@
+{
+  "entries": [
+    {
+      "id": "go-cli:ns:38",
+      "identifier": "--ns",
+      "package": "Go CLI flag",
+      "symbol": "--ns",
+      "source": {
+        "file": "cmd/crpc-go/main.go",
+        "line": 38
+      },
+      "signature": "String",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "\"\"",
+      "required": "required in single function mode",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/cli.md",
+      "description": "Namespace",
+      "exampleTestReference": "cmd/crpc-go/commands/init_module_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "go-cli:name:39",
+      "identifier": "--name",
+      "package": "Go CLI flag",
+      "symbol": "--name",
+      "source": {
+        "file": "cmd/crpc-go/main.go",
+        "line": 39
+      },
+      "signature": "String",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "\"\"",
+      "required": "command-dependent",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/cli.md",
+      "description": "Function Name",
+      "exampleTestReference": "cmd/crpc-go/commands/init_module_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "go-cli:multipart:40",
+      "identifier": "--multipart",
+      "package": "Go CLI flag",
+      "symbol": "--multipart",
+      "source": {
+        "file": "cmd/crpc-go/main.go",
+        "line": 40
+      },
+      "signature": "Bool",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "false",
+      "required": "command-dependent",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/cli.md",
+      "description": "Use multipart/form-data for file uploads",
+      "exampleTestReference": "cmd/crpc-go/commands/init_module_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "go-cli:batch:41",
+      "identifier": "--batch",
+      "package": "Go CLI flag",
+      "symbol": "--batch",
+      "source": {
+        "file": "cmd/crpc-go/main.go",
+        "line": 41
+      },
+      "signature": "String",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "\"\"",
+      "required": "command-dependent",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/cli.md",
+      "description": "Batch JSON array of function specs",
+      "exampleTestReference": "cmd/crpc-go/commands/init_module_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "go-cli:file:42",
+      "identifier": "--file",
+      "package": "Go CLI flag",
+      "symbol": "--file",
+      "source": {
+        "file": "cmd/crpc-go/main.go",
+        "line": 42
+      },
+      "signature": "String",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "\"\"",
+      "required": "command-dependent",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/cli.md",
+      "description": "Batch JSON spec file",
+      "exampleTestReference": "cmd/crpc-go/commands/init_module_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "go-cli:name:80",
+      "identifier": "--name",
+      "package": "Go CLI flag",
+      "symbol": "--name",
+      "source": {
+        "file": "cmd/crpc-go/main.go",
+        "line": 80
+      },
+      "signature": "String",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "\"\"",
+      "required": "command-dependent",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/cli.md",
+      "description": "Middleware Name",
+      "exampleTestReference": "cmd/crpc-go/commands/init_module_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "go-cli:desc:81",
+      "identifier": "--desc",
+      "package": "Go CLI flag",
+      "symbol": "--desc",
+      "source": {
+        "file": "cmd/crpc-go/main.go",
+        "line": 81
+      },
+      "signature": "String",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "\"\"",
+      "required": "command-dependent",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/cli.md",
+      "description": "Description",
+      "exampleTestReference": "cmd/crpc-go/commands/init_module_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:GoRpcClientConfig.socketPath",
+      "identifier": "GoRpcClientConfig.socketPath",
+      "package": "Node IPC example client",
+      "symbol": "GoRpcClientConfig.socketPath",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 34
+      },
+      "signature": "string | undefined",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "CRPC_IPC_SOCKET or /tmp/crpc.sock",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Only constructor option",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:CallOptions.headers",
+      "identifier": "CallOptions.headers",
+      "package": "Node IPC example client",
+      "symbol": "CallOptions.headers",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 7
+      },
+      "signature": "Record<string,string>",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "undefined",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Forward credentials",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:CallOptions.timeoutMs",
+      "identifier": "CallOptions.timeoutMs",
+      "package": "Node IPC example client",
+      "symbol": "CallOptions.timeoutMs",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 12
+      },
+      "signature": "number",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "5000ms",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Per-call wait timeout",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:CallOptions.skipMiddlewares",
+      "identifier": "CallOptions.skipMiddlewares",
+      "package": "Node IPC example client",
+      "symbol": "CallOptions.skipMiddlewares",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 9
+      },
+      "signature": "boolean",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "ignored",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Deprecated; bridge never bypasses middleware",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:CallOptions.context",
+      "identifier": "CallOptions.context",
+      "package": "Node IPC example client",
+      "symbol": "CallOptions.context",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 10
+      },
+      "signature": "Record<string,Record<string,unknown>>",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "ignored",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Deprecated; bridge never injects identity",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:GoRpcClient.call",
+      "identifier": "GoRpcClient.call",
+      "package": "Node IPC example client",
+      "symbol": "GoRpcClient.call",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 10
+      },
+      "signature": "call<K extends keyof RpcContractMap>(functionName:K,data:RpcContractMap[K][\"input\"],options?:CallOptions):Promise<RpcContractMap[K][\"output\"]>",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "options={}",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Correlated request; no automatic replay",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:GoRpcClient.close",
+      "identifier": "GoRpcClient.close",
+      "package": "Node IPC example client",
+      "symbol": "GoRpcClient.close",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 54
+      },
+      "signature": "close():void",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "none",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Reject pending calls and retire connection",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:goRpc",
+      "identifier": "goRpc",
+      "package": "Node IPC example client",
+      "symbol": "goRpc",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 204
+      },
+      "signature": "GoRpcClient",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "new GoRpcClient()",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Default singleton",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:RpcError.code",
+      "identifier": "RpcError.code",
+      "package": "Node IPC example client",
+      "symbol": "RpcError.code",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 16
+      },
+      "signature": "string",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "constructor argument",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "IPC example client error, not npm HTTP RpcError",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:RpcError.details",
+      "identifier": "RpcError.details",
+      "package": "Node IPC example client",
+      "symbol": "RpcError.details",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 17
+      },
+      "signature": "unknown",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "undefined",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Optional",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "ipc-example:CRPC_IPC_SOCKET",
+      "identifier": "CRPC_IPC_SOCKET",
+      "package": "Node IPC example client",
+      "symbol": "CRPC_IPC_SOCKET",
+      "source": {
+        "file": "example-node/src/client.ts",
+        "line": 46
+      },
+      "signature": "string",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "/tmp/crpc.sock",
+      "required": "optional",
+      "runtime": "Node/Bun",
+      "documentation": "reference/node-client.md",
+      "description": "Example client environment key",
+      "exampleTestReference": "example-node/test/client.test.mjs",
+      "coverage": "reference"
+    },
+    {
+      "id": "env:generated:NODE_ENV",
+      "identifier": "NODE_ENV",
+      "package": "Go generated executable environment",
+      "symbol": "NODE_ENV",
+      "source": {
+        "file": "cmd/crpc-go/commands/init.go",
+        "line": 54
+      },
+      "signature": "exported environment string",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "non-production unless exact production",
+      "required": "optional",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/environment.md",
+      "description": "No automatic dotenv loading",
+      "exampleTestReference": "cmd/crpc-go/commands/init_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "env:generated:DOCS_ENABLED",
+      "identifier": "DOCS_ENABLED",
+      "package": "Go generated executable environment",
+      "symbol": "DOCS_ENABLED",
+      "source": {
+        "file": "cmd/crpc-go/commands/init.go",
+        "line": 54
+      },
+      "signature": "exported environment string",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "NODE_ENV != production",
+      "required": "optional",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/environment.md",
+      "description": "No automatic dotenv loading",
+      "exampleTestReference": "cmd/crpc-go/commands/init_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "env:generated:DOCS_PATH",
+      "identifier": "DOCS_PATH",
+      "package": "Go generated executable environment",
+      "symbol": "DOCS_PATH",
+      "source": {
+        "file": "cmd/crpc-go/commands/init.go",
+        "line": 57
+      },
+      "signature": "exported environment string",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "/docs",
+      "required": "optional",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/environment.md",
+      "description": "No automatic dotenv loading",
+      "exampleTestReference": "cmd/crpc-go/commands/init_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "env:storage:UPLOAD_DIR",
+      "identifier": "UPLOAD_DIR",
+      "package": "Go storage utility environment",
+      "symbol": "UPLOAD_DIR",
+      "source": {
+        "file": "pkg/utils/storage/storage.go",
+        "line": 58
+      },
+      "signature": "string",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "public/uploads",
+      "required": "optional",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/environment.md",
+      "description": "Read by DefaultEngine at package initialization",
+      "exampleTestReference": "pkg/utils/storage/storage_test.go",
+      "coverage": "reference"
+    },
+    {
+      "id": "env:storage:SERVER_URL",
+      "identifier": "SERVER_URL",
+      "package": "Go storage utility environment",
+      "symbol": "SERVER_URL",
+      "source": {
+        "file": "pkg/utils/storage/storage.go",
+        "line": 59
+      },
+      "signature": "string",
+      "allowedValues": [
+        "See signature and linked task guide"
+      ],
+      "default": "http://localhost:4000",
+      "required": "optional",
+      "runtime": "Go/Node as identified by package",
+      "documentation": "reference/environment.md",
+      "description": "Read by DefaultEngine at package initialization",
+      "exampleTestReference": "pkg/utils/storage/storage_test.go",
+      "coverage": "reference"
+    }
+  ],
+  "exclusions": [
+    {
+      "identifier": "unexported lower-case Go symbols and test fixtures",
+      "reason": "Implementation/testing symbols, not public SDK API."
+    },
+    {
+      "identifier": "nested example and example-mongo modules",
+      "reason": "Applications with independent module boundaries, not root SDK APIs."
+    }
+  ]
+}
